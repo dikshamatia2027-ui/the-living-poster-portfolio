@@ -1,0 +1,155 @@
+/* Pieces shared by every story: the project pages, the Work page and the tender case study. */
+.hand {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--accent);
+}
+.intro {
+  padding-block: clamp(48px, 6.4vw, 104px) clamp(12px, 2vw, 32px);
+}
+.intro p {
+  max-width: 30em;
+  font-size: clamp(1.35rem, 1rem + 1.4vw, 2.1rem);
+  line-height: 1.34;
+}
+.intro p + p {
+  margin-top: 0.8em;
+}
+
+/* the story: a handwritten label, the telling, then the evidence */
+.beat {
+  padding-block: clamp(36px, 4.6vw, 76px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: clamp(28px, 3.4vw, 56px) clamp(24px, 4vw, 72px);
+}
+.beat > .label {
+  font-family: var(--font-hand), cursive;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--label, var(--cherry));
+  transform: rotate(-2deg);
+}
+.telling p {
+  max-width: 34em;
+  font-size: clamp(1.1rem, 0.98rem + 0.5vw, 1.4rem);
+  line-height: 1.5;
+}
+.telling p + p {
+  margin-top: 0.9em;
+}
+.telling :global(.btn) {
+  margin-top: 1.4em;
+}
+.beat[data-beside] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 320px);
+  align-items: center;
+}
+.cover {
+  display: block;
+  aspect-ratio: 9 / 16;
+  rotate: 2deg;
+  clip-path: polygon(0.8% 0.6%, 50% 0, 99.4% 0.8%, 100% 48%, 99.2% 99.5%, 45% 100%, 0.4% 99%, 0 40%);
+  transition: rotate 0.35s var(--ease);
+}
+.beat:nth-child(even) .cover {
+  rotate: -2deg;
+}
+.cover:hover,
+.beat:nth-child(even) .cover:hover {
+  rotate: 0deg;
+}
+.cover > * {
+  width: 100%;
+  height: 100%;
+}
+.shots {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: clamp(20px, 3vw, 52px);
+}
+.beat:nth-child(even) .shots {
+  justify-content: flex-start;
+}
+.shots figure {
+  flex: 0 1 34%;
+}
+.shots figure[data-wide] {
+  flex-basis: 68%;
+}
+.shots img {
+  width: 100%;
+  height: auto;
+  clip-path: polygon(0.5% 0.9%, 47% 0, 99.5% 0.7%, 100% 52%, 99.3% 99.4%, 38% 100%, 0.3% 99%, 0 44%);
+}
+.shots figcaption {
+  margin-top: 12px;
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.5rem);
+  color: var(--note, var(--cobalt));
+  transform: rotate(-1.2deg);
+}
+
+.beat[data-beside] .shots {
+  grid-column: auto;
+}
+.beat[data-beside] .shots figure {
+  flex-basis: 100%;
+}
+
+.ending {
+  background: var(--g);
+  color: var(--t);
+  margin-top: clamp(24px, 4vw, 64px);
+  padding-block: clamp(56px, 8vw, 128px);
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+.ending h2 {
+  max-width: 12em;
+  font-size: clamp(2.6rem, 1.4rem + 5vw, 6.4rem);
+  color: var(--accent);
+}
+
+/* an illustration standing in for a photo */
+.drawn {
+  grid-column: 2;
+  max-width: 560px;
+}
+.drawn > * {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 800px) {
+  .beat,
+  .beat[data-beside] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .beat {
+    gap: 24px;
+  }
+  .drawn {
+    grid-column: auto;
+  }
+  .cover {
+    width: min(72%, 320px);
+  }
+  .beat:nth-child(even) .cover {
+    justify-self: end;
+  }
+  .shots,
+  .beat:nth-child(even) .shots {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .shots figure:not([data-wide]) {
+    width: 76%;
+  }
+  .shots figure:not([data-wide]):nth-child(even) {
+    align-self: flex-end;
+  }
+}

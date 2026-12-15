@@ -1,0 +1,511 @@
+:root {
+  --cream: #faf1de;
+  --paper: #f3e5ca;
+  --ink: #19130f;
+  --cherry: #c9162c;
+  --cherry-deep: #9c0f22;
+  --pink: #f593b3;
+  --pink-pale: #fbc9d6;
+  --green: #1c7448;
+  --cobalt: #2442b5;
+  --gutter: clamp(18px, 4.4vw, 72px);
+  --header: 64px;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: calc(var(--header) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+/* jumping to a chapter brings its colour right up behind the clear bar */
+section[id] {
+  scroll-margin-top: calc(var(--header) * -1 - 16px);
+}
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--font-body), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+/* print grain over everything, like ink on uncoated stock */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: url("/grain.png") 0 0 / 150px;
+  opacity: 0.8;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: 0.002em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.09em;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--focus, var(--cobalt));
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+main:focus {
+  outline: none;
+}
+
+/* type */
+.display {
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: 900;
+  line-height: 0.9;
+}
+.hand {
+  font-family: var(--font-hand), cursive;
+}
+.lede {
+  font-size: clamp(1.2rem, 0.95rem + 1vw, 1.65rem);
+  line-height: 1.38;
+  max-width: 36em;
+}
+.title {
+  font-size: clamp(3.4rem, 1rem + 10vw, 10rem);
+}
+.h2 {
+  font-size: clamp(2.3rem, 1.5rem + 3.2vw, 4.6rem);
+}
+.h3 {
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2.1rem);
+  line-height: 1;
+}
+.prose > * + * {
+  margin-top: 0.9em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wrap {
+  padding-inline: max(var(--gutter), calc((100vw - 1480px) / 2));
+}
+
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--cream);
+}
+.skip:focus {
+  top: 12px;
+}
+
+/* buttons: cut paper, not pills */
+.btn {
+  --fill: var(--cherry);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0.7rem 1.5rem;
+  color: var(--cream);
+  font: 900 1.4rem/1 var(--font-display), Impact, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fill);
+  clip-path: polygon(0.8% 7%, 33% 2%, 98.5% 0, 100% 52%, 98.8% 95%, 54% 100%, 1.6% 96%, 0 48%);
+  transition: transform 0.25s var(--ease);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: rotate(-1.6deg) scale(1.04, 1.08);
+}
+.btn.paper {
+  --fill: var(--cream);
+  color: var(--ink);
+}
+.btn.ink {
+  --fill: var(--ink);
+}
+.link {
+  font-weight: 600;
+  text-decoration-color: currentColor;
+  transition: text-underline-offset 0.2s var(--ease);
+}
+.link:hover {
+  text-underline-offset: 0.34em;
+}
+/* text links that stand alone get a comfortable touch height */
+a.link {
+  display: inline-block;
+  padding-block: 0.6em;
+}
+p a.link,
+li > a.link:only-child {
+  padding-block: 0;
+}
+
+/* cut-out lettering */
+.cut {
+  display: inline;
+}
+.cut b {
+  display: inline-block;
+  font-weight: inherit;
+  white-space: nowrap;
+}
+.cut i {
+  display: inline-block;
+  font-style: normal;
+  transform: translateY(calc(var(--y) * 1em)) rotate(calc(var(--r) * 1deg));
+  transition: transform 0.35s var(--ease);
+}
+:is(a, button):is(:hover, :focus-visible) .cut i {
+  transform: translateY(calc(var(--y) * -1.6em)) rotate(calc(var(--r) * -1.5deg));
+}
+
+/* images settle onto the page as they arrive */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(36px) rotate(-2.2deg);
+  }
+}
+
+/* header */
+/* The bar itself is clear, so posters and hoops run behind it to the top of the window.
+   Each page leaves --header of space above its first line. */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  pointer-events: none;
+  z-index: 50;
+  height: var(--header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  view-transition-name: site-header;
+  transition: transform 0.35s var(--ease);
+}
+/* components/useBarHide.ts puts the bar away while reading down a page */
+.header[data-away]:not(:has(:focus-visible)) {
+  transform: translateY(-110%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+}
+/* bare text: components/useBarTone.ts sets data-tone to suit whatever is behind each link */
+.header a {
+  position: relative;
+  pointer-events: auto;
+  padding-inline: var(--pad);
+  transition: color 0.15s linear;
+}
+.header a[data-tone="dark"] {
+  --focus: var(--cream);
+  --mark: var(--cream);
+  color: var(--cream);
+}
+.header a[data-tone="light"] {
+  --mark: var(--ink);
+  --focus: var(--ink);
+  color: var(--ink);
+}
+.header {
+  --pad: 12px;
+}
+.header .brand:not([data-tone="dark"], [data-tone="light"]) {
+  color: var(--cherry);
+}
+.header .brand {
+  font: 900 1.6rem/1 var(--font-display), Impact, sans-serif;
+  text-decoration: none;
+  padding-block: 12px;
+  margin-left: calc(var(--pad) * -1);
+  white-space: nowrap;
+}
+.header ul {
+  display: flex;
+  gap: clamp(4px, 1vw, 16px);
+  margin-right: calc(var(--pad) * -1);
+}
+.header li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.header li a::after {
+  content: "";
+  position: absolute;
+  inset: auto calc(var(--pad) - 3px) 8px;
+  height: 4px;
+  background: var(--mark, var(--cherry));
+  clip-path: polygon(0 30%, 40% 0, 100% 20%, 98% 90%, 50% 70%, 2% 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease);
+}
+.header li a:hover::after,
+.header li a[aria-current]::after {
+  transform: scaleX(1);
+}
+@media (max-width: 700px) {
+  :root {
+    --header: 52px;
+  }
+  .header {
+    --pad: clamp(3px, 1.3vw, 6px);
+  }
+  .header .brand {
+    font-size: 0;
+    padding-block: 10px;
+    flex: none;
+  }
+  .header .brand::after {
+    content: "DM";
+    font-size: 1.6rem;
+  }
+  .header ul {
+    gap: clamp(1px, 0.8vw, 6px);
+  }
+  .header li a {
+    font-size: clamp(0.9rem, 3.9vw, 1rem);
+  }
+}
+@media (max-width: 359px) {
+  .header {
+    gap: 8px;
+  }
+  .header ul {
+    gap: 1px;
+  }
+  .header li a {
+    font-size: 0.82rem;
+  }
+}
+@media print {
+  .header,
+  .footer,
+  .cursor,
+  body::after {
+    display: none;
+  }
+}
+
+/* footer */
+.footer {
+  --focus: var(--pink);
+  position: relative;
+  background: var(--ink);
+  color: var(--cream);
+  padding-block: clamp(48px, 7vw, 104px) 40px;
+  display: grid;
+  gap: 40px;
+}
+.footer .big {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0.5em;
+  font: 900 clamp(2.8rem, 1rem + 7.4vw, 7.5rem) / 0.95 var(--font-display), Impact, sans-serif;
+}
+.footer .big a {
+  text-decoration: none;
+  color: var(--pink);
+}
+.footer .small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+@media (min-width: 801px) {
+  .footer:has(.footer-door) {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 30%);
+  }
+  .footer > :not(.footer-door) {
+    grid-column: 1;
+  }
+  .footer-door {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+}
+.footer .small a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* the cursor: a dot and a small hoop. components/CursorRing.tsx hides the normal one while this shows */
+[data-own-cursor],
+[data-own-cursor] * {
+  cursor: none !important;
+}
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: clip;
+  pointer-events: none;
+  opacity: 0;
+  view-transition-name: cursor;
+}
+.cursor[data-on] {
+  opacity: 1;
+}
+.ring,
+.dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+}
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid var(--cherry);
+  outline: 2.5px solid var(--cream);
+  border-radius: 50%;
+  transition: transform 0.25s var(--ease);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--cherry);
+  box-shadow: 0 0 0 2.5px var(--cream);
+}
+.cursor[data-over] .ring::before {
+  transform: scale(1.6, 1.15) rotate(-14deg);
+}
+
+/* page change: the old poster sheet is pulled off, the next is already underneath */
+::view-transition-group(.sheet-out) {
+  z-index: 2;
+}
+::view-transition-group(site-header) {
+  z-index: 3;
+  animation: none;
+}
+::view-transition-group(cursor) {
+  z-index: 4;
+  animation: none;
+}
+::view-transition-old(cursor) {
+  display: none;
+}
+::view-transition-new(cursor) {
+  animation: none;
+}
+::view-transition-new(.sheet-in) {
+  animation: none;
+}
+::view-transition-old(.sheet-out) {
+  animation: peel 0.42s cubic-bezier(0.55, 0, 0.25, 1) both;
+  box-shadow:
+    16px 0 0 var(--pink),
+    32px 0 0 var(--cobalt),
+    46px 0 0 var(--cherry);
+}
+@keyframes peel {
+  to {
+    transform: translateX(-106vw) skewX(-4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

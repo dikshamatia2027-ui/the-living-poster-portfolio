@@ -1,0 +1,106 @@
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 5vw, 96px);
+  width: 100%;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.title {
+  color: var(--pink);
+  font-size: min(9.2vw, 21svh, 8.4rem);
+  line-height: 0.84;
+  translate: 0 calc((1 - var(--in, 1)) * 60px);
+  opacity: clamp(0, calc(var(--in, 1) * 5 - 2), 1);
+}
+.title b {
+  display: block;
+}
+/* sits on the bottom edge of the section */
+.cat {
+  width: min(13vw, 22svh, 210px);
+  margin-bottom: calc(var(--scene-foot) * -1);
+  translate: 0 calc((1 - clamp(0, calc(var(--in, 1) * 4 - 3), 1)) * 110%);
+}
+
+.list {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-content: space-between;
+  gap: clamp(20px, 4.4svh, 52px) clamp(32px, 4.5vw, 88px);
+}
+/* each answer arrives a beat after the one before, once the hoop is nearly open */
+.list li {
+  --on: clamp(0, calc(var(--in, 1) * 5 - 2.5 - var(--i) * 0.3), 1);
+  opacity: var(--on);
+  translate: 0 calc((1 - var(--on)) * 28px);
+}
+.number {
+  display: block;
+  color: var(--pink);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.list h3 {
+  margin-top: 4px;
+  font-size: clamp(1.6rem, min(2.35vw, 4.3svh), 2.6rem);
+  line-height: 0.98;
+}
+.list p {
+  margin-top: 0.5em;
+  max-width: 30em;
+  font-size: clamp(1rem, min(1.2vw, 2.2svh), 1.25rem);
+  line-height: 1.42;
+}
+
+/* keeps a focused link clear of the window edge */
+.list a {
+  scroll-margin-block: 72px;
+}
+
+/* tablets held upright have height to spare */
+@media (min-width: 801px) and (orientation: portrait) {
+  .list h3 {
+    font-size: 2rem;
+  }
+  .list p {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .questions {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+  }
+  .side {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  .title {
+    font-size: min(21vw, 9rem);
+  }
+  .cat {
+    width: 21vw;
+    margin-bottom: 0;
+    translate: none;
+    opacity: clamp(0, calc(var(--in, 1) * 5 - 2.5), 1);
+  }
+  .list {
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    gap: 30px;
+  }
+  .list h3 {
+    font-size: clamp(1.7rem, 7.4vw, 2.3rem);
+  }
+  .list p {
+    font-size: 1.0625rem;
+  }
+}

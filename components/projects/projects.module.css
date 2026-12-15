@@ -1,0 +1,274 @@
+.green { --g: var(--green); --g2: #196b42; --t: var(--cream); --focus: var(--pink); --accent: var(--pink-pale); }
+.cherry { --g: var(--cherry); --g2: #bd1428; --t: var(--cream); --focus: var(--cream); --accent: var(--pink-pale); }
+.cream { --g: var(--paper); --g2: #ecdab8; --t: var(--ink); --focus: var(--cobalt); --accent: var(--cherry); }
+.pink { --g: var(--pink); --g2: #f7a3be; --t: var(--ink); --focus: var(--ink); --accent: var(--cherry-deep); }
+
+.ground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* index */
+.top {
+  padding-block: calc(var(--header) + clamp(36px, 5vw, 80px)) clamp(28px, 4vw, 60px);
+}
+.top h1 {
+  color: var(--cherry);
+  line-height: 0.8;
+}
+.index {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.entry {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  display: flex;
+  background: var(--g);
+  color: var(--t);
+  text-decoration: none;
+}
+.entry:focus-visible {
+  outline-offset: -8px;
+}
+.entry .ground {
+  z-index: -1;
+}
+.entry h2 {
+  font-size: clamp(2.9rem, 1.6rem + 5.4vw, 7.6rem);
+}
+.entry p {
+  margin-top: 0.8em;
+  max-width: 25em;
+  font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+  line-height: 1.4;
+}
+.entry .words .hook {
+  max-width: none;
+  font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.9rem);
+  line-height: 1;
+}
+.entry .hook + p {
+  margin-top: 0.6em;
+}
+.entry .art {
+  transition: transform 0.5s var(--ease);
+}
+.entry:hover .art {
+  transform: translateY(-10px) rotate(-1.2deg);
+}
+.entry .art > * {
+  width: 100%;
+  height: auto;
+}
+
+.entry[data-slug="consumer-gossip"] {
+  grid-column: 1 / -1;
+  min-height: 62vw;
+  padding-top: clamp(28px, 3.4vw, 56px);
+}
+.entry[data-slug="consumer-gossip"] h2 {
+  font-size: min(13.4vw, 13.5rem);
+  color: var(--pink);
+  white-space: nowrap;
+  line-height: 0.84;
+}
+.entry[data-slug="consumer-gossip"] p {
+  max-width: min(17em, 19vw);
+}
+/* keeps the line clear of the flamingo's head */
+.entry[data-slug="consumer-gossip"] .words .hook {
+  max-width: 7em;
+}
+.entry[data-slug="consumer-gossip"] .art {
+  position: absolute;
+  inset: auto 0 -19vw;
+  z-index: -1;
+}
+
+.entry[data-slug="speakcoach-live"] {
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 4vw;
+  flex-direction: row-reverse;
+}
+.entry[data-slug="speakcoach-live"] .words {
+  flex: 1 1 0;
+  padding-block: 48px;
+}
+.entry[data-slug="speakcoach-live"] .art {
+  flex: 0 1 46%;
+  align-self: end;
+  padding-top: 40px;
+  margin-bottom: -2px;
+}
+
+.entry[data-slug="dropshipping-challenge"],
+.entry[data-slug="anti-tarnish-jewelry"] {
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: clamp(36px, 4.4vw, 72px);
+}
+.entry[data-slug="dropshipping-challenge"] {
+  grid-column: span 7;
+  padding-inline-end: 3vw;
+}
+.entry[data-slug="anti-tarnish-jewelry"] {
+  grid-column: span 5;
+  padding-inline-start: 3vw;
+}
+.entry[data-slug="dropshipping-challenge"] h2,
+.entry[data-slug="anti-tarnish-jewelry"] h2 {
+  font-size: clamp(2.9rem, 1.4rem + 4vw, 5.8rem);
+}
+.entry[data-slug="anti-tarnish-jewelry"] .art {
+  width: min(100%, 520px);
+  align-self: end;
+  margin-bottom: -6%;
+}
+
+/* project page */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--g);
+  color: var(--t);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px 4vw;
+  align-items: center;
+  min-height: calc(var(--header) + min(78svh, 820px));
+  padding-top: var(--header);
+}
+.hero .ground {
+  z-index: -1;
+}
+.hero .words {
+  padding-block: clamp(28px, 4vw, 64px);
+}
+.up {
+  display: inline-block;
+  padding-block: 10px;
+  margin-bottom: 14px;
+}
+.hero h1 .name {
+  display: block;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.6rem);
+  color: var(--accent);
+  margin-bottom: 0.5em;
+}
+.hero h1 .hook {
+  display: block;
+  font-size: clamp(3.1rem, 1.4rem + 5.6vw, 7.4rem);
+  text-wrap: balance;
+}
+.hero .words :global(.btn) {
+  margin-top: 28px;
+}
+.hero .art {
+  align-self: end;
+  justify-self: end;
+  width: 100%;
+  margin-bottom: -2px;
+}
+.hero .art > * {
+  width: 100%;
+  height: auto;
+  max-height: 78svh;
+}
+.hero[data-slug="consumer-gossip"] .art {
+  width: calc(100% + 3vw + max(var(--gutter), (100vw - 1480px) / 2));
+  margin-inline: -3vw calc(max(var(--gutter), (100vw - 1480px) / 2) * -1);
+}
+.hero[data-slug="dropshipping-challenge"] .art {
+  align-self: center;
+}
+
+/* supplied photos get a cut edge and some air, unlike the illustrations, which sit on the fold */
+.art > img {
+  clip-path: polygon(0.5% 0.9%, 47% 0, 99.5% 0.7%, 100% 52%, 99.3% 99.4%, 38% 100%, 0.3% 99%, 0 44%);
+}
+.entry .art:has(> img) {
+  margin-bottom: clamp(28px, 4vw, 60px);
+}
+.hero .art:has(> img) {
+  align-self: center;
+  margin-block: clamp(20px, 4vw, 56px);
+}
+
+/* the other projects, at the end of each one */
+.more {
+  padding-block: clamp(44px, 6vw, 92px);
+}
+.more h2 {
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 2rem);
+}
+.more ul {
+  margin-top: 12px;
+}
+.more a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 28px;
+  padding-block: 12px;
+  text-decoration: none;
+}
+.more :global(.display) {
+  font-size: clamp(2.1rem, 1.3rem + 2.8vw, 4.2rem);
+  line-height: 1;
+  color: var(--cherry);
+}
+.more a:hover :global(.display) {
+  color: var(--cobalt);
+}
+
+@media (max-width: 800px) {
+  .entry[data-slug] {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    min-height: 0;
+    padding: 36px var(--gutter) 0;
+  }
+  .entry[data-slug="consumer-gossip"] .art {
+    position: relative;
+    inset: auto;
+    margin: 4px calc(var(--gutter) * -1) -1px;
+  }
+  .entry[data-slug="consumer-gossip"] p {
+    max-width: 25em;
+  }
+  .entry[data-slug="consumer-gossip"] .words .hook {
+    max-width: none;
+  }
+  .entry[data-slug="speakcoach-live"] .words {
+    padding-block: 0;
+  }
+  .entry[data-slug="speakcoach-live"] .art {
+    padding-top: 12px;
+    align-self: center;
+    width: min(100%, 420px);
+  }
+  .entry[data-slug="anti-tarnish-jewelry"] .art {
+    width: min(86%, 400px);
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero {
+    min-height: 0;
+    gap: 0;
+  }
+  .hero[data-slug="consumer-gossip"] .art {
+    width: calc(100% + var(--gutter) * 2);
+    margin-inline: calc(var(--gutter) * -1);
+    justify-self: start;
+  }
+}

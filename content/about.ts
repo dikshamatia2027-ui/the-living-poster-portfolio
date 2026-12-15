@@ -1,0 +1,71 @@
+import { social } from "./site";
+
+export const intro = [
+  "I studied life sciences at Hansraj College, then zoology with a minor in toxicology. My first job was in a lab at Dabur Research Foundation. My second was in sales and marketing at Grand Slam Fitness, where the thing under observation was people.",
+  "Now I’m at Masters’ Union, studying technology and business management and looking for brand and marketing roles.",
+];
+
+export type Story = {
+  id: string;
+  title: string;
+  body: string[];
+  link?: { href: string; label: string };
+};
+
+/** The stories behind each item on the shelf. Layout lives in components/Bookshelf.tsx. */
+export const stories = {
+  kitten: {
+    id: "kitten",
+    title: "I Wanted to Eat a Kitten. Science Says That’s Normal",
+    body: [
+      "I saw a kitten and wanted to eat it. The urge has a name, cuteness aggression, and this piece looks at why the brain does it.",
+      "Published on Medium, February 2026.",
+    ],
+    link: {
+      href: "https://medium.com/@diksha39matia/i-wanted-to-eat-a-kitten-science-says-thats-normal-4fbfff68800b",
+      label: "Read it on Medium",
+    },
+  },
+  doomscrolling: {
+    id: "doomscrolling",
+    title: "Doomscrolling Trap of Dating Apps",
+    body: [
+      "Why an hour of swiping can leave you overstimulated and empty at once. I wrote about how the apps are built, and the older wiring they work on.",
+      "Published on Medium, March 2026.",
+    ],
+    link: {
+      href: "https://medium.com/@diksha39matia/doomscrolling-trap-of-dating-apps-19268dae71f4",
+      label: "Read it on Medium",
+    },
+  },
+  terpsichorean: {
+    id: "terpsichorean",
+    title: "Terpsichorean",
+    body: [
+      "I was General Secretary of Hansraj College’s choreography society. We put on an annual festival, and I helped plan it across design, logistics and performance.",
+      "I also asked companies for money. That came to ₹35K in sponsorships, years before selling was my job.",
+    ],
+  },
+  toxicology: {
+    id: "toxicology",
+    title: "The lab years",
+    body: [
+      "My master’s was in zoology, with a minor in toxicology. I presented research at two national conferences and came first at one and second at the other.",
+      "After that I ran a test item unit at Dabur Research Foundation. Then I left the lab for sales and marketing.",
+    ],
+  },
+  hoop: {
+    id: "hoop",
+    title: "The hula hoop",
+    body: [
+      "I learned hula hooping from YouTube. During COVID I taught it online, so people learned it from a screen the same way I did.",
+    ],
+  },
+  foster: {
+    id: "foster",
+    title: "The foster animals",
+    body: ["I foster animals. There has been a cat and there has been a dog, and both deserve a spot on this page."],
+  },
+} satisfies Record<string, Story>;
+
+export const mediumProfile = social.medium.href;

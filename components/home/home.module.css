@@ -1,0 +1,298 @@
+.track {
+  position: relative;
+}
+.stage {
+  position: relative;
+  overflow: clip;
+}
+.poster,
+.scene {
+  position: relative;
+  min-height: 100svh;
+}
+
+.poster {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: var(--header);
+  overflow: clip;
+}
+
+/* poster layers, back to front */
+.sheet {
+  position: absolute;
+  right: -2%;
+  top: calc(var(--header) + 4%);
+  bottom: -6%;
+  width: 57%;
+  background: var(--pink);
+  clip-path: polygon(1.5% 1%, 48% 0, 100% 1.4%, 100% 100%, 0 99%, 0.6% 40%);
+}
+.sheet svg {
+  width: 100%;
+  height: 100%;
+}
+.name {
+  position: relative;
+  padding-inline: max(var(--gutter), calc((100vw - 1640px) / 2));
+}
+.name h1 {
+  font-size: min(18.4vw, 46svh);
+  line-height: 0.82;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cherry);
+  padding-top: 0.06em;
+}
+.copy {
+  position: relative;
+  margin-left: max(var(--gutter), calc((100vw - 1640px) / 2));
+  padding-block: 12px clamp(20px, 4.5svh, 56px);
+  width: min(45vw, 720px);
+}
+.opening {
+  font: 900 clamp(1.45rem, min(3.2vw, 5.3svh), 3.7rem) / 1.04 var(--font-display), Impact, sans-serif;
+  text-wrap: balance;
+}
+.opening span {
+  display: block;
+}
+.opening span + span {
+  margin-top: 0.35em;
+}
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0.8em;
+  font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+  color: var(--cobalt);
+}
+.caption svg {
+  width: 74px;
+  flex: none;
+  overflow: visible;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: clamp(14px, 2.6svh, 28px);
+}
+.first {
+  margin-top: 4px;
+}
+
+.zone {
+  z-index: 2;
+  position: absolute;
+  right: 11vw;
+  bottom: 0;
+  height: min(88% - var(--header) * 0.88, 62vw);
+  aspect-ratio: 600 / 860;
+  pointer-events: none;
+}
+.figure {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 900;
+  transform-origin: 50% 80%;
+  pointer-events: auto;
+}
+.figure > * {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.figure > svg {
+  overflow: visible;
+}
+.figure .still {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+/* the looping cut-out: a square picture, centred on the 600 x 900 figure */
+.figure > .loop {
+  width: 150%;
+  margin-left: -25%;
+}
+.loop > :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.loop > canvas {
+  opacity: 0;
+}
+.loop[data-playing] > canvas {
+  opacity: 1;
+}
+.loop[data-playing] > img {
+  opacity: 0;
+}
+.loop > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.pause {
+  position: absolute;
+  right: 12%;
+  bottom: 9%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  color: var(--cream);
+  clip-path: polygon(4% 6%, 52% 0, 97% 5%, 100% 94%, 46% 100%, 0 95%);
+  cursor: pointer;
+}
+.pause svg {
+  width: 20px;
+}
+
+.hoop {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.poster [data-part="front"] {
+  z-index: 3;
+}
+.hoopBase {
+  stroke: var(--cherry);
+}
+.hoopTape {
+  stroke: var(--cream);
+  stroke-dasharray: 2.4 2.6;
+  stroke-dashoffset: var(--spin, 0);
+}
+
+/* what the hoop opens on to */
+.scene {
+  --focus: var(--pink);
+  background: var(--cobalt);
+  color: var(--cream);
+  overflow: clip;
+  display: grid;
+  --scene-foot: clamp(36px, 6svh, 72px);
+  padding-block: calc(var(--header) + clamp(20px, 4svh, 56px)) var(--scene-foot);
+}
+/* pinned version, switched on by PosterStage */
+.track[data-live] {
+  --screen: 100lvh;
+}
+/* how far the visitor scrolls while the scene plays */
+.track[data-live]::after {
+  content: "";
+  display: block;
+  height: 150lvh;
+}
+/* The stage is as tall as the questions. If they are taller than the screen, the rest scrolls up afterwards. */
+.track[data-live] .stage {
+  position: sticky;
+  top: 0;
+}
+.track[data-live] .scene {
+  min-height: var(--screen);
+}
+.track[data-live] .poster {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  min-height: 0;
+  overflow: visible;
+}
+.track[data-live] .hoop {
+  display: block;
+  height: var(--screen);
+}
+.track[data-live] .poster .hoop {
+  overflow: visible;
+}
+.track[data-live] .still {
+  display: none;
+}
+.track[data-live] :is(.figure, .sheet, .name) {
+  will-change: transform;
+}
+
+@media (max-width: 800px) {
+  .name h1 {
+    font-size: 18.4vw;
+  }
+  .sheet {
+    top: calc(var(--header) + 34px);
+    bottom: 236px; /* about the height of the text below the figure */
+    right: -4%;
+    width: 78%;
+  }
+  .zone {
+    order: 2;
+    position: relative;
+    right: auto;
+    flex: 1 1 0;
+    min-height: 236px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    margin-top: -30px;
+    overflow: clip;
+    container-type: size;
+  }
+  .figure {
+    position: absolute;
+    left: 50%;
+    top: 4%;
+    width: min(84cqw, 71cqh);
+    margin-left: calc(min(84cqw, 71cqh) / -2);
+  }
+  .copy {
+    order: 3;
+    margin-left: 0;
+    width: 100%;
+    padding: 12px var(--gutter) 10px;
+  }
+  .opening {
+    font-size: clamp(1.32rem, 6vw, 2.1rem);
+  }
+  .opening span + span {
+    margin-top: 0.2em;
+  }
+  .caption {
+    margin-top: 0.35em;
+  }
+  .pause {
+    bottom: 15%;
+  }
+  .caption svg {
+    width: 44px;
+    transform: rotate(-70deg) scale(0.8);
+  }
+  .actions {
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .actions a {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 1rem;
+    font-size: 1.25rem;
+  }
+  .first {
+    font-size: 1rem;
+  }
+}
