@@ -13,9 +13,9 @@ export const site = {
 
 /** Set these once Diksha has approved them for publication. */
 export const contact: { email: string | null; phone: string | null; linkedin: string | null } = {
-  email: null,
-  phone: null,
-  linkedin: null,
+  email: "diksha.matia2027@mastersunion.org",
+  phone: "+91 70429 74539",
+  linkedin: "https://www.linkedin.com/in/diksha-matia/",
 };
 
 export const social = {
@@ -40,7 +40,8 @@ export const social = {
  * Put the approved public PDF in /public and set the path here,
  * e.g. "/diksha-matia-resume.pdf". The download links appear on their own.
  */
-export const resumePdf: string | null = null;
+export const resumePdf: string | null =
+  "https://drive.google.com/file/d/1hYUp7DmuuZ3tWcwTqwEURYBChFsgACru/view?usp=drive_link";
 
 export const nav = [
   { href: "/work", label: "Work" },

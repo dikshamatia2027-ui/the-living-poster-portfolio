@@ -27,14 +27,28 @@ export function ResumePage({ opening }: { opening?: boolean }) {
           for brand and marketing roles.
         </p>
         {resumePdf ? (
-          <a href={resumePdf} download className="btn">Download the PDF</a>
+          <a
+            href={resumePdf}
+            {...(resumePdf.startsWith("http")
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : { download: true })}
+            className="btn"
+          >
+            Download the PDF
+          </a>
         ) : (
           <Link href="/contact" className="btn">Contact me</Link>
         )}
         {(contact.email || contact.linkedin) && (
           <ul>
             {contact.email && <li><a className="link" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
-            {contact.linkedin && <li><a className="link" href={contact.linkedin}>LinkedIn</a></li>}
+            {contact.linkedin && (
+              <li>
+                <a className="link" href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              </li>
+            )}
           </ul>
         )}
       </div>

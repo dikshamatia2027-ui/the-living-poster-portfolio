@@ -27,7 +27,12 @@ export function ContactPage() {
           <ul className={s.list}>
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href}><strong><Cut seed={l.label.length} loose={0.7}>{l.label}</Cut></strong> {l.note}</a>
+                <a
+                  href={l.href}
+                  {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  <strong><Cut seed={l.label.length} loose={0.7}>{l.label}</Cut></strong> {l.note}
+                </a>
               </li>
             ))}
           </ul>

@@ -47,7 +47,12 @@ export const media = {
     alt: "Diksha Matia smiling, in a black blazer and pink top, with an illustrated hula hoop around the waist",
   } as Slot,
 
-  tenderSite: null as Slot,
+  tenderSite: {
+    src: "/images/tender-site.webp",
+    width: 1152,
+    height: 864,
+    alt: "The High Performance Sports Science Center floor at Tamil Nadu Physical Education and Sports University, with a lifting platform and strength equipment installed",
+  } as Slot,
 
   fredAgainReel: {
     src: "/images/reels/fred-again.webp",

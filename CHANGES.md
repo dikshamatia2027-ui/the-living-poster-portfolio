@@ -20,6 +20,38 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-17, Diksha (Antigravity): add LinkedIn profile link
+
+- **What:** Added Diksha's LinkedIn URL to `content/site.ts` so it appears on the Contact and Résumé pages (opening in a new tab).
+- **Why:** Diksha shared her LinkedIn profile to finish publishing her approved contact details.
+- **Files:** `content/site.ts`, `components/pages/Resume.tsx`, `docs/DECISIONS.md`, `CHANGES.md`.
+- **Checked:** types, lint and build.
+- **For the other person:** Contact details, résumé link and the Tamil Nadu facility photo are now all in place. Copy updates for Dropshipping, Jewelry and Work, plus a real iPhone test, are still pending.
+
+### 2026-12-17, Diksha (Antigravity): add phone, résumé link and Tamil Nadu facility photo
+
+- **What:** Published Diksha's phone number and Google Drive résumé link in `content/site.ts` (opening external links in a new tab on Résumé and Contact). Enhanced `PXL_20250909_100457512.jpg` from `Grand Slam Fitness/Tamil Nadu Project ` to remove window glare and sharpen clarity, saved it as `public/images/tender-site.webp`, and replaced the illustration in the Tamil Nadu university tender story.
+- **Why:** Diksha approved publishing her phone and résumé link and wanted a real (clarity-enhanced) Tamil Nadu project photo in the tender story.
+- **Files:** `content/site.ts`, `components/pages/Resume.tsx`, `components/pages/Contact.tsx`, `content/media.ts`, `public/images/tender-site.webp`, `docs/DECISIONS.md`, `CHANGES.md`.
+- **Checked:** types, lint and build.
+- **For the other person:** LinkedIn URL is still pending, along with the Dropshipping/Jewelry/Work copy updates and a real iPhone check.
+
+### 2026-12-17, Diksha (Antigravity): publish email address
+
+- **What:** Added Diksha's approved Masters' Union email address to `content/site.ts`, so it now appears on the Contact and Résumé pages.
+- **Why:** Diksha confirmed she wants `diksha.matia2027@mastersunion.org` visible on the site.
+- **Files:** `content/site.ts`, `docs/DECISIONS.md`, `CHANGES.md`.
+- **Checked:** types, lint and build.
+- **For the other person:** Phone number, LinkedIn URL and résumé PDF link are still waiting to be added once Diksha shares/confirms them.
+
+### 2026-12-16, Diksha (Antigravity): recorded answers to "Waiting for Diksha"
+
+- **What:** Recorded Diksha's answers to all six items in "Waiting for Diksha" and corrected the jewelry business backstory (started before her MBA, then used when the dropshipping team pivoted). No contact details or site pages were changed yet.
+- **Why:** To capture Diksha's decisions for both Diksha and Saprabh before making any edits to the site.
+- **Files:** `docs/DECISIONS.md`, `CHANGES.md`.
+- **Checked:** types, lint and build (documentation-only update; no site pages changed).
+- **For the other person:** Saprabh, see the updated "Waiting for Diksha" section and jewelry backstory in `docs/DECISIONS.md`. Diksha also added Tamil Nadu project photos to `Grand Slam Fitness/`.
+
 ### 2026-12-15, Saprabh (Claude Code): guides and this change log
 
 - **What:** Added `AGENTS.md` rules, `CLAUDE.md`, `docs/PROJECT.md`, `docs/DECISIONS.md` and this file. Removed an unused

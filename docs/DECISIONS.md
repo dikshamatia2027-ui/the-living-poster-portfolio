@@ -29,7 +29,7 @@ write less rather than guess.
 | **₹2.3 crore** | One tender only: Tamil Nadu Physical Education and Sports University, High Performance Sports Science Center. Diksha led it at Grand Slam Fitness, from first outreach to the win |
 | **₹4.5 crore+** | Annual revenue at Grand Slam Fitness **across multiple deals**. Never describe it as the tender |
 | **About ₹1.08 lakh** | Revenue of the dropshipping challenge, **made by the team**. Never describe it as the jewelry business |
-| The jewelry business | Diksha carried it on alone after the challenge. No revenue figure is given, so do not state one |
+| The jewelry business | Diksha started and ran it herself before her MBA; when the dropshipping team pivoted, they used her existing business to scale it up. No separate revenue figure is given, so do not state one |
 | Other job numbers | All in `content/work.ts`. They come from the résumé |
 | SpeakCoach.live | Diksha conceptualised and launched it. The résumé says "7+" speaking metrics and the live site says six, so the page gives no number |
 
@@ -70,14 +70,12 @@ Reduced motion, keyboard use, native scrolling, reading without JavaScript, and 
 
 ## Waiting for Diksha
 
-1. May the site show her **email, phone and LinkedIn**? Until she says yes, they stay out.
-2. Is there a **public résumé PDF**? Until then there is no download button.
-3. Do any of the Grand Slam photos show the **Tamil Nadu university**? If so, one can replace the drawing in the tender story. Until
-   then, do not caption any photo as that project.
-4. Are these lines right? They were written for her, not by her:
-   - Dropshipping: "Our first products weren't the ones that stuck", "media spend: one sheet of paper", and the captions "also on
-     sale" and "these ones stopped".
-   - Jewelry: "I run it myself" and "This one is mine."
-   - Work: "Then I took the presentations into the room" and "After this, I want to work in brand or marketing."
-5. Does she have the **original reel covers**? The current ones are small (360 x 640) and have a play button baked in.
-6. It has not been tried on a **real iPhone** yet.
+1. **Email, phone and LinkedIn:** Done — Diksha's Masters' Union email, phone number and LinkedIn profile are all published in `content/site.ts`.
+2. **Public résumé PDF:** Published in `content/site.ts` using Diksha's Google Drive link (opens in a new tab).
+3. **Tamil Nadu university photos:** Diksha added 12 real facility photos in `Grand Slam Fitness/Tamil Nadu Project `. Enhanced `PXL_20250909_100457512.jpg` (removed window glare and sharpened clarity without altering equipment or adding people), saved as `public/images/tender-site.webp`, and added it to `tenderSite` in `content/media.ts` to replace the drawing in the tender story.
+4. **Copy checks:**
+   - **Dropshipping:** "Our first products weren't the ones that stuck" is true (started with RC cars and toys before pivoting to jewelry). "media spend: one sheet of paper" needs updating because they did run ads — Diksha will check what ad details/content she has. She also has a dropshipping Instagram page to link.
+   - **Jewelry:** She started and ran the jewelry business herself before her MBA, and the team used her existing business to scale up when they pivoted in the dropshipping challenge. Confirm exact store name spelling before editing.
+   - **Work:** "Then I took the presentations into the room" feels a bit weird — replace with something more direct.
+5. **Consumer Gossip reel covers:** Keep the original Instagram thumbnails and link directly to her Instagram.
+6. **Real iPhone test:** Not tested on a real iPhone yet.
