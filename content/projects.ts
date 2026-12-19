@@ -118,7 +118,7 @@ export const projects: Project[] = [
     beats: [
       {
         label: "take two",
-        body: ["So we changed the product. The store moved to anti-tarnish jewelry, and we worked through where to source it, what to charge and how to sell it online."],
+        body: ["So we changed the product. We had started with RC cars and toys. We switched to anti-tarnish jewelry, from the business I already ran, and worked through where to source it, what to charge and how to sell it online."],
         shots: [
           {
             src: `${stall}/jewelry-trays.webp`, width: 1152, height: 1536, note: "the second idea",
@@ -153,35 +153,38 @@ export const projects: Project[] = [
     ],
     ending: {
       line: "About ₹1.08 lakh in revenue, as a team.",
-      body: "The challenge ended there. I kept selling the jewelry.",
-      link: { href: "/projects/anti-tarnish-jewelry", label: "What happened next" },
+      body: "The jewelry came from a business I started before the challenge.",
+      link: { href: "/projects/anti-tarnish-jewelry", label: "Where the jewelry came from" },
     },
   },
   {
     slug: "anti-tarnish-jewelry",
     title: "Anti-tarnish jewelry",
-    summary: "The side business I carried on by myself after the team challenge ended.",
+    summary: "My own anti-tarnish jewelry business, which our dropshipping team later used to scale up.",
     ground: "pink",
-    hook: "The challenge ended. I *didn’t*",
+    hook: "It was mine *first*",
     intro: [
-      "This starts where the dropshipping challenge stops. Our team had tried other products, then moved to anti-tarnish jewelry.",
-      "When it was over, I carried on selling it by myself.",
+      "Before I joined Masters’ Union, I started an anti-tarnish jewelry business and ran it by myself.",
+      "Then it got a bigger team.",
     ],
     beats: [
       {
-        label: "same product, smaller team",
-        body: ["It’s an independent side business now, and I run it myself. The challenge was the team’s. This one is mine."],
+        label: "then, a whole team",
+        body: [
+          "In the dropshipping challenge, our team started with RC cars and toys. They weren’t the ones that stuck.",
+          "So we switched to my jewelry, and used the business I already had to scale it up together.",
+        ],
         shots: [
           {
-            src: `${stall}/team-closeup.webp`, width: 1280, height: 960, wide: true, note: "before: all of us",
+            src: `${stall}/team-closeup.webp`, width: 1280, height: 960, wide: true, note: "the bigger team",
             alt: "Diksha and the team behind their stall at night, holding up a tote bag with a white cat on it",
           },
         ],
       },
     ],
     ending: {
-      line: "A team project became my own business.",
-      link: { href: "/projects/dropshipping-challenge", label: "Read how it started" },
+      line: "It started as mine. Then a whole team helped it grow.",
+      link: { href: "/projects/dropshipping-challenge", label: "Read the team’s side" },
     },
   },
 ];

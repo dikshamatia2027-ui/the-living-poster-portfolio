@@ -9,7 +9,7 @@ export function ContactPage() {
     contact.email && { href: `mailto:${contact.email}`, label: "Email", note: contact.email },
     contact.phone && { href: `tel:${contact.phone.replace(/\s/g, "")}`, label: "Phone", note: contact.phone },
     contact.linkedin && { href: contact.linkedin, label: "LinkedIn", note: "Profile and work history" },
-    resumePdf && { href: resumePdf, label: "Résumé", note: "Download the PDF" },
+    resumePdf && { href: resumePdf, label: "Résumé", note: resumePdf.startsWith("http") ? "Open my résumé" : "Download the PDF" },
   ].filter((x) => !!x);
   const links = [
     ...direct,

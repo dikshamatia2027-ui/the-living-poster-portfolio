@@ -20,6 +20,33 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-19, Saprabh (Claude Code): new landing page background
+
+- **What:** The pink striped panel behind Diksha on Home is gone. In its place, rings of cut paper spread slowly out from the hoop,
+  centred on her waist (they stay still for people who turn motion off). "DIKSHA MATIA" now has a cobalt second ink, slightly out
+  of register, like a two-colour print. The poster has crop marks in the corners and a printer's colour bar. A round cobalt sticker
+  says "Open to brand & marketing roles". The video, the hoop and the hero sentences are unchanged.
+  When you scroll, the sticker peels off and falls away before the hoop opens, so the hoop never cuts through it. The rings
+  travel with the hoop to the middle of the screen and spread as it opens, so the two move as one.
+- **Why:** Saprabh found the landing page background plain and wanted it to look more creative.
+- **Files:** `components/art/Ripples.tsx` (new), `components/home/home.module.css`, `components/home/PosterStage.tsx`,
+  `components/pages/Home.tsx`, `docs/DECISIONS.md`, `docs/PROJECT.md`.
+- **Checked:** types, lint and build. Home at 1211, 768, 375 and 320 px wide with no sideways scrolling, the scroll into "Before
+  you ask", and the Contact hoop opening on to Home. Not tried on a real iPhone.
+- **For the other person:** Diksha, see if you like the sticker's wording. It only restates what "Before you ask" says.
+
+### 2026-12-19, Saprabh (Claude Code): jewelry story order, résumé button, contact rule
+
+- **What:** The Jewelry and Dropshipping pages now say the jewelry business was Diksha's first, and the team used it to scale up after
+  RC cars and toys didn't work. The résumé button says "Open my résumé", because it opens Google Drive. `AGENTS.md` now says the
+  contact details are approved, instead of telling tools never to publish them.
+- **Why:** To match Diksha's answers in `docs/DECISIONS.md`.
+- **Files:** `content/projects.ts`, `components/pages/Resume.tsx`, `components/pages/Contact.tsx`, `AGENTS.md`, `docs/DECISIONS.md`.
+- **Checked:** types, lint and build. The Jewelry, Dropshipping, Résumé and Contact pages at desktop and phone widths.
+- **For the other person:** Diksha, please read the new Jewelry page. The new hook is "It was mine *first*". Still waiting for you:
+  what the dropshipping ads were (the "one sheet of paper" line is still there), the store name and Instagram page, and a new
+  line for "Then I took the presentations into the room".
+
 ### 2026-12-17, Diksha (Antigravity): add LinkedIn profile link
 
 - **What:** Added Diksha's LinkedIn URL to `content/site.ts` so it appears on the Contact and Résumé pages (opening in a new tab).

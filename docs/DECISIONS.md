@@ -37,7 +37,10 @@ write less rather than guess.
 
 **Home.** The video of Diksha hula hooping has its background removed and loops in the hero. Scrolling sends the poster through the
 hoop and opens on to "Before you ask", six questions a recruiter would ask. An earlier scene about the ₹2.3 crore tender was
-replaced by these questions because it felt awkward. Pets stay out of the hero.
+replaced by these questions because it felt awkward. Pets stay out of the hero. Behind her, rings of cut paper spread out from
+the hoop, centred on her waist and following the hoop to the middle when it opens (they replaced a pink striped panel, which looked too plain). The name has a second, cobalt ink
+printed slightly out of register, and the poster has printer's crop marks and a colour bar. A round sticker says she is open to
+brand and marketing roles, so a recruiter knows within a second. The video and the hoop animation were liked and stay as they are.
 
 **Work.** Told in the order it happened, under "I took a detour *through a lab*": internships, the lab, Grand Slam Fitness,
 Masters' Union. The timeline at the top matches the order of the sections. The tender has its own page, "One good meeting wasn't
@@ -75,7 +78,7 @@ Reduced motion, keyboard use, native scrolling, reading without JavaScript, and 
 3. **Tamil Nadu university photos:** Diksha added 12 real facility photos in `Grand Slam Fitness/Tamil Nadu Project `. Enhanced `PXL_20250909_100457512.jpg` (removed window glare and sharpened clarity without altering equipment or adding people), saved as `public/images/tender-site.webp`, and added it to `tenderSite` in `content/media.ts` to replace the drawing in the tender story.
 4. **Copy checks:**
    - **Dropshipping:** "Our first products weren't the ones that stuck" is true (started with RC cars and toys before pivoting to jewelry). "media spend: one sheet of paper" needs updating because they did run ads — Diksha will check what ad details/content she has. She also has a dropshipping Instagram page to link.
-   - **Jewelry:** She started and ran the jewelry business herself before her MBA, and the team used her existing business to scale up when they pivoted in the dropshipping challenge. Confirm exact store name spelling before editing.
+   - **Jewelry:** She started and ran the jewelry business herself before her MBA, and the team used her existing business to scale up when they pivoted in the dropshipping challenge. **Done:** the Jewelry and Dropshipping pages now tell it in that order. Still to do: the store name, once Diksha confirms the spelling.
    - **Work:** "Then I took the presentations into the room" feels a bit weird — replace with something more direct.
 5. **Consumer Gossip reel covers:** Keep the original Instagram thumbnails and link directly to her Instagram.
 6. **Real iPhone test:** Not tested on a real iPhone yet.

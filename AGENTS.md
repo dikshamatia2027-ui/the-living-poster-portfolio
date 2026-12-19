@@ -64,8 +64,9 @@ Do this before the first edit of a session, even for a small request.
 
 ## 5. Never do these without being told to
 
-- **Do not publish Diksha's email, phone number or LinkedIn, or a résumé PDF.** She has not approved it yet. Do not write them
-  in any file in this repository, including these documents. She can approve it herself.
+- **Diksha's email, phone number, LinkedIn and résumé link are published with her approval.** They live in `content/site.ts`.
+  Do not remove or change them unless she asks. Do not add any other personal details, such as a home address or a
+  personal email, without her approval.
 - Do not change the hero sentences or "me, a former lab coat". They are exact, including the lowercase.
 - Do not mix up the three money figures. See `docs/DECISIONS.md`.
 - Do not show likes, views or comment counts.

@@ -17,21 +17,84 @@
   justify-content: space-between;
   padding-top: var(--header);
   overflow: clip;
+  isolation: isolate;
+}
+/* printer's crop marks in the corners, as if the poster came straight off the press */
+.poster::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--header) + 6px) 14px 14px;
+  pointer-events: none;
+  opacity: 0.55;
+  --l: 1.5px;
+  --m: 22px;
+  background:
+    linear-gradient(var(--ink) 0 0) 0 0 / var(--m) var(--l),
+    linear-gradient(var(--ink) 0 0) 0 0 / var(--l) var(--m),
+    linear-gradient(var(--ink) 0 0) 100% 0 / var(--m) var(--l),
+    linear-gradient(var(--ink) 0 0) 100% 0 / var(--l) var(--m),
+    linear-gradient(var(--ink) 0 0) 0 100% / var(--m) var(--l),
+    linear-gradient(var(--ink) 0 0) 0 100% / var(--l) var(--m),
+    linear-gradient(var(--ink) 0 0) 100% 100% / var(--m) var(--l),
+    linear-gradient(var(--ink) 0 0) 100% 100% / var(--l) var(--m);
+  background-repeat: no-repeat;
+}
+/* and the colour bar the printer checks the inks against */
+.poster::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 11px;
+  height: 92px;
+  margin-top: -46px;
+  pointer-events: none;
+  background: linear-gradient(var(--cherry) 0 20%, var(--pink) 0 40%, var(--cobalt) 0 60%, var(--green) 0 80%, var(--ink) 0);
 }
 
 /* poster layers, back to front */
+/* The rings are centred on Diksha's waist, worked out from where .zone puts the figure. */
 .sheet {
+  --zh: min(88svh - var(--header) * 0.88, 62vw);
+  --zw: calc(var(--zh) * 600 / 860);
+  --r: calc(var(--zh) * 0.86);
   position: absolute;
-  right: -2%;
-  top: calc(var(--header) + 4%);
-  bottom: -6%;
-  width: 57%;
-  background: var(--pink);
-  clip-path: polygon(1.5% 1%, 48% 0, 100% 1.4%, 100% 100%, 0 99%, 0.6% 40%);
+  z-index: -1;
+  /* --wx and --wy are measured by PosterStage; the fallbacks are the same sums done by hand */
+  left: calc(var(--wx, 100% - 11vw - var(--zw) * 0.32) - var(--r));
+  top: calc(var(--wy, 100svh - var(--zh) + var(--zw) * 0.5617) - var(--r));
+  width: calc(var(--r) * 2);
+  aspect-ratio: 1;
 }
-.sheet svg {
+.ripples,
+.ripples > svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+}
+.ring {
+  transform: scale(var(--s));
+  opacity: var(--o);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ring {
+    animation: ripple 14s linear infinite;
+    animation-delay: calc(var(--i) / var(--n) * -14s);
+  }
+}
+@keyframes ripple {
+  from {
+    transform: scale(0.34);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
 }
 .name {
   position: relative;
@@ -44,6 +107,41 @@
   white-space: nowrap;
   color: var(--cherry);
   padding-top: 0.06em;
+  /* the second ink, printed a hair out of register */
+  text-shadow: 0.028em 0.024em 0 var(--cobalt);
+}
+/* a round sticker slapped on the poster */
+.sticker {
+  position: absolute;
+  left: calc(max(var(--gutter), (100vw - 1640px) / 2) + min(40vw, 640px));
+  top: calc(100% + 2svh);
+  display: grid;
+  place-content: center;
+  width: clamp(104px, 10.5vw, 150px);
+  aspect-ratio: 1;
+  padding: 0.6em;
+  border-radius: 50%;
+  background: var(--cobalt);
+  color: var(--cream);
+  font: 900 clamp(0.85rem, 1.05vw, 1.12rem) / 1 var(--font-display), Impact, sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  rotate: -11deg;
+  box-shadow: 0 0 0 4px var(--cream), 0 0 0 5.5px var(--cobalt);
+}
+/* As the scene starts, the sticker peels off and falls away, so the hoop never cuts through it. */
+.track[data-live] .sticker {
+  --peel: min(1, var(--off, 0) * 3.2);
+  opacity: calc(1 - var(--peel));
+  translate: calc(var(--peel) * -30px) calc(var(--peel) * 120px);
+  rotate: calc(-11deg - var(--peel) * 34deg);
+  scale: calc(1 - var(--peel) * 0.25);
+}
+.sticker span {
+  display: block;
+  font: 400 1.05em / 1.1 var(--font-hand), cursive;
+  text-transform: none;
+  color: var(--pink-pale);
 }
 .copy {
   position: relative;
@@ -85,7 +183,6 @@
 }
 
 .zone {
-  z-index: 2;
   position: absolute;
   right: 11vw;
   bottom: 0;
@@ -95,6 +192,7 @@
 }
 .figure {
   position: relative;
+  z-index: 2;
   width: 100%;
   aspect-ratio: 600 / 900;
   transform-origin: 50% 80%;
@@ -234,11 +332,21 @@
   .name h1 {
     font-size: 18.4vw;
   }
+  /* the figure sits in the middle band here, so the rings follow it there */
   .sheet {
-    top: calc(var(--header) + 34px);
-    bottom: 236px; /* about the height of the text below the figure */
-    right: -4%;
-    width: 78%;
+    --r: min(66vw, 40svh);
+    left: calc(var(--wx, 65%) - var(--r));
+    top: calc(var(--wy, 34svh) - var(--r));
+  }
+  .poster::after {
+    display: none;
+  }
+  .sticker {
+    left: var(--gutter);
+    top: calc(100% + 18px);
+    width: 88px;
+    font-size: 0.72rem;
+    box-shadow: 0 0 0 3px var(--cream), 0 0 0 4.5px var(--cobalt);
   }
   .zone {
     order: 2;

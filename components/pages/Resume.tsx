@@ -34,7 +34,7 @@ export function ResumePage({ opening }: { opening?: boolean }) {
               : { download: true })}
             className="btn"
           >
-            Download the PDF
+            {resumePdf.startsWith("http") ? "Open my résumé" : "Download the PDF"}
           </a>
         ) : (
           <Link href="/contact" className="btn">Contact me</Link>

@@ -6,7 +6,7 @@ import { arcs, HoopPaths, mix, seg } from "./hoop";
 import s from "./home.module.css";
 
 type Hoop = { x: number; y: number; rx: number; ry: number; rot: number };
-type Props = { hoop: Hoop; sheet: ReactNode; name: ReactNode; copy: ReactNode; figure: ReactNode; scene?: ReactNode };
+type Props = { hoop: Hoop; sheet: ReactNode; name: ReactNode; sticker?: ReactNode; copy: ReactNode; figure: ReactNode; scene?: ReactNode };
 
 /** Hoop thickness on the figure, in the 600 x 900 box. */
 const HOOP = 18;
@@ -16,7 +16,7 @@ const HOOP = 18;
  * out of the hoop, the hoop tips towards the reader, and the questions settle in behind it.
  * Without a scene it is just the poster, which is what another page's hoop shows before it opens on to Home.
  */
-export function PosterStage({ hoop, sheet, name, copy, figure, scene }: Props) {
+export function PosterStage({ hoop, sheet, name, sticker, copy, figure, scene }: Props) {
   const track = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const figureRef = useRef<HTMLDivElement>(null);
@@ -94,10 +94,16 @@ export function PosterStage({ hoop, sheet, name, copy, figure, scene }: Props) {
       setPaths(el.front, detached ? [] : [front], width);
       setPaths(el.top, detached && p < 0.98 ? [back, front] : [], width);
       st.style.setProperty("--spin", String(-spin));
+      st.style.setProperty("--off", off.toFixed(3));
 
       fig.style.transform = `translate(${-Math.cos(phase) * 16 * scale * swing}px, ${off * drop}px) rotate(${Math.cos(phase) * -1.6 * swing + off * 5}deg)`;
       el.name.style.transform = `translateY(${off * h * 0.012}px)`;
-      el.sheet.style.transform = `translate(${off * 3}%, ${off * 4}%) rotate(${off * 2.4}deg)`;
+      // The rings travel with the hoop: they leave the waist, reach the middle and spread as it opens.
+      const restX = figX + hoop.x * scale;
+      const restY = figY + hoop.y * scale;
+      const ringX = mix(mix(restX, w * 0.52, off), w / 2, open) - restX;
+      const ringY = mix(mix(restY, h * 0.44, off), h / 2, open) - restY;
+      el.sheet.style.transform = `translate(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px) scale(${(1 + open * 0.7).toFixed(3)})`;
       el.copy.style.transform = `translateX(${-off * w * 0.025}px)`;
 
       if (iris <= 0) el.scene.style.clipPath = "circle(0)";
@@ -204,6 +210,27 @@ export function PosterStage({ hoop, sheet, name, copy, figure, scene }: Props) {
     };
   }, [reduced, hoop, frozen]);
 
+  // The sheet is centred on the waist. CSS has a close guess; this makes it exact on every layout.
+  useLayoutEffect(() => {
+    const poster = stage.current!.querySelector<HTMLElement>('[data-part="poster"]')!;
+    const fig = figureRef.current!;
+    const zone = fig.parentElement!;
+    const place = () => {
+      const p = poster.getBoundingClientRect();
+      const z = zone.getBoundingClientRect();
+      // offsets ignore the transforms the scene puts on the figure
+      const x = z.left - p.left + fig.offsetLeft + fig.offsetWidth * (hoop.x / 600);
+      const y = z.top - p.top + fig.offsetTop + fig.offsetWidth * 1.5 * (hoop.y / 900);
+      poster.style.setProperty("--wx", `${Math.round(x)}px`);
+      poster.style.setProperty("--wy", `${Math.round(y)}px`);
+    };
+    place();
+    const watch = new ResizeObserver(place);
+    watch.observe(poster);
+    watch.observe(zone);
+    return () => watch.disconnect();
+  }, [hoop]);
+
   // Keyboard focus moves the scene to wherever the focused link can be seen.
   useEffect(() => {
     const t = track.current!;
@@ -227,7 +254,7 @@ export function PosterStage({ hoop, sheet, name, copy, figure, scene }: Props) {
       <div ref={stage} className={s.stage}>
         <div className={s.poster} data-part="poster">
           <div className={s.sheet} data-part="sheet">{sheet}</div>
-          <div className={s.name} data-part="name">{name}</div>
+          <div className={s.name} data-part="name">{name}{sticker}</div>
           <div className={s.copy} data-part="copy">{copy}</div>
           <svg className={s.hoop} data-part="back" aria-hidden="true"><HoopPaths d={[""]} /></svg>
           <div className={s.zone}>

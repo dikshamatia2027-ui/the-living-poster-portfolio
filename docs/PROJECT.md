@@ -53,7 +53,7 @@ Colours and sizes are at the top of `app/globals.css`: `--cream`, `--paper`, `--
 | Mansalva | Handwriting (`hand`) |
 
 Shared pieces: `Cut` (hand-cut lettering), `Hook`, `StoryBeat` and `Ending` (in `components/Story.tsx`), `Picture` (photo, or
-illustration if there is none), `StripeField` and `CheckField` (backgrounds), and the `btn`, `btn paper` and `btn ink` buttons.
+illustration if there is none), `StripeField` and `CheckField` (backgrounds), `Ripples` (the rings behind Diksha on Home), and the `btn`, `btn paper` and `btn ink` buttons.
 
 ## The moving parts
 

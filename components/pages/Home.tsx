@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Cut } from "@/components/Cut";
 import { Picture } from "@/components/Picture";
 import { LabCoat, WAIST } from "@/components/art/LabCoat";
-import { StripeField } from "@/components/art/ReelCovers";
+import { Ripples } from "@/components/art/Ripples";
 import { HeroLoop } from "@/components/home/HeroLoop";
 import { PosterStage } from "@/components/home/PosterStage";
 import { Questions } from "@/components/home/Questions";
@@ -20,12 +20,13 @@ export function HomePage({ opening }: { opening?: boolean }) {
     <>
       <PosterStage
         hoop={still}
-        sheet={<StripeField color="var(--pink-pale)" count={8} w={900} h={900} wave={10} waves={1.5} seed={5} fill={0.46} />}
+        sheet={<Ripples className={s.ripples} ringClass={s.ring} />}
         name={
           <h1>
             <Cut seed={3} loose={1.1}>{site.name}</Cut>
           </h1>
         }
+        sticker={<p className={s.sticker}><span>Open to</span> brand &amp; marketing <span>roles</span></p>}
         copy={
           <>
             <p className={s.opening}>
