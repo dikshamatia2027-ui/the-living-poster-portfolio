@@ -1,4 +1,3 @@
-import { stories } from "./about";
 import { tender } from "./work";
 
 export type Question = { q: string; a: string; link?: { href: string; label: string } };
@@ -6,30 +5,30 @@ export type Question = { q: string; a: string; link?: { href: string; label: str
 /** "Before you ask" on the home page. Six fit the layout: 1 to 3 on the left, 4 to 6 on the right. */
 export const questions: Question[] = [
   {
-    q: "What are you looking for?",
-    a: "A brand or marketing role. I’m at Masters’ Union right now, studying technology and business management.",
+    q: "What kind of roles are you looking for?",
+    a: "Brand management and marketing roles. I’m currently doing my PGP in Technology & Business Management at Masters’ Union, building on two and a half years in B2B sales and marketing.",
   },
   {
-    q: "How long have you been at this?",
-    a: "Since 2019, when I was a marketing intern. The longest stretch was two and a half years in sales and marketing at Grand Slam Fitness.",
+    q: "What’s your track record so far?",
+    a: "I started with marketing and content internships in 2019, worked in a GLP research lab at Dabur, and spent two and a half years at Grand Slam Fitness. Across multiple deals there, I brought in ₹4.5 crore+ in annual revenue and built 50+ institutional partnerships.",
   },
   {
-    q: "Can you actually sell?",
-    a: `I led a ₹${tender.value} university tender, from the first outreach to the win.`,
+    q: "Can you own a big deal end to end?",
+    a: `Yes. I led a ₹${tender.value} tender for ${tender.client}’s ${tender.centre}, from first stakeholder outreach and product demos through to winning the bid.`,
     link: { href: tender.href, label: "Read the case study" },
   },
   {
-    q: "What good is a zoology degree in marketing?",
-    a: "Good practice for explaining things. I came first presenting research at one national conference, and second at another.",
+    q: "Why does a science background help in brand and marketing?",
+    a: "It trains you to observe carefully, question assumptions, and back up claims with evidence. At Grand Slam Fitness, that helped me turn technical product specs into clear customer benefits.",
   },
   {
-    q: "What do you do when it isn’t working?",
-    a: "Change it. Our dropshipping team dropped its first products, switched to anti-tarnish jewelry and made about ₹1.08 lakh.",
-    link: { href: "/projects/dropshipping-challenge", label: "See the project" },
+    q: "What part of marketing do you actually love doing?",
+    a: "Figuring out why people choose one brand over another, and turning that insight into a clear story. That is what drives my campaigns, my brand breakdowns on Consumer Gossip, and my essays on Medium.",
+    link: { href: "/work", label: "See my work" },
   },
   {
-    q: "What’s your weakness?",
-    a: "Kittens. I wrote a whole article on why I want to eat them. Science says that’s normal.",
-    link: { href: stories.kitten.link.href, label: "Read it on Medium" },
+    q: "Have you worked on consumer brands too, or only B2B?",
+    a: "Both. Outside B2B, I started my own anti-tarnish jewelry store before my MBA, conceptualised and launched an AI speaking app called SpeakCoach.live, and break down brand strategy and consumer psychology on Consumer Gossip and Medium.",
+    link: { href: "/projects", label: "Explore my projects" },
   },
 ];

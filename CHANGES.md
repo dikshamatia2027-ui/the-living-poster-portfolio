@@ -20,6 +20,14 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-19, Diksha (Antigravity): rewrite "Before you ask" for a more serious brand & marketing tone
+
+- **What:** Replaced all six Q&As in `content/questions.ts`. Removed the kittens weakness joke and the research conference mention, and added direct recruiter questions covering what drives Diksha's marketing work and her consumer/D2C projects. Added a rule to `docs/DECISIONS.md` never to use em dashes in site copy.
+- **Why:** Reviewers told Diksha the old "Before you ask" section (especially "What's your weakness? Kittens.") made the portfolio look less serious. Diksha also asked not to use em dashes in any copy.
+- **Files:** `content/questions.ts`, `docs/DECISIONS.md`, `CHANGES.md`.
+- **Checked:** types, lint and build.
+- **For the other person:** Saprabh, note the new voice rule in `docs/DECISIONS.md`: no em dashes in site copy, and keep recruiter-facing sections serious and credible.
+
 ### 2026-12-19, Saprabh (Claude Code): new landing page background
 
 - **What:** The pink striped panel behind Diksha on Home is gone. In its place, rings of cut paper spread slowly out from the hoop,

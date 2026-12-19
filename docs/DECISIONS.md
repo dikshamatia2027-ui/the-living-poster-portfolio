@@ -19,8 +19,9 @@ it from YouTube and taught it online during COVID.
 
 ## Voice
 
-First person, plain, a little cheeky. Short sentences. Start with what is interesting, then prove it. If a detail is not known,
-write less rather than guess.
+First person, plain, confident and credible. Short sentences. Start with what is interesting, then prove it. If a detail is not known,
+write less rather than guess. **Never use em dashes (`—`) in site copy.** Keep playful or personal details (like the kittens article)
+on the About page, not in recruiter-facing sections like "Before you ask".
 
 ## Facts that are safe to use
 
