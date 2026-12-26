@@ -20,6 +20,13 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-26, Diksha (Antigravity): move "Before you ask" onto the About page
+
+- **What:** Placed the "Before you ask" section directly on the About page below "Off the clock" (above the footer), and removed the standalone `/before-you-ask` route so visitors do not have to scroll through an extra hoop. The hoop cycle is back to the six menu pages (Home, Work, Projects, About, Résumé, Contact).
+- **Why:** Diksha wanted "Before you ask" as a band on the About page below "Off the clock" rather than an extra page requiring more scrolling.
+- **Files:** `components/pages/About.tsx`, `content/journey.ts`, `components/PageShell.tsx`, `app/sitemap.ts`, removed `app/before-you-ask/page.tsx` and `components/pages/BeforeYouAsk.tsx`, `docs/DECISIONS.md`, `docs/PROJECT.md`, `README.md`, `CHANGES.md`.
+- **Checked:** types, lint, build, and browser check at desktop and phone widths.
+
 ### 2026-12-26, Diksha (Antigravity): work first on Home, "Before you ask" moved, slower and reversible scrolling
 
 - **What:** The Home hoop now opens on to "What I've done", six proof points that link to the tender, Grand Slam Fitness,

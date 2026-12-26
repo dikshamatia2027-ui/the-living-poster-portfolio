@@ -39,13 +39,10 @@ on the About page, not in recruiter-facing sections like "Before you ask".
 **Home.** The video of Diksha hula hooping has its background removed and loops in the hero. Scrolling sends the poster through the
 hoop and opens on to "What I've done", six proof points that link to the work (the tender, Grand Slam Fitness, campaigns,
 SpeakCoach, Consumer Gossip, the dropshipping challenge). This used to open on to "Before you ask", but a reviewer said visitors
-want to see the work first, so the questions moved to their own page just before Contact. Pets stay out of the hero. Behind her, rings of cut paper spread out from
+want to see the work first, so the questions moved onto the About page below "Off the clock". Pets stay out of the hero. Behind her, rings of cut paper spread out from
 the hoop, centred on her waist and following the hoop to the middle when it opens (they replaced a pink striped panel, which looked too plain). The name has a second, cobalt ink
 printed slightly out of register, and the poster has printer's crop marks and a colour bar. A round sticker says she is open to
 brand and marketing roles, so a recruiter knows within a second. The video and the hoop animation were liked and stay as they are.
-
-**Before you ask.** Its own page at `/before-you-ask`, second to last, between Résumé and Contact. Six serious recruiter questions.
-It is reached through the hoops, not the menu, so the menu stays short.
 
 **Work.** Told in the order it happened, under "I took a detour *through a lab*": internships, the lab, Grand Slam Fitness,
 Masters' Union. The timeline at the top matches the order of the sections. The tender has its own page, "One good meeting wasn't
@@ -56,14 +53,14 @@ ending. The structure was inspired by worksruthi.com. Only the way of telling wa
 
 **Consumer Gossip.** Uses the real covers of the two reels, not illustrations.
 
-**About.** A bookshelf. Each object opens a short story. This is where the pets live.
+**About.** A bookshelf. Each object opens a short story. This is where the pets live. Below "Off the clock", it includes the "Before you ask" section (six serious recruiter questions), so visitors do not have to scroll through an extra page to read them.
 
 ## How it moves
 
 - **The hoop lies in the footer of every page.** Scroll past the end and it lifts up, opens and shows the next page. It should feel
   casual, like something left on the floor. An earlier version had its own big striped section, and that was rejected.
-- **One rule for where hoops lead.** On the main pages the hoop goes to the next page (Home, Work, Projects, About, Résumé, Before
-  you ask, Contact), then back round to Home.
+- **One rule for where hoops lead.** On the six menu pages the hoop goes to the next page (Home, Work, Projects, About, Résumé,
+  Contact), then back round to Home.
   Inside a project or the tender story it goes **back** to Projects or Work. It used to go from one project to the next, and that
   was confusing. The destination is written under the hoop.
 - **"More projects"** at the end of each project lets people choose the next one.
