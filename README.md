@@ -51,7 +51,8 @@ production domain. To override that, set `url` in `content/site.ts`.
 | About text and bookshelf stories | `content/about.ts` |
 | Photos | `content/media.ts` |
 | Home page text | `components/pages/Home.tsx` |
-| "Before you ask" questions on Home | `content/questions.ts` |
+| "Before you ask" questions (their own page, before Contact) | `content/questions.ts` |
+| "What I've done" on Home | `content/highlights.ts` |
 | The hoop in each footer: which page it leads to, where it lies | `content/journey.ts` |
 
 **Contact details.** `email`, `phone` and `linkedin` start as `null`, so they are not shown. Fill one in and it appears
@@ -84,7 +85,7 @@ Visitors who prefer reduced motion get the still picture. Set `heroLoop` to `nul
 **Work stories.** `workStory` in `content/work.ts` is the Work page in the order it happened, and `tender` holds the tender
 story. They use the same `hook` and `beats` format. The Résumé page uses the plain facts in the same file.
 
-**Where the hoops lead.** On the six menu pages the hoop goes to the next page in the menu. On a story (a project or the tender)
+**Where the hoops lead.** On the main pages (Home, Work, Projects, About, Résumé, Before you ask, Contact) the hoop goes to the next one. On a story (a project or the tender)
 it goes back to Projects or Work. The name of the page is written under the hoop.
 
 The sharing image is `app/opengraph-image.png`. Replace it if the hero changes.

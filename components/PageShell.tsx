@@ -2,6 +2,7 @@ import { ViewTransition, type ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { HoopDoor } from "@/components/HoopDoor";
 import { AboutPage } from "@/components/pages/About";
+import { BeforeYouAskPage } from "@/components/pages/BeforeYouAsk";
 import { ContactPage } from "@/components/pages/Contact";
 import { HomePage } from "@/components/pages/Home";
 import { ProjectsPage } from "@/components/pages/Projects";
@@ -17,6 +18,7 @@ function Opening({ href }: { href: string }) {
     case "/projects": return <ProjectsPage opening />;
     case "/about": return <AboutPage />;
     case "/resume": return <ResumePage opening />;
+    case "/before-you-ask": return <BeforeYouAskPage />;
     case "/contact": return <ContactPage />;
   }
 }

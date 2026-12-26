@@ -7,13 +7,14 @@ variables. Every page is built ahead of time. To run it, see `README.md`.
 
 | Address | Page body | Words |
 | --- | --- | --- |
-| `/` | `components/pages/Home.tsx` | In that file, plus `content/questions.ts` |
+| `/` | `components/pages/Home.tsx` | In that file, plus `content/highlights.ts` ("What I've done") |
 | `/work` | `components/pages/Work.tsx` | `workStory` in `content/work.ts` |
 | `/work/university-sports-science-centre` | `app/work/university-sports-science-centre/page.tsx` | `tender` in `content/work.ts` |
 | `/projects` | `components/pages/Projects.tsx` | `content/projects.ts` |
 | `/projects/...` (four) | `components/pages/Project.tsx` | `content/projects.ts` |
 | `/about` | `components/pages/About.tsx` | `content/about.ts` |
 | `/resume` | `components/pages/Resume.tsx` | `content/work.ts` |
+| `/before-you-ask` | `components/pages/BeforeYouAsk.tsx` | `content/questions.ts` |
 | `/contact` | `components/pages/Contact.tsx` | `content/site.ts` |
 
 Files in `app/` hold the page titles and wrap the body in `PageShell`. The bodies live in `components/pages/` because the hoop on

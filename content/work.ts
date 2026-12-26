@@ -10,21 +10,37 @@ export const tender = {
     "I led a ₹2.3 crore university tender at Grand Slam Fitness, from the first stakeholder outreach to the win.",
   hook: "One good meeting wasn’t *enough*",
   intro: [
-    "Tamil Nadu Physical Education and Sports University wanted to upgrade its High Performance Sports Science Center. The upgrade went to tender.",
-    "I led the work on it at Grand Slam Fitness, from the first hello to the win.",
+    "Tamil Nadu Physical Education and Sports University was planning to upgrade its High Performance Sports Science Center.",
+    "I led the B2G effort for Grand Slam Fitness, from mapping South India to winning the ₹2.3 crore tender.",
   ],
   beats: [
     {
-      label: "hello",
-      body: ["It started with outreach. I made the first contact with the university’s stakeholders and opened the conversation about the upgrade."],
+      label: "map the market",
+      body: [
+        "Right after finishing my training at Grand Slam Fitness, I took charge of the B2G segment and looked for markets where sports science equipment had strong demand but our presence was still low. South India stood out.",
+        "For 10 to 15 days, I mapped every booming southern city: the top 10 sports science centres, hospitals, universities, and upcoming government initiatives. Then I reached out to each one and asked to meet in person.",
+      ],
     },
     {
-      label: "hello again",
-      body: ["And again. It took more than one good meeting, so I kept going back and kept the conversation moving."],
+      label: "six cities, face to face",
+      body: [
+        "I travelled across Chennai, Puducherry, Kovalam, Trivandrum, Bengaluru, and Hyderabad to meet decision-makers directly. One of those visits was Tamil Nadu Physical Education and Sports University.",
+        "I met the Head of the Sports Science Department, the Head of Exercise Physiology, and the Dean, learned about their planned centre upgrade, and shared our proposal.",
+      ],
+    },
+    {
+      label: "the real hurdle",
+      body: [
+        "Back in Delhi, two challenges were clear. Government procurement moves slowly, and trusting a brand that was new to them with a budget this size was a big ask.",
+        "I stayed in touch every two weeks, not with generic follow-ups, but with real updates on our technology and product upgrades.",
+      ],
     },
     {
       label: "show them",
-      body: ["Talking only gets you so far. I took the stakeholders through product demonstrations, so they could see what the upgrade would involve."],
+      body: [
+        "To earn their confidence, I leaned on evidence. I shared published research papers and articles backing the equipment, invited their team to see the machines in person, and set up direct online meetings between the university stakeholders and our global OEM partners.",
+        "That sustained, proof-led effort paid off. The university released the ₹2.3 crore tender, and Grand Slam Fitness won the award.",
+      ],
     },
   ] as Beat[],
 };
@@ -35,7 +51,7 @@ export const workStory = {
   hook: "I took a detour *through a lab*",
   start: {
     hook: "It started with *marketing*",
-    body: "I got my first marketing internship in 2019, while I was studying life sciences. Two more followed: social media, then healthcare writing.",
+    body: "I started with social media marketing internships in 2019 while studying life sciences, across Woovly, Writm, Eprise Trends, and later healthcare content writing at Dr Microbiologist.",
   },
   lab: {
     hook: "Then I put on a *lab coat*",
@@ -175,20 +191,26 @@ export const internships = [
   {
     company: "Dr Microbiologist",
     role: "Content Intern",
-    year: "2021",
-    body: "Wrote 40+ research-backed healthcare articles. Audience engagement rose 20%.",
+    year: "Dec 2020 to Jan 2021",
+    body: "Produced 40+ research-backed healthcare articles online by translating complex science into reader-friendly, SEO-optimised content.",
   },
   {
     company: "Eprise Trends",
     role: "Social Media Intern",
-    year: "2020",
-    body: "Planned and scheduled 60+ social posts. Audience engagement rose 18%.",
+    year: "Sep to Oct 2019",
+    body: "Planned and published 60+ social posts for an apparel label. Audience engagement rose 18%.",
   },
   {
     company: "Writm",
-    role: "Marketing Intern",
-    year: "2019",
-    body: "Worked on targeted content and campaign messaging. Reach rose 25% and sign-ups 20%.",
+    role: "Social Media Marketing Intern",
+    year: "Jun to Jul 2019",
+    body: "Grew user sign-ups by 20% and campaign reach by 25% through targeted social content, and co-created a 20-day app launch social strategy.",
+  },
+  {
+    company: "Woovly",
+    role: "Social Media Marketing Intern",
+    year: "Feb to Apr 2019",
+    body: "Drove user enrolment through audience-acquisition tasks and created videos on bucket-list themes across multiple campaign rounds.",
   },
 ];
 
@@ -209,28 +231,38 @@ export const education = [
     school: "Hansraj College, University of Delhi",
     degree: "B.Sc. Life Sciences",
     dates: "2018 to 2021",
-    note: "CGPA 8.23/10. General Secretary of Terpsichorean, the choreography society.",
+    note: "CGPA 8.23/10. Core Member of Terpsichorean, the choreography dance society.",
   },
 ];
 
 export const achievements = [
   "National finalist among 3,798 teams, Consulting Consortium, ISB.",
-  "First place for research presentation, National Conference on Biotechnology in Drug Delivery.",
-  "Second place for research presentation, National Symposium on Pharmaceutical Technologies.",
+  "First place for poster presentation, National Conference on Biotechnology in Drug Delivery, Saurashtra University.",
+  "Second place for oral presentation, National Symposium on Pharma Technologies & Infertility, Gujarat University.",
 ];
 
 export const leadership = {
-  title: "General Secretary, Terpsichorean",
-  place: "Choreography society, Hansraj College",
+  title: "Core Member, Terpsichorean",
+  place: "Choreography dance society, Hansraj College",
   dates: "2018 to 2020",
   points: [
-    "Led end-to-end planning of the annual choreography festival across design, logistics and performance teams.",
-    "Secured ₹35K in sponsorships and coordinated 25+ stakeholders.",
+    "Delivered the annual choreography festival by leading end-to-end planning across design, logistics and performers.",
+    "Secured ₹35K in sponsorships by negotiating corporate partnerships and commercial collaborations.",
+    "Coordinated 25+ stakeholders, including sponsors, vendors and operations teams.",
+  ],
+};
+
+export const volunteering = {
+  title: "Volunteer Teacher, Leaders For Tomorrow",
+  place: "Delhi",
+  dates: "Aug 2017 to Mar 2019",
+  points: [
+    "Taught underprivileged children social and life skills alongside their academics to support all-round development.",
   ],
 };
 
 export const skills = {
-  Marketing: "Campaign management, consumer insights, market research, market expansion",
-  Commercial: "B2B sales, business development, key accounts, partnerships, pipeline and stakeholder management",
+  "Sales & Accounts": "B2B sales, business & partnership development, key account management, pipeline management",
+  "Marketing & Insights": "Campaign management, market research, consumer insights, market expansion, stakeholder management",
   Tools: "Microsoft Excel, Microsoft PowerPoint, Canva, Google Analytics",
 };

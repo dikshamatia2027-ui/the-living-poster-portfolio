@@ -20,6 +20,31 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-26, Diksha (Antigravity): work first on Home, "Before you ask" moved, slower and reversible scrolling
+
+- **What:** The Home hoop now opens on to "What I've done", six proof points that link to the tender, Grand Slam Fitness,
+  campaigns, SpeakCoach, Consumer Gossip and the dropshipping challenge. "Before you ask" moved to its own page,
+  `/before-you-ask`, between Résumé and Contact (reached through the hoops, not the menu). The Home scene and every footer hoop
+  now take longer to scroll through. Scrolling up at the very top of any main page (except Home) goes back to the page before it
+  and smoothly animates the hoop closing back into that page's footer, even if the visitor came by the menu, and on touch screens too.
+- **Why:** A reviewer told Diksha that visitors want to see the work first, that "Before you ask" should be second to last, that
+  the scroll animations were too fast, and that there was no way to scroll back.
+- **Files:** `content/highlights.ts` (new), `components/pages/BeforeYouAsk.tsx` (new), `app/before-you-ask/page.tsx` (new),
+  `components/home/Questions.tsx`, `components/pages/Home.tsx`, `content/journey.ts`, `components/PageShell.tsx`,
+  `components/HoopDoor.tsx`, `components/hoopdoor.module.css`, `components/home/home.module.css`, `app/sitemap.ts`,
+  `docs/DECISIONS.md`, `docs/PROJECT.md`, `README.md`.
+- **Checked:** types, lint and build.
+- **For the other person:** Saprabh, this touches the hoop code (`HoopDoor.tsx`, `journey.ts`). If your `threeJs` branch changes
+  those, please check before merging. The hero sentence is unchanged; Diksha may rewrite it in her own words later.
+
+### 2026-12-25, Diksha (Antigravity): sync updated résumé details and deepen Tamil Nadu tender story
+
+- **What:** Rewrote the Tamil Nadu university tender case study in `content/work.ts` with Diksha's real B2G story (South India market mapping, 6-city trip, stakeholder meetings, research papers and OEM demos). Synced the site with Diksha's updated résumé PDF: new professional summary on Résumé, updated Terpsichorean role from General Secretary to Core Member, added Woovly internship and Leaders For Tomorrow volunteering, updated internship details and skills headings, and added The Consumer Gossip Radar (3x/week Gemini AI + GitHub Actions workflow) to the Consumer Gossip project page.
+- **Why:** Diksha shared the full Tamil Nadu tender story and uploaded her updated résumé PDF.
+- **Files:** `content/work.ts`, `content/about.ts`, `content/projects.ts`, `components/pages/Resume.tsx`, `CHANGES.md`.
+- **Checked:** types, lint and build.
+- **For the other person:** Saprabh, Diksha also got portfolio review feedback to rethink the hero line, move "Before you ask" later in the flow, slow down scroll animations, and make reverse scrolling smoother. Waiting for Diksha's go-ahead on those structural changes before touching layout or `AGENTS.md`.
+
 ### 2026-12-19, Diksha (Antigravity): rewrite "Before you ask" for a more serious brand & marketing tone
 
 - **What:** Replaced all six Q&As in `content/questions.ts`. Removed the kittens weakness joke and the research conference mention, and added direct recruiter questions covering what drives Diksha's marketing work and her consumer/D2C projects. Added a rule to `docs/DECISIONS.md` never to use em dashes in site copy.

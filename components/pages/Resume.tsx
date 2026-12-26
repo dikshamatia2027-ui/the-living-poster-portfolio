@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Cut } from "@/components/Cut";
 import { projects } from "@/content/projects";
 import { contact, resumePdf } from "@/content/site";
-import { achievements, dabur, education, grandSlam, internships, leadership, skills, tender } from "@/content/work";
+import { achievements, dabur, education, grandSlam, internships, leadership, skills, tender, volunteering } from "@/content/work";
 import s from "@/app/resume/resume.module.css";
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
@@ -23,8 +23,9 @@ export function ResumePage({ opening }: { opening?: boolean }) {
       <div className={`wrap ${s.top}`}>
         <h1 className="title"><Cut seed={9}>Résumé</Cut></h1>
         <p className="lede">
-          Two and a half years in sales and marketing, after a master’s in zoology with a minor in toxicology. Looking
-          for brand and marketing roles.
+          Sales and marketing professional with 2+ years turning product benefits into clear messages, campaigns and
+          sales material. Generated ₹4.5 Cr+ annual revenue, lifted product adoption by 25%, launched SpeakCoach, and
+          automated a 3x/week marketing insights workflow.
         </p>
         {resumePdf ? (
           <a
@@ -108,6 +109,13 @@ export function ResumePage({ opening }: { opening?: boolean }) {
                 <h3>{leadership.title}</h3>
                 <p className={s.meta}>{leadership.place}, {leadership.dates}</p>
                 <List points={leadership.points} />
+              </article>
+            </Block>
+            <Block title="Volunteering">
+              <article className={s.item}>
+                <h3>{volunteering.title}</h3>
+                <p className={s.meta}>{volunteering.place}, {volunteering.dates}</p>
+                <List points={volunteering.points} />
               </article>
             </Block>
             <Block title="Achievements">

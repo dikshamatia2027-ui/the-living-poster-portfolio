@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode }
 import { Footer } from "@/components/Footer";
 import { arcs, HoopPaths, mix, seg } from "@/components/home/hoop";
 import type { Stop } from "@/content/journey";
+import { previous } from "@/content/journey";
 import s from "./hoopdoor.module.css";
 
 type Props = { at: string; stop: Stop; opening: ReactNode; children: ReactNode };
@@ -42,9 +43,15 @@ export function HoopDoor({ at, stop, opening, children }: Props) {
   useLayoutEffect(() => {
     const t = track.current!;
     const pg = page.current!;
-    let live = false, leaving = false;
+    let live = false, leaving = false, startedClose = false;
     let start = 0, length = 1, w = 0, h = 0, x0 = 0, y0 = 0, scale = 1;
-    let lastY = window.scrollY, lastWheel = 0;
+    let lastY = window.scrollY, lastWheel = 0, closeRaf = 0;
+
+    const stopClose = () => {
+      if (!closeRaf) return;
+      cancelAnimationFrame(closeRaf);
+      closeRaf = 0;
+    };
 
     const came = arriving?.to === at ? arriving : null;
     if (!came) trail.length = 0;
@@ -89,9 +96,9 @@ export function HoopDoor({ at, stop, opening, children }: Props) {
       if (y > start - h * 1.5) setNear(true);
       const p = Math.min(1, Math.max(0, (y - start) / length));
       // A leap to the very end (a reload, the Back button) stops at the end of this page.
-      if (p > 0.9 && !came?.up && y - before > length * 0.6) return window.scrollTo(0, start);
+      if (p > 0.9 && !came?.up && !closeRaf && y - before > length * 0.6) return window.scrollTo(0, start);
       render(p);
-      if (p < 1 || y <= before) return;
+      if (p < 1 || y <= before || closeRaf) return;
       leaving = true;
       trail.push(at);
       arriving = { to: next, up: false };
@@ -120,13 +127,34 @@ export function HoopDoor({ at, stop, opening, children }: Props) {
       pg.style.top = `${h - size}px`;
       start = size - h;
       length = runway.current!.offsetHeight - 2;
-      if (arriving?.up && came) {
+      if (arriving?.up && came && !startedClose) {
+        startedClose = true;
+        arriving = null;
         setNear(true);
-        window.scrollTo(0, start + length - 3);
-        lastY = window.scrollY;
-        render((lastY - start) / length);
+        const fromY = start + length - 2;
+        window.scrollTo(0, fromY);
+        lastY = fromY;
+        render((fromY - start) / length);
+        // Smoothly close the hoop in reverse so the visitor sees it shrink back into the footer.
+        const duration = 700;
+        const begin = performance.now();
+        const step = (now: number) => {
+          const t = Math.min(1, (now - begin) / duration);
+          const eased = 1 - (1 - t) ** 3;
+          const nextY = fromY + (start - fromY) * eased;
+          window.scrollTo(0, nextY);
+          lastY = nextY;
+          render(Math.max(0, (nextY - start) / length));
+          if (t < 1) {
+            closeRaf = requestAnimationFrame(step);
+          } else {
+            closeRaf = 0;
+          }
+        };
+        closeRaf = requestAnimationFrame(step);
         return;
       }
+      if (closeRaf) return;
       const p = (window.scrollY - start) / length;
       if (p > 0.9) window.scrollTo(0, start);
       else render(Math.max(0, p));
@@ -138,15 +166,39 @@ export function HoopDoor({ at, stop, opening, children }: Props) {
     }
     measure();
 
-    const onWheel = (e: WheelEvent) => {
-      const fresh = e.timeStamp - lastWheel > 200;
-      lastWheel = e.timeStamp;
-      // A new upward scroll at the very top goes back through the hoop that led here.
-      if (e.deltaY >= 0 || e.ctrlKey || !fresh || window.scrollY > 0 || leaving || !trail.length) return;
+    let armed = false, pull = 0, touchY = -1;
+    /** Back through the hoop that led here, or, if the visitor came another way, the page before this one. */
+    const goBack = () => {
+      const to = trail.pop() ?? previous(at);
+      if (!to) return;
       leaving = true;
-      const to = trail.pop()!;
       arriving = { to, up: true };
       router.push(to, { scroll: false, transitionTypes: ["hoop"] });
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (closeRaf && e.deltaY > 0) stopClose();
+      const fresh = e.timeStamp - lastWheel > 140;
+      lastWheel = e.timeStamp;
+      // Only a new upward scroll that starts at the very top counts, so the scroll that brought you there never does.
+      if (fresh) {
+        armed = window.scrollY <= 0;
+        pull = 0;
+      }
+      if (e.deltaY > 0) armed = false;
+      if (!armed || e.deltaY >= 0 || e.ctrlKey || window.scrollY > 0 || leaving || reduced || closeRaf) return;
+      pull -= e.deltaY;
+      if (pull >= 30) goBack();
+    };
+    // The same on touch screens: a drag down that starts at the very top.
+    const onTouchStart = (e: TouchEvent) => {
+      stopClose();
+      touchY = window.scrollY <= 0 && e.touches.length === 1 ? e.touches[0].clientY : -1;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (touchY < 0 || leaving || reduced || window.scrollY > 0) return;
+      if (e.touches[0].clientY - touchY < 110) return;
+      touchY = -1;
+      goBack();
     };
     const onKey = (e: KeyboardEvent) => {
       // "Go to the end" means the end of this page, not the next one.
@@ -175,14 +227,19 @@ export function HoopDoor({ at, stop, opening, children }: Props) {
     grown.observe(pg);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     pg.addEventListener("focusin", onFocus);
     return () => {
+      stopClose();
       clearTimeout(settled);
       grown.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
       pg.removeEventListener("focusin", onFocus);

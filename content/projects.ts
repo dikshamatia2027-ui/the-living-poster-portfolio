@@ -53,6 +53,13 @@ export const projects: Project[] = [
         ],
         reel: { key: "dysonReel", title: "Dyson Airwrap", href: "https://www.instagram.com/reel/DZKgkUABIT0/" },
       },
+      {
+        label: "the radar behind it",
+        body: [
+          "To keep the pipeline of ideas running without starting from a blank page every week, I built The Consumer Gossip Radar: an AI marketing insights workflow powered by Gemini AI and GitHub Actions.",
+          "It runs three times a week and sends source-cited marketing insights and Reel scripts straight to my inbox.",
+        ],
+      },
     ],
     ending: {
       line: "There’s more gossip where that came from.",

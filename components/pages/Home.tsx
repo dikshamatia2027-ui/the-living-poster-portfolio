@@ -6,6 +6,7 @@ import { Ripples } from "@/components/art/Ripples";
 import { HeroLoop } from "@/components/home/HeroLoop";
 import { PosterStage } from "@/components/home/PosterStage";
 import { Questions } from "@/components/home/Questions";
+import { highlights } from "@/content/highlights";
 import s from "@/components/home/home.module.css";
 import { heroLoop, media, portraitHoop } from "@/content/media";
 import { site } from "@/content/site";
@@ -56,7 +57,7 @@ export function HomePage({ opening }: { opening?: boolean }) {
             preload
           />
         }
-        scene={opening ? undefined : <Questions />}
+        scene={opening ? undefined : <Questions title="What I’ve done" items={highlights} />}
       />
     </>
   );

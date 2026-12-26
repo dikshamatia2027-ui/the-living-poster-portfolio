@@ -42,7 +42,7 @@ export const stories = {
     id: "terpsichorean",
     title: "Terpsichorean",
     body: [
-      "I was General Secretary of Hansraj College’s choreography society. We put on an annual festival, and I helped plan it across design, logistics and performance.",
+      "I was a Core Member of Hansraj College’s choreography society. We put on an annual festival, and I led end-to-end planning across design, logistics and performers.",
       "I also asked companies for money. That came to ₹35K in sponsorships, years before selling was my job.",
     ],
   },

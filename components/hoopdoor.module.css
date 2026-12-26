@@ -43,7 +43,8 @@
 }
 .track[data-live] .runway {
   display: block;
-  height: 140lvh;
+  /* how far the visitor scrolls while the hoop stands up and opens: longer is slower */
+  height: 220lvh;
 }
 .track[data-live] .over {
   display: block;

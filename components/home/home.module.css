@@ -293,11 +293,11 @@
 .track[data-live] {
   --screen: 100lvh;
 }
-/* how far the visitor scrolls while the scene plays */
+/* how far the visitor scrolls while the scene plays: longer is slower */
 .track[data-live]::after {
   content: "";
   display: block;
-  height: 150lvh;
+  height: 240lvh;
 }
 /* The stage is as tall as the questions. If they are taller than the screen, the rest scrolls up afterwards. */
 .track[data-live] .stage {
