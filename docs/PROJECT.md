@@ -11,7 +11,7 @@ variables. Every page is built ahead of time. To run it, see `README.md`.
 | `/work` | `components/pages/Work.tsx` | `workStory` in `content/work.ts` |
 | `/work/university-sports-science-centre` | `app/work/university-sports-science-centre/page.tsx` | `tender` in `content/work.ts` |
 | `/projects` | `components/pages/Projects.tsx` | `content/projects.ts` |
-| `/projects/...` (four) | `components/pages/Project.tsx` | `content/projects.ts` |
+| `/projects/...` (five) | `components/pages/Project.tsx` | `content/projects.ts` |
 | `/about` | `components/pages/About.tsx` | `content/about.ts`, plus `content/questions.ts` ("Before you ask") |
 | `/resume` | `components/pages/Resume.tsx` | `content/work.ts` |
 | `/contact` | `components/pages/Contact.tsx` | `content/site.ts` |

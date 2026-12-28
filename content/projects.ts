@@ -5,7 +5,17 @@ export type ProjectSlug =
   | "consumer-gossip"
   | "speakcoach-live"
   | "dropshipping-challenge"
-  | "anti-tarnish-jewelry";
+  | "anti-tarnish-jewelry"
+  | "krave-gtm";
+
+export type Slide = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  label: string;
+  note: string;
+};
 
 export type Project = {
   slug: ProjectSlug;
@@ -17,6 +27,8 @@ export type Project = {
   hook: string;
   intro: string[];
   beats: Beat[];
+  /** Optional full slide deck shown as a pinboard gallery with full-screen zoom. */
+  slides?: Slide[];
   /** How it turned out: one big line, then an optional link. */
   ending: { line: string; body?: string; link?: { href: string; label: string } };
   link?: { href: string; label: string };
@@ -192,6 +204,104 @@ export const projects: Project[] = [
     ending: {
       line: "It started as mine. Then a whole team helped it grow.",
       link: { href: "/projects/dropshipping-challenge", label: "Read the team’s side" },
+    },
+  },
+  {
+    slug: "krave-gtm",
+    title: "KRAVE GTM Strategy",
+    summary: "A go-to-market strategy for our protein snacking startup idea at Masters’ Union, covering need gap, STP, positioning, 4Ps and launch roadmap.",
+    ground: "green",
+    hook: "Protein that tastes like a *real snack*",
+    intro: [
+      "KRAVE is a protein snacking startup idea we built at Masters’ Union, focused on marketing and go-to-market strategy.",
+      "The full 10-slide deck below walks through our need gap analysis, primary consumer survey (n=51), market scanning, STP, positioning map, 4Ps, and launch roadmap, presented as-is.",
+    ],
+    beats: [],
+    slides: [
+      {
+        src: "/images/krave/slide-01.webp",
+        width: 2000,
+        height: 1125,
+        label: "KRAVE GTM Strategy",
+        note: "Cover and hero line-up",
+        alt: "Slide 1: KRAVE GTM Strategy cover for the protein snacking startup showing Protein Chips, Protein Brownie and Protein Bar",
+      },
+      {
+        src: "/images/krave/slide-02.webp",
+        width: 2000,
+        height: 1125,
+        label: "Need Gap Analysis",
+        note: "Need gap and primary survey",
+        alt: "Slide 2: Need Gap Analysis showing protein consumption gap data and primary market survey findings from 51 respondents",
+      },
+      {
+        src: "/images/krave/slide-03.webp",
+        width: 2000,
+        height: 1125,
+        label: "Market Scanning & SWOT",
+        note: "Market insights and SWOT",
+        alt: "Slide 3: Market Scanning with market insights, SWOT analysis, risk vs opportunity matrix and protein category direction",
+      },
+      {
+        src: "/images/krave/slide-04.webp",
+        width: 2000,
+        height: 1125,
+        label: "STP Analysis",
+        note: "STP analysis, market sizing and UVP",
+        alt: "Slide 4: STP Analysis with TAM, SAM, SOM market sizing, category points of parity, points of difference and unique value proposition",
+      },
+      {
+        src: "/images/krave/slide-05.webp",
+        width: 2000,
+        height: 1125,
+        label: "Positioning Map",
+        note: "Positioning map",
+        alt: "Slide 5: Positioning Map comparing functional nutrition, everyday healthy, traditional indulgence and indulgent nutrition brands",
+      },
+      {
+        src: "/images/krave/slide-06.webp",
+        width: 2000,
+        height: 1125,
+        label: "Marketing Mix: Product",
+        note: "Product levels and hero SKUs",
+        alt: "Slide 6: Marketing Mix Product slide covering expected, augmented and potential product levels, hero SKUs and extension roadmap",
+      },
+      {
+        src: "/images/krave/slide-07.webp",
+        width: 2000,
+        height: 1125,
+        label: "Marketing Mix: Price & Place",
+        note: "Pricing ladder and channel guard",
+        alt: "Slide 7: Marketing Mix Price and Place slide showing pricing ladder, distribution matrix and channel-conflict guard",
+      },
+      {
+        src: "/images/krave/slide-08.webp",
+        width: 2000,
+        height: 1125,
+        label: "Marketing Mix: Promotion",
+        note: "Promotion model and line mix",
+        alt: "Slide 8: Marketing Mix Promotion slide detailing the 6M promotion model, promotion tools by objective and BTL, TTL and ATL mix",
+      },
+      {
+        src: "/images/krave/slide-09.webp",
+        width: 2000,
+        height: 1125,
+        label: "GTM Launch Roadmap",
+        note: "Five-phase launch roadmap",
+        alt: "Slide 9: GTM Launch Roadmap across five phases from pre-launch to scale and retention with phase targets",
+      },
+      {
+        src: "/images/krave/slide-10.webp",
+        width: 2000,
+        height: 1125,
+        label: "Pre-Launch & Post-Launch Tactics",
+        note: "Pre-launch and post-launch tactics",
+        alt: "Slide 10: Pre-launch and post-launch tactics table with targets across sampling, waitlist, creators, quick commerce and referrals",
+      },
+    ],
+    ending: {
+      line: "Prove taste and repeat first, then scale distribution.",
+      link: { href: "/projects", label: "See all projects" },
     },
   },
 ];

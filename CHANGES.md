@@ -20,6 +20,13 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-28, Diksha (Antigravity): add KRAVE GTM Strategy project with Option 3 pinboard slide gallery
+
+- **What:** Added a fifth project, KRAVE GTM Strategy (`/projects/krave-gtm`), exported slides 1 to 10 untouched from `Krave Protein - Google Slides.pdf` into `public/images/krave/slide-01.webp` through `slide-10.webp`, and built a Pinboard Contact Sheet gallery (`SlideBoard`) with click-to-zoom full-screen lightbox and keyboard navigation.
+- **Why:** Diksha wanted to showcase her Masters' Union marketing and GTM startup deck as-is (slides 1 to 10) using the Option 3 pinboard layout.
+- **Files:** `components/projects/SlideBoard.tsx` (new), `components/projects/slideboard.module.css` (new), `public/images/krave/slide-01.webp`..`slide-10.webp` (new), `content/projects.ts`, `content/media.ts`, `content/journey.ts`, `components/projects/art.tsx`, `components/projects/projects.module.css`, `components/pages/Projects.tsx`, `components/pages/Project.tsx`, `docs/PROJECT.md`, `CHANGES.md`.
+- **Checked:** types, lint, build, and browser check at desktop and phone widths.
+
 ### 2026-12-26, Diksha (Antigravity): move "Before you ask" onto the About page
 
 - **What:** Placed the "Before you ask" section directly on the About page below "Off the clock" (above the footer), and removed the standalone `/before-you-ask` route so visitors do not have to scroll through an extra hoop. The hoop cycle is back to the six menu pages (Home, Work, Projects, About, Résumé, Contact).

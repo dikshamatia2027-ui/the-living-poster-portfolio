@@ -19,7 +19,7 @@ export function ProjectsPage({ opening }: { opening?: boolean }) {
             {p.slug === "dropshipping-challenge" ? (
               <CheckField className={s.ground} color="var(--g2)" />
             ) : (
-              <StripeField className={s.ground} color="var(--g2)" count={[11, 9, 0, 6][i]} wave={i === 1 ? 26 : 5} seed={i + 2} />
+              <StripeField className={s.ground} color="var(--g2)" count={[11, 9, 0, 6, 8][i]} wave={i === 1 ? 26 : 5} seed={i + 2} />
             )}
             <div className={s.words}>
               <h2><Cut seed={i + 11} loose={0.8}>{p.title}</Cut></h2>

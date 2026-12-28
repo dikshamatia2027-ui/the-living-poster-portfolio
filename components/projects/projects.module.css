@@ -131,6 +131,22 @@
   margin-bottom: -6%;
 }
 
+.entry[data-slug="krave-gtm"] {
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 4vw;
+  padding-block: clamp(32px, 4vw, 60px);
+}
+.entry[data-slug="krave-gtm"] .words {
+  flex: 1 1 0;
+}
+.entry[data-slug="krave-gtm"] .art {
+  flex: 0 1 50%;
+}
+.entry[data-slug="krave-gtm"] .art:has(> img) {
+  margin-bottom: 0;
+}
+
 /* project page */
 .hero {
   position: relative;

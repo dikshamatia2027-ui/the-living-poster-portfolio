@@ -25,6 +25,7 @@ const spots = [
   { x: 0.85, tilt: -7 },
   { x: 0.45, tilt: 4 },
   { x: 0.7, tilt: -4 },
+  { x: 0.3, tilt: 6 },
 ];
 
 export const journey: Record<string, Stop> = {

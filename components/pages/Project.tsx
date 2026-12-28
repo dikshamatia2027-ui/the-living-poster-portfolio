@@ -3,6 +3,7 @@ import { Cut } from "@/components/Cut";
 import { Ending, Hook, Intro, StoryBeat } from "@/components/Story";
 import { CheckField, StripeField } from "@/components/art/ReelCovers";
 import { ProjectArt } from "@/components/projects/art";
+import { SlideBoard } from "@/components/projects/SlideBoard";
 import s from "@/components/projects/projects.module.css";
 import { projects, type Project } from "@/content/projects";
 
@@ -32,7 +33,8 @@ export function ProjectPage({ project: p }: { project: Project }) {
         <div className={s.art}><ProjectArt slug={p.slug} preload /></div>
       </header>
       <Intro lines={p.intro} />
-      <div>{p.beats.map((b) => <StoryBeat key={b.label} beat={b} />)}</div>
+      {p.beats.length > 0 && <div>{p.beats.map((b) => <StoryBeat key={b.label} beat={b} />)}</div>}
+      {p.slides && p.slides.length > 0 && <SlideBoard slides={p.slides} />}
       <Ending ground={s[p.ground]}>
         <h2>{line}</h2>
         {body && <p className="lede">{body}</p>}
