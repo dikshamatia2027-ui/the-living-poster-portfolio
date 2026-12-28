@@ -20,6 +20,14 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-28, Diksha (Antigravity): mentor review cleanup (Home-only hoop, cleaner footer, remove Résumé page, embed Reels & SpeakCoach)
+
+- **What:** Kept the hula hoop animation on the Home hero only and removed footer hoop transitions from every page to eliminate the endless-scroll feel. Removed the large repeated Contact/Résumé block from the footer and removed the 4-colour printer bar on the right edge of the Home landing page. Removed the standalone `/resume` page and wired the top-nav Résumé link and Home button directly to Diksha's Google Drive résumé PDF. Embedded Instagram Reels directly on Consumer Gossip and added a live interactive SpeakCoach.live embed on the SpeakCoach project page.
+- **Why:** Mentor review feedback: avoid endless scroll, remove distracting repeated footer links and unused Home colour bars, avoid duplicating Work with a separate Résumé page, and embed work on-page instead of sending visitors away to external links.
+- **Files:** `components/PageShell.tsx`, `components/Footer.tsx`, `app/globals.css`, `components/home/home.module.css`, `components/Header.tsx`, `components/pages/Home.tsx`, `content/site.ts`, `content/journey.ts`, removed `app/resume/` and `components/pages/Resume.tsx`, `components/Story.tsx`, `components/story.module.css`, `components/projects/LiveEmbed.tsx` (new), `components/projects/liveembed.module.css` (new), `content/projects.ts`, `components/pages/Project.tsx`, `docs/DECISIONS.md`, `docs/PROJECT.md`, `CHANGES.md`.
+- **Checked:** types, lint, build, and browser check at desktop and phone widths.
+- **For the other person:** Saprabh, several earlier decisions changed based on mentor feedback (Home-only hoop, no `/resume` page, no printer colour bar, embedded Reels and SpeakCoach). See `docs/DECISIONS.md`.
+
 ### 2026-12-28, Diksha (Antigravity): add KRAVE GTM Strategy project with Option 3 pinboard slide gallery
 
 - **What:** Added a fifth project, KRAVE GTM Strategy (`/projects/krave-gtm`), exported slides 1 to 10 untouched from `Krave Protein - Google Slides.pdf` into `public/images/krave/slide-01.webp` through `slide-10.webp`, and built a Pinboard Contact Sheet gallery (`SlideBoard`) with click-to-zoom full-screen lightbox and keyboard navigation.

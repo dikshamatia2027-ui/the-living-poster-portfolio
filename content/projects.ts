@@ -1,3 +1,4 @@
+import type { EmbedConfig } from "@/components/projects/LiveEmbed";
 import type { Beat } from "./story";
 import { social } from "./site";
 
@@ -29,6 +30,8 @@ export type Project = {
   beats: Beat[];
   /** Optional full slide deck shown as a pinboard gallery with full-screen zoom. */
   slides?: Slide[];
+  /** Optional live embedded web app so visitors can try it right on the page. */
+  embed?: EmbedConfig;
   /** How it turned out: one big line, then an optional link. */
   ending: { line: string; body?: string; link?: { href: string; label: string } };
   link?: { href: string; label: string };
@@ -89,6 +92,12 @@ export const projects: Project[] = [
       "SpeakCoach.live is for practising that part. It’s an AI-powered public speaking app, and I conceptualised and launched it.",
     ],
     link: { href: "https://speakcoach.live/", label: "Open SpeakCoach.live" },
+    embed: {
+      src: "https://speakcoach.live/",
+      title: "SpeakCoach.live interactive public speaking app",
+      eyebrow: "try it right here",
+      heading: "Live preview of SpeakCoach.live",
+    },
     beats: [
       {
         label: "pick a room",

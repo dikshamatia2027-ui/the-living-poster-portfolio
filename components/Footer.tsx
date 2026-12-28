@@ -1,16 +1,11 @@
-import Link from "next/link";
 import { contact, social } from "@/content/site";
 
 import type { ReactNode } from "react";
 
-/** `children` is the hoop that leads to the next page, lying at the edge of the footer. */
+/** Quiet footer with direct contact and social links. */
 export function Footer({ children }: { children?: ReactNode }) {
   return (
     <footer className="footer wrap">
-      <p className="big">
-        <Link href="/contact">Contact</Link>
-        <Link href="/resume">Résumé</Link>
-      </p>
       <ul className="small">
         {contact.email && (
           <li>
@@ -19,12 +14,12 @@ export function Footer({ children }: { children?: ReactNode }) {
         )}
         {contact.linkedin && (
           <li>
-            <a href={contact.linkedin}>LinkedIn</a>
+            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </li>
         )}
         {Object.values(social).map((s) => (
           <li key={s.href}>
-            <a href={s.href}>{s.label}</a>
+            <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
           </li>
         ))}
       </ul>

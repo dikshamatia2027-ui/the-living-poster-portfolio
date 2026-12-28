@@ -32,8 +32,7 @@ export const journey: Record<string, Stop> = {
   "/": { next: "/work", label: "Work", beyond: cream, x: 0.8, tilt: -6 },
   "/work": { next: "/projects", label: "Projects", beyond: cream, x: 0.15, tilt: 5 },
   "/projects": { next: "/about", label: "About", beyond: "var(--pink)", x: 0.55, tilt: -3 },
-  "/about": { next: "/resume", label: "Résumé", beyond: cream, x: 0.95, tilt: 7 },
-  "/resume": { next: "/contact", label: "Contact", beyond: "var(--cherry)", x: 0.3, tilt: -5 },
+  "/about": { next: "/contact", label: "Contact", beyond: "var(--cherry)", x: 0.95, tilt: 7 },
   "/contact": { next: "/", label: "Home", beyond: cream, x: 0.65, tilt: 4 },
   [tender.href]: { next: "/work", label: "Work", back: true, beyond: cream, x: 0.75, tilt: -6 },
   ...Object.fromEntries(

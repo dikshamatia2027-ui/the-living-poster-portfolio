@@ -41,7 +41,7 @@ hoop and opens on to "What I've done", six proof points that link to the work (t
 SpeakCoach, Consumer Gossip, the dropshipping challenge). This used to open on to "Before you ask", but a reviewer said visitors
 want to see the work first, so the questions moved onto the About page below "Off the clock". Pets stay out of the hero. Behind her, rings of cut paper spread out from
 the hoop, centred on her waist and following the hoop to the middle when it opens (they replaced a pink striped panel, which looked too plain). The name has a second, cobalt ink
-printed slightly out of register, and the poster has printer's crop marks and a colour bar. A round sticker says she is open to
+printed slightly out of register, and the poster has printer's crop marks (the side colour bar was removed after mentor review). A round sticker says she is open to
 brand and marketing roles, so a recruiter knows within a second. The video and the hoop animation were liked and stay as they are.
 
 **Work.** Told in the order it happened, under "I took a detour *through a lab*": internships, the lab, Grand Slam Fitness,
@@ -51,23 +51,18 @@ Masters' Union. The timeline at the top matches the order of the sections. The t
 **Projects.** Each one is a story: a hook, a short intro, steps with handwritten labels, evidence next to each step, and an honest
 ending. The structure was inspired by worksruthi.com. Only the way of telling was borrowed. Do not copy its words or artwork.
 
-**Consumer Gossip.** Uses the real covers of the two reels, not illustrations.
+**Consumer Gossip.** Embeds the two Instagram reels directly on the page so visitors can watch without clicking away (with a secondary Instagram link).
+
+**SpeakCoach.live.** Embeds a live interactive preview of SpeakCoach.live directly on the page.
+
+**Résumé.** The standalone `/resume` page was removed after mentor review because Work and the direct Google Drive résumé PDF link already cover it. The Résumé item in the top nav and on Home opens the Google Drive PDF directly in a new tab.
 
 **About.** A bookshelf. Each object opens a short story. This is where the pets live. Below "Off the clock", it includes the "Before you ask" section (six serious recruiter questions), so visitors do not have to scroll through an extra page to read them.
 
 ## How it moves
 
-- **The hoop lies in the footer of every page.** Scroll past the end and it lifts up, opens and shows the next page. It should feel
-  casual, like something left on the floor. An earlier version had its own big striped section, and that was rejected.
-- **One rule for where hoops lead.** On the six menu pages the hoop goes to the next page (Home, Work, Projects, About, Résumé,
-  Contact), then back round to Home.
-  Inside a project or the tender story it goes **back** to Projects or Work. It used to go from one project to the next, and that
-  was confusing. The destination is written under the hoop.
+- **The hula hoop animation lives on the Home hero only.** Footer-to-next-page hoop transitions were removed after mentor review because scrolling from page to page felt like an endless scroll. Every page now ends cleanly at a quiet footer (without the large repeated Contact/Résumé footer block).
 - **"More projects"** at the end of each project lets people choose the next one.
-- **Scrolling up at the very top of a page goes back** to the page before it, with the hoop closing in reverse. This works even if
-  the visitor arrived by the menu, and on touch screens (a drag down from the top). Home has no page before it.
-- **The scroll scenes are slower than they were.** A reviewer found them too fast, so the Home scene and every footer hoop take
-  longer to scroll through (`home.module.css` and `hoopdoor.module.css`).
 - **The nav bar is clear**, so animations run behind it to the top of the window. The links are bare text, with no paper or box
   behind them, and each turns dark or cream to suit what is behind it.
 - **The nav bar hides while scrolling down** and returns on scrolling up. It stays at the top of a page and while a hoop opens.

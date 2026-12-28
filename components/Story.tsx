@@ -1,8 +1,5 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Picture } from "@/components/Picture";
-import { CurlCover, GigCover } from "@/components/art/ReelCovers";
-import { media } from "@/content/media";
 import type { Beat } from "@/content/story";
 import s from "./story.module.css";
 
@@ -15,29 +12,36 @@ export const Intro = ({ lines }: { lines: string[] }) => (
   <div className={`wrap ${s.intro}`}>{lines.map((t) => <p key={t}>{t}</p>)}</div>
 );
 
-const covers = {
-  fredAgainReel: <GigCover title="Illustrated cover: a tall speaker above raised hands" />,
-  dysonReel: <CurlCover title="Illustrated cover: a dark curl wound around a styling wand" />,
-};
-
 /** `level` is the heading level of the label, so stories can sit inside a longer page. `art` is drawn evidence. */
 export function StoryBeat({ beat, level: Label = "h2", art }: { beat: Beat; level?: "h2" | "h3"; art?: ReactNode }) {
   const { reel, shots } = beat;
-  // One upright picture sits beside the text, as a reel does. Anything wider goes underneath.
+  // One upright picture or embedded reel sits beside the text. Anything wider goes underneath.
   const beside = reel || (shots?.length === 1 && !shots[0].wide);
+  const reelEmbed = reel ? `${reel.href.replace(/\/$/, "")}/embed/` : null;
   return (
     <section className={`wrap ${s.beat}`} data-beside={beside ? "" : undefined}>
       <Label className={`hand ${s.label}`}>{beat.label}</Label>
       <div className={s.telling}>
         {beat.body.map((t) => <p key={t}>{t}</p>)}
         {reel && (
-          <a href={reel.href} className="btn">Watch the reel<span className="sr-only">: {reel.title}</span></a>
+          <p className={s.reelLink}>
+            <a href={reel.href} target="_blank" rel="noopener noreferrer" className="link">
+              Open on Instagram<span className="sr-only">: {reel.title}</span>
+            </a>
+          </p>
         )}
       </div>
-      {reel && (
-        <a href={reel.href} className={s.cover} tabIndex={-1} aria-hidden="true">
-          <Picture media={media[reel.key]} art={covers[reel.key]} sizes="(max-width: 800px) 72vw, 320px" />
-        </a>
+      {reel && reelEmbed && (
+        <div className={s.reelEmbed}>
+          <iframe
+            src={reelEmbed}
+            title={`Instagram Reel: ${reel.title}`}
+            className={s.reelFrame}
+            loading="lazy"
+            allow="encrypted-media; picture-in-picture"
+            allowFullScreen
+          />
+        </div>
       )}
       {art && <div className={`settle ${s.drawn}`}>{art}</div>}
       {shots && (

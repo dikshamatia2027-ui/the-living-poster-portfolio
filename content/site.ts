@@ -47,6 +47,5 @@ export const nav = [
   { href: "/work", label: "Work" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
-  { href: "/resume", label: "Résumé" },
   { href: "/contact", label: "Contact" },
 ];
