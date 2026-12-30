@@ -42,6 +42,8 @@ replaced by these questions because it felt awkward. Pets stay out of the hero. 
 the hoop, centred on her waist and following the hoop to the middle when it opens (they replaced a pink striped panel, which looked too plain). The name has a second, cobalt ink
 printed slightly out of register, and the poster has printer's crop marks and a colour bar. A round sticker says she is open to
 brand and marketing roles, so a recruiter knows within a second. The video and the hoop animation were liked and stay as they are.
+On the `threeJs` branch the name is in 3D, which Saprabh likes. **Do not add a tunnel, a hole or a fly-through:** one was tried in
+pink and rejected, because it looked sexual.
 
 **Work.** Told in the order it happened, under "I took a detour *through a lab*": internships, the lab, Grand Slam Fitness,
 Masters' Union. The timeline at the top matches the order of the sections. The tender has its own page, "One good meeting wasn't

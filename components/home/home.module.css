@@ -110,6 +110,23 @@
   /* the second ink, printed a hair out of register */
   text-shadow: 0.028em 0.024em 0 var(--cobalt);
 }
+/* the same name as 3D cut-outs, switched on by PosterStage. It swells out of the flat one, which is then hidden. */
+.letters {
+  display: none;
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.letters canvas {
+  display: block;
+  width: 100%;
+}
+.track[data-live][data-3d] .letters {
+  display: block;
+}
+.track[data-live][data-3d] .name h1 {
+  opacity: 0;
+}
 /* a round sticker slapped on the poster */
 .sticker {
   position: absolute;

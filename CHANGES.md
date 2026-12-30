@@ -20,6 +20,18 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-20, Saprabh (Claude Code): the name in 3D (branch `threeJs` only)
+
+- **What:** "DIKSHA MATIA" on Home is now made of thick 3D cut-out letters with cobalt sides and real shadows, drawn with three.js.
+  The letters sway a little, lean away from the mouse and flip when clicked. The rest of the poster, the video and the scroll into
+  "Before you ask" are the same as on `main`.
+- **Why:** Saprabh wanted to experiment with three.js. A version that flew through a pink tunnel was tried and rejected.
+- **Files:** `components/home/posterLetters.ts` (new), `content/poster-letters.json` (new, the letter shapes),
+  `components/home/PosterStage.tsx`, `components/home/home.module.css`, `package.json`, `package-lock.json`, the docs.
+- **Checked:** types, lint and build. Desktop and phone sizes, resizing, moving between pages, and the hoops into and out of Home.
+  The flat name still shows with reduced motion, without WebGL and without JavaScript. Not tried on a real iPhone or in Safari.
+- **For the other person:** Run `npm install` on this branch. Please look before we decide whether to merge it into `main`.
+
 ### 2026-12-19, Diksha (Antigravity): rewrite "Before you ask" for a more serious brand & marketing tone
 
 - **What:** Replaced all six Q&As in `content/questions.ts`. Removed the kittens weakness joke and the research conference mention, and added direct recruiter questions covering what drives Diksha's marketing work and her consumer/D2C projects. Added a rule to `docs/DECISIONS.md` never to use em dashes in site copy.

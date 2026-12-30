@@ -62,6 +62,8 @@ These depend on each other, so test scrolling after touching any of them.
 | File | What it does |
 | --- | --- |
 | `components/home/PosterStage.tsx` | The scene on Home, where the poster goes through the hoop |
+| `components/home/posterLetters.ts` | The 3D name on Home (three.js). `PosterStage` loads it after the page, and the flat name stays if it cannot run. It measures the flat name, so change size and position in the CSS |
+| `content/poster-letters.json` | Outlines of the letters in "DIKSHA MATIA", taken from Londrina Solid Black. A letter that is not in this file will not show in 3D |
 | `components/home/HeroLoop.tsx` | The looping cut-out video, and the hoop that follows it |
 | `components/HoopDoor.tsx` | The hoop in each footer, and the change to the next page |
 | `components/PageShell.tsx` | Wraps each page and draws the next page inside the hoop |

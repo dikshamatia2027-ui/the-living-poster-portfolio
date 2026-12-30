@@ -3,6 +3,7 @@ import { useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { HOOP_EVENT, type HoopEvent } from "./HeroLoop";
 import { arcs, HoopPaths, mix, seg } from "./hoop";
+import type { PosterLetters } from "./posterLetters";
 import s from "./home.module.css";
 
 type Hoop = { x: number; y: number; rx: number; ry: number; rot: number };
@@ -21,6 +22,7 @@ export function PosterStage({ hoop, sheet, name, sticker, copy, figure, scene }:
   const stage = useRef<HTMLDivElement>(null);
   const figureRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const lettersBox = useRef<HTMLDivElement>(null);
   const draw = useRef<(() => void) | null>(null);
   const progress = useRef(0);
   const energy = useRef(1);
@@ -60,6 +62,35 @@ export function PosterStage({ hoop, sheet, name, sticker, copy, figure, scene }:
     let pose = hoop, filmed = false;
     let w = 0, h = 0, figX = 0, figY = 0, scale = 1, drop = 0;
     let raf = 0, last = 0, phase = 0, spin = 0;
+    let letters: PosterLetters | null = null;
+    let asked = false, over = false;
+
+    const flatten = () => {
+      t.removeAttribute("data-3d");
+      letters?.dispose();
+      letters = null;
+      lettersBox.current?.replaceChildren();
+    };
+    /** Swaps the flat name for the 3D one. three.js loads after the page, so nothing waits for it. */
+    const thicken = async () => {
+      if (asked) return;
+      asked = true;
+      const box = lettersBox.current!;
+      try {
+        const [{ createPosterLetters }] = await Promise.all([import("./posterLetters"), document.fonts?.ready]);
+        if (over) return;
+        const canvas = document.createElement("canvas");
+        box.replaceChildren(canvas);
+        letters = createPosterLetters({
+          canvas, stage: st, name: el.name, onLost: flatten,
+          visible: () => progress.current < 0.95 && t.hasAttribute("data-live"),
+        });
+        t.setAttribute("data-3d", "");
+        measure();
+      } catch {
+        flatten(); // no WebGL: the flat name stays
+      }
+    };
 
     const reset = () => moved.forEach((m) => m.removeAttribute("style"));
 
@@ -131,6 +162,7 @@ export function PosterStage({ hoop, sheet, name, sticker, copy, figure, scene }:
 
     const measure = () => {
       reset();
+      letters?.stop();
       t.removeAttribute("data-live");
       if (reduced) return;
       t.setAttribute("data-live", "");
@@ -156,6 +188,9 @@ export function PosterStage({ hoop, sheet, name, sticker, copy, figure, scene }:
       figX = box.left - origin.left;
       figY = box.top - origin.top;
       drop = h - (box.top - origin.top) + 90 * scale;
+      letters?.resize();
+      letters?.start();
+      thicken();
       render();
       kick();
     };
@@ -163,6 +198,7 @@ export function PosterStage({ hoop, sheet, name, sticker, copy, figure, scene }:
     draw.current = () => {
       if (!t.hasAttribute("data-live")) return;
       if (!raf) render();
+      letters?.start();
       kick();
     };
     measure();
@@ -199,6 +235,8 @@ export function PosterStage({ hoop, sheet, name, sticker, copy, figure, scene }:
     };
     fig.addEventListener(HOOP_EVENT, follow);
     return () => {
+      over = true;
+      flatten();
       cancelAnimationFrame(raf);
       raf = 0;
       draw.current = null;
@@ -254,6 +292,7 @@ export function PosterStage({ hoop, sheet, name, sticker, copy, figure, scene }:
       <div ref={stage} className={s.stage}>
         <div className={s.poster} data-part="poster">
           <div className={s.sheet} data-part="sheet">{sheet}</div>
+          {scene && <div ref={lettersBox} className={s.letters} aria-hidden="true" />}
           <div className={s.name} data-part="name">{name}{sticker}</div>
           <div className={s.copy} data-part="copy">{copy}</div>
           <svg className={s.hoop} data-part="back" aria-hidden="true"><HoopPaths d={[""]} /></svg>
