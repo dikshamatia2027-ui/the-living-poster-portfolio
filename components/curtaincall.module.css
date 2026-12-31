@@ -1,0 +1,134 @@
+.line {
+  max-width: 9em;
+  text-wrap: balance;
+  font-size: clamp(2.9rem, 1.4rem + 5vw, 6.6rem);
+  color: var(--pink);
+}
+
+/* sits on the bottom edge of the footer, which has 40px of padding */
+.cast {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 26px);
+  max-width: 840px;
+  margin-bottom: -40px;
+}
+.cast a {
+  --focus: var(--cream);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: clamp(190px, 21vw, 290px);
+  text-decoration: none;
+}
+.cast a:focus-visible {
+  outline-offset: -6px;
+}
+/* a panel of cut paper behind each animal */
+.cast a::before {
+  content: "";
+  position: absolute;
+  inset: 30% 0 0;
+  z-index: -1;
+  background: var(--panel);
+  clip-path: polygon(0 3%, 46% 0, 100% 4%, 99% 100%, 1% 100%);
+}
+.flamingo {
+  --panel: var(--cobalt);
+  --w: 82%;
+}
+.cat {
+  --panel: var(--pink);
+  --w: 58%;
+}
+.dog {
+  --panel: var(--green);
+  --w: 78%;
+}
+.rise {
+  /* a window with room above the panel, so heads can poke out, and shut at the bottom. The sign hides where they end */
+  position: absolute;
+  inset: -40px 0 0;
+  padding-bottom: 44px;
+  overflow: clip;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+}
+.animal {
+  width: var(--w);
+  transform-origin: 50% 100%;
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.animal svg {
+  width: 100%;
+}
+.sign {
+  position: relative;
+  display: block;
+  margin: 0 7% 16px;
+  padding: 10px 10px 9px;
+  background: #fffaf0;
+  color: var(--ink);
+  text-align: center;
+  clip-path: polygon(1% 5%, 50% 0, 99% 7%, 100% 95%, 52% 100%, 0 94%);
+  transform: rotate(-2deg);
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.cat .sign {
+  transform: rotate(1.6deg);
+}
+.sign strong {
+  display: block;
+  font-size: clamp(1.15rem, 0.8rem + 1.1vw, 1.9rem);
+}
+.sign > span {
+  display: block;
+  margin-top: 3px;
+  color: var(--cherry);
+  font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.2rem);
+  line-height: 1.1;
+}
+.cast a:is(:hover, :focus-visible) .animal {
+  transform: translateY(-7%) rotate(-3deg);
+}
+.cast a:is(:hover, :focus-visible) .sign {
+  transform: translateY(-6px) rotate(2deg);
+}
+
+@media (max-width: 800px) {
+  .cast a {
+    height: 184px;
+  }
+  .rise {
+    padding-bottom: 64px;
+  }
+  .sign {
+    margin-inline: 3%;
+    padding-inline: 4px;
+  }
+}
+
+/* they come up one after another as the footer arrives */
+@media (prefers-reduced-motion: no-preference) {
+  .cast li:nth-child(2) {
+    --wait: 0.14s;
+  }
+  .cast li:nth-child(3) {
+    --wait: 0.28s;
+  }
+  .cast:not([data-away]) a:not(:hover, :focus-visible) .animal {
+    transition-delay: var(--wait, 0s);
+  }
+  .cast[data-away] .animal {
+    transform: translateY(125%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animal,
+  .sign {
+    transition: none;
+  }
+}

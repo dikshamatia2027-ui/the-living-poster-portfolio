@@ -5,7 +5,7 @@ import { WorkPage } from "@/components/pages/Work";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Diksha Matia’s path from Dabur Research Foundation to sales and marketing at Grand Slam Fitness, and now Masters’ Union.",
+    "Diksha Matia is moving from sales to marketing. See the ₹4.5 crore+ in annual revenue, the campaigns and the customers behind it.",
   alternates: { canonical: "/work" },
 };
 

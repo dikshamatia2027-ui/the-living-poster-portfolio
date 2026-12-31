@@ -18,6 +18,9 @@
   color: var(--cherry);
   line-height: 0.8;
 }
+.top :global(.lede) {
+  margin-top: 1.4em;
+}
 .index {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

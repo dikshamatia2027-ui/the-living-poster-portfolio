@@ -1,8 +1,8 @@
 import { social } from "./site";
 
 export const intro = [
-  "I studied life sciences at Hansraj College, then zoology with a minor in toxicology. My first job was in a lab at Dabur Research Foundation. My second was in sales and marketing at Grand Slam Fitness, where the thing under observation was people.",
-  "Now I’m at Masters’ Union, studying technology and business management and looking for brand and marketing roles.",
+  "I trained as a zoologist, with a minor in toxicology, and my first job was in a lab at Dabur Research Foundation. Then I went into sales at Grand Slam Fitness, where the thing under observation was people.",
+  "Closing a deal was good. Working out why someone said yes was better. So I’m pivoting to marketing, where that question is the whole job, and studying technology and business management at Masters’ Union.",
 ];
 
 export type Story = {
@@ -42,7 +42,7 @@ export const stories = {
     id: "terpsichorean",
     title: "Terpsichorean",
     body: [
-      "I was General Secretary of Hansraj College’s choreography society. We put on an annual festival, and I helped plan it across design, logistics and performance.",
+      "I was a Core Member of Hansraj College’s choreography society. We put on an annual festival, and I led end-to-end planning across design, logistics and performers.",
       "I also asked companies for money. That came to ₹35K in sponsorships, years before selling was my job.",
     ],
   },
@@ -51,7 +51,7 @@ export const stories = {
     title: "The lab years",
     body: [
       "My master’s was in zoology, with a minor in toxicology. I presented research at two national conferences and came first at one and second at the other.",
-      "After that I ran a test item unit at Dabur Research Foundation. Then I left the lab for sales and marketing.",
+      "After that I was deputy head of a test item unit at Dabur Research Foundation. Then I left the lab for sales and marketing.",
     ],
   },
   hoop: {

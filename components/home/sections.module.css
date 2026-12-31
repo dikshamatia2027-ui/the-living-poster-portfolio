@@ -1,0 +1,380 @@
+.poster {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px clamp(32px, 6vw, 104px);
+  min-height: clamp(420px, 74svh, 760px);
+}
+.ground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.words {
+  padding-block: clamp(44px, 6vw, 88px);
+}
+.words h2 {
+  font-size: clamp(4rem, 1.4rem + 10vw, 10.5rem);
+  line-height: 0.82;
+}
+.words :global(.lede) {
+  margin-top: 0.9em;
+  max-width: 25em;
+}
+.open {
+  display: inline-block;
+  margin-top: clamp(20px, 2.6vw, 34px);
+}
+/* the button's link covers the whole poster */
+.open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.open:is(:hover, :focus-visible) :global(.btn)::before {
+  transform: rotate(-1.6deg) scale(1.04, 1.08);
+}
+.points {
+  margin-top: clamp(20px, 2.4vw, 34px);
+  display: grid;
+  gap: clamp(14px, 1.5vw, 22px);
+}
+.points li {
+  position: relative;
+  padding-left: 34px;
+}
+/* a scrap of cut paper for each point */
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 17px;
+  height: 17px;
+  background: var(--mark);
+  clip-path: polygon(8% 14%, 88% 0, 100% 82%, 18% 100%);
+}
+.points li:nth-child(even)::before {
+  clip-path: polygon(0 4%, 94% 16%, 84% 100%, 12% 88%);
+}
+.points strong {
+  display: block;
+  font-size: clamp(1.9rem, 1.35rem + 1.9vw, 3.3rem);
+  line-height: 0.95;
+}
+.points li > span {
+  max-width: 26em;
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.25rem);
+  line-height: 1.35;
+}
+.picture {
+  align-self: end;
+  transition: transform 0.4s var(--ease);
+}
+.poster:has(.open:hover, .open:focus-visible) .picture {
+  transform: rotate(-1.4deg);
+}
+.poster:has(.open:hover, .open:focus-visible) h2 :global(.cut i) {
+  transform: translateY(calc(var(--y) * -1.6em)) rotate(calc(var(--r) * -1.5deg));
+}
+
+.work {
+  background: var(--cream);
+}
+.work h2 {
+  color: var(--cherry);
+}
+.full {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.work .words {
+  padding-block: clamp(44px, 5vw, 76px) 0;
+}
+/* the photo runs off the right edge of the page */
+.work .picture {
+  align-self: stretch;
+  margin-right: calc(max(var(--gutter), (100vw - 1480px) / 2) * -1);
+  max-height: 440px;
+  clip-path: polygon(5% 0, 100% 0, 100% 97%, 0 100%, 2.4% 48%);
+}
+.work img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 22% 72%;
+}
+.timeline {
+  --dot: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.45fr) repeat(2, minmax(0, 1fr));
+  padding-bottom: clamp(48px, 5vw, 80px);
+}
+.timeline li {
+  position: relative;
+  padding: 46px 20px 0 0;
+}
+/* the road to the next stop, coloured in once the hoop has been */
+.timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(var(--cherry), var(--cherry)) 0 0 / 0% 100% no-repeat, #d9c8a6;
+  transition: background-size 0.5s var(--ease);
+}
+.timeline li:has(+ [data-hit])::after {
+  background-size: 100% 100%;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: var(--dot);
+  height: var(--dot);
+  background: var(--cobalt);
+  clip-path: polygon(8% 14%, 88% 0, 100% 82%, 18% 100%);
+}
+.timeline li:nth-child(even)::before {
+  clip-path: polygon(0 4%, 94% 16%, 84% 100%, 12% 88%);
+}
+/* the pivot: from here the road is marketing */
+.timeline li[data-pivot]::before {
+  background: var(--cherry);
+}
+.timeline li[data-pivot] > span {
+  color: var(--cherry);
+}
+.timeline li > span {
+  display: block;
+  color: var(--cobalt);
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+.timeline strong {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(1.55rem, 0.9rem + 1vw, 2.1rem);
+}
+.timeline li:last-child strong {
+  color: var(--cherry);
+}
+.timeline p {
+  margin-top: 8px;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+/* above the link that covers the poster */
+.timeline a {
+  position: relative;
+  z-index: 2;
+}
+.projects {
+  row-gap: 0;
+  --stripe: #186640;
+  --focus: var(--cream);
+  background: var(--green);
+  color: var(--cream);
+}
+.about .picture {
+  order: -1;
+}
+/* only the button opens the page here, so a click between two cards goes nowhere */
+.projects .open::after {
+  content: none;
+}
+.projects .words {
+  padding-block: clamp(44px, 5vw, 76px) clamp(20px, 2.4vw, 36px);
+}
+/* the flamingos stand on a rail and gossip over the cards. The drawing is cut flat on the right, so it runs off the page there */
+.projects .picture {
+  margin-right: calc(max(var(--gutter), (100vw - 1480px) / 2) * -1);
+}
+.projects .full {
+  position: relative;
+  padding-block: 34px clamp(48px, 5vw, 80px);
+}
+.projects .full::before {
+  content: "";
+  position: absolute;
+  inset: 0 -50vw auto;
+  height: 12px;
+  background: #145a37;
+}
+.projects .picture :global(svg) {
+  width: 100%;
+}
+/* --sway comes from the spinning hoop, -1 to 1 */
+.projects [data-bird] {
+  transform-origin: 200px 800px;
+  transform: rotate(calc(var(--sway, 0) * 1.6deg));
+}
+.projects [data-bird="listening"] {
+  transform-origin: 1050px 800px;
+  transform: rotate(calc(var(--sway, 0) * -1.2deg));
+}
+.projects [data-secret] {
+  transform-origin: 640px 100px;
+  transform: scale(calc(1 + var(--sway, 0) * 0.22));
+}
+
+.about {
+  --mark: var(--cherry);
+  background: var(--pink);
+}
+.about .picture {
+  justify-self: center;
+  width: min(100%, 460px);
+}
+
+.resume {
+  --mark: var(--green);
+  background: var(--paper);
+}
+.board {
+  width: min(100%, 540px);
+  margin-inline: auto;
+  margin-bottom: -40px;
+}
+.sheet {
+  padding: 40px 40px 90px;
+  background: #fffaf0;
+  clip-path: polygon(1% 1.4%, 48% 0, 99% 1%, 100% 100%, 0 100%);
+}
+.sheet b {
+  display: block;
+  font: 900 2.6rem/1 var(--font-display), Impact, sans-serif;
+  color: var(--cherry);
+}
+.sheet p {
+  margin-top: 22px;
+}
+.sheet strong {
+  display: block;
+  font: 900 1.5rem/1.15 var(--font-display), Impact, sans-serif;
+}
+
+.contact {
+  --mark: var(--pink);
+  --stripe: #bd1428;
+  --focus: var(--cream);
+  background: var(--cherry);
+  color: var(--cream);
+}
+.contact .picture {
+  align-self: center;
+}
+.contact:has(.open:hover, .open:focus-visible) .picture {
+  transform: none;
+}
+.direct {
+  display: grid;
+  gap: clamp(20px, 2.4vw, 34px);
+}
+.direct a {
+  /* above the link that covers the poster */
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: fit-content;
+  padding-block: 4px;
+  font: 900 clamp(1.45rem, 1rem + 1.45vw, 2.5rem) / 1.1 var(--font-display), Impact, sans-serif;
+  color: var(--pink-pale);
+  text-decoration-thickness: 2px;
+  overflow-wrap: anywhere;
+}
+.direct a:hover {
+  text-decoration-thickness: 5px;
+}
+
+/* too narrow for a row, so the road runs down the page */
+@media (max-width: 1100px) {
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timeline li {
+    padding: 0 0 30px 48px;
+  }
+  .timeline li:not(:last-child)::after {
+    left: 10px;
+    top: 12px;
+    width: 5px;
+    height: 100%;
+    background-size: 100% 0%;
+  }
+  .timeline li:has(+ [data-hit])::after {
+    background-size: 100% 100%;
+  }
+  .timeline p {
+    max-width: 32em;
+  }
+}
+@media (max-width: 800px) {
+  .poster {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 0;
+  }
+  .words {
+    padding-block: 48px 32px;
+  }
+  .words h2 {
+    font-size: clamp(4rem, 23vw, 8rem);
+  }
+  .about .picture {
+    order: 0;
+  }
+  .work .full {
+    order: 1;
+  }
+  .work .picture {
+    order: 2;
+  }
+  .work .words {
+    padding-bottom: 36px;
+  }
+  .projects .full {
+    padding-block: 12px 24px;
+  }
+  .work .picture {
+    margin-inline: calc(var(--gutter) * -1);
+    aspect-ratio: 4 / 3;
+    clip-path: polygon(0 3%, 46% 0, 100% 2.4%, 100% 100%, 0 100%);
+  }
+  .projects .picture {
+    justify-self: end;
+    width: min(84%, 420px);
+    margin-right: calc(var(--gutter) * -1);
+  }
+  .about .picture {
+    width: 64%;
+  }
+  .board {
+    width: 88%;
+    margin-top: 64px;
+  }
+  .sheet {
+    padding: 28px 28px 74px;
+  }
+  .contact .picture {
+    align-self: start;
+    padding-bottom: 52px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .picture {
+    transition: none;
+  }
+}

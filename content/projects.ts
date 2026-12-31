@@ -22,13 +22,22 @@ export type Project = {
   link?: { href: string; label: string };
 };
 
+/** The story behind the projects: each one was practice for a part of marketing. */
+export const practice: Record<ProjectSlug, string> = {
+  "consumer-gossip": "consumer insight and content",
+  "speakcoach-live": "taking a product from idea to launch",
+  "dropshipping-challenge": "product choice, pricing and selling online",
+  "anti-tarnish-jewelry": "running something of my own",
+};
+export const projectsIntro = "Outside a job, I practise marketing by making real things and seeing if people want them.";
+
 const stall = "/images/dropshipping";
 
 export const projects: Project[] = [
   {
     slug: "consumer-gossip",
     title: "Consumer Gossip",
-    summary: "My Instagram project about brands, marketing and why people buy what they buy.",
+    summary: "My Instagram project about why people buy what they buy, with an AI workflow that does the research three times a week.",
     ground: "green",
     hook: "It’s gossip, but about *brands*",
     intro: [
@@ -53,6 +62,13 @@ export const projects: Project[] = [
         ],
         reel: { key: "dysonReel", title: "Dyson Airwrap", href: "https://www.instagram.com/reel/DZKgkUABIT0/" },
       },
+      {
+        label: "the radar behind it",
+        body: [
+          "To keep ideas coming without starting from a blank page every week, I built The Consumer Gossip Radar: an AI marketing insights workflow that runs on Gemini AI and GitHub Actions.",
+          "Three times a week, it emails me marketing insights and Reel scripts, with the sources cited.",
+        ],
+      },
     ],
     ending: {
       line: "There’s more gossip where that came from.",
@@ -62,7 +78,7 @@ export const projects: Project[] = [
   {
     slug: "speakcoach-live",
     title: "SpeakCoach.live",
-    summary: "An AI-powered app for practising public speaking before it counts.",
+    summary: "An AI public speaking platform I launched, for practising out loud before it counts.",
     ground: "cherry",
     hook: "Say it badly *here* first",
     intro: [
@@ -141,11 +157,11 @@ export const projects: Project[] = [
         ],
       },
       {
-        label: "the ad campaign",
-        body: ["One sheet of pink paper, one marker, three words. It said “Excuse me brother.”"],
+        label: "and one more sign",
+        body: ["We ran ads. At the stall, we had one sheet of pink paper, one marker and three words: “Excuse me brother.”"],
         shots: [
           {
-            src: `${stall}/sign.webp`, width: 1152, height: 1536, note: "media spend: one sheet of paper",
+            src: `${stall}/sign.webp`, width: 1152, height: 1536, note: "it’s hard to walk past",
             alt: "Diksha and a teammate holding cat tote bags and a handmade sign that says Excuse me brother",
           },
         ],

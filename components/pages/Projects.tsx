@@ -4,7 +4,7 @@ import { CheckField, StripeField } from "@/components/art/ReelCovers";
 import { Hook } from "@/components/Story";
 import { ProjectArt } from "@/components/projects/art";
 import s from "@/components/projects/projects.module.css";
-import { projects } from "@/content/projects";
+import { projects, projectsIntro } from "@/content/projects";
 
 /** `opening` stops after the first screen. It is what the previous page's hoop opens on to. */
 export function ProjectsPage({ opening }: { opening?: boolean }) {
@@ -12,6 +12,7 @@ export function ProjectsPage({ opening }: { opening?: boolean }) {
     <>
       <div className={`wrap ${s.top}`}>
         <h1 className="title"><Cut seed={7}>Projects</Cut></h1>
+        <p className="lede">{projectsIntro}</p>
       </div>
       <div className={s.index}>
         {projects.slice(0, opening ? 3 : undefined).map((p, i) => (

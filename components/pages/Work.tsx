@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Cut } from "@/components/Cut";
+import { Receipt } from "@/components/Receipt";
 import { Rupee } from "@/components/Rupee";
 import { Hook, StoryBeat } from "@/components/Story";
 import { StripeField } from "@/components/art/ReelCovers";
@@ -49,6 +50,8 @@ export function WorkPage({ opening }: { opening?: boolean }) {
           </ol>
         </nav>
       </div>
+
+      <Receipt />
 
       <section id="start" className={`wrap ${s.start}`}>
         <div>

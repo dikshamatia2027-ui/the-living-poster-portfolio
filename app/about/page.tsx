@@ -5,7 +5,7 @@ import { AboutPage } from "@/components/pages/About";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "From life sciences and toxicology to marketing. A bookshelf of Diksha Matia’s writing, choreography, hula hooping and foster animals.",
+    "From science to sales, and now to marketing. A bookshelf of Diksha Matia’s writing, choreography, hula hooping and foster animals.",
   alternates: { canonical: "/about" },
 };
 

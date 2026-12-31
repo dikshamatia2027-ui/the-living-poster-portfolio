@@ -6,6 +6,7 @@ import { Ripples } from "@/components/art/Ripples";
 import { HeroLoop } from "@/components/home/HeroLoop";
 import { PosterStage } from "@/components/home/PosterStage";
 import { Questions } from "@/components/home/Questions";
+import { Sections } from "@/components/home/Sections";
 import s from "@/components/home/home.module.css";
 import { heroLoop, media, portraitHoop } from "@/content/media";
 import { site } from "@/content/site";
@@ -44,7 +45,7 @@ export function HomePage({ opening }: { opening?: boolean }) {
               <Link href="/resume" className="btn ink">View résumé</Link>
             </div>
             <p className={s.first}>
-              Start with the <Link href={tender.href} className="link">₹{tender.value} university tender</Link>
+              Now pivoting from sales to marketing. Start with the <Link href={tender.href} className="link">₹{tender.value} university tender</Link>
             </p>
           </>
         }
@@ -58,6 +59,7 @@ export function HomePage({ opening }: { opening?: boolean }) {
         }
         scene={opening ? undefined : <Questions />}
       />
+      {!opening && <Sections />}
     </>
   );
 }

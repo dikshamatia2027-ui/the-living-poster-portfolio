@@ -10,21 +10,37 @@ export const tender = {
     "I led a ₹2.3 crore university tender at Grand Slam Fitness, from the first stakeholder outreach to the win.",
   hook: "One good meeting wasn’t *enough*",
   intro: [
-    "Tamil Nadu Physical Education and Sports University wanted to upgrade its High Performance Sports Science Center. The upgrade went to tender.",
-    "I led the work on it at Grand Slam Fitness, from the first hello to the win.",
+    "Tamil Nadu Physical Education and Sports University was planning to upgrade its High Performance Sports Science Center.",
+    "I led the B2G effort for Grand Slam Fitness, from mapping South India to winning the ₹2.3 crore tender.",
   ],
   beats: [
     {
-      label: "hello",
-      body: ["It started with outreach. I made the first contact with the university’s stakeholders and opened the conversation about the upgrade."],
+      label: "map the market",
+      body: [
+        "Right after finishing my training at Grand Slam Fitness, I took charge of the B2G segment and looked for markets where sports science equipment had strong demand but our presence was still low. South India stood out.",
+        "For 10 to 15 days, I mapped every booming southern city: the top 10 sports science centres, hospitals, universities, and upcoming government initiatives. Then I reached out to each one and asked to meet in person.",
+      ],
     },
     {
-      label: "hello again",
-      body: ["And again. It took more than one good meeting, so I kept going back and kept the conversation moving."],
+      label: "six cities, face to face",
+      body: [
+        "I travelled across Chennai, Puducherry, Kovalam, Trivandrum, Bengaluru, and Hyderabad to meet decision-makers directly. One of those visits was Tamil Nadu Physical Education and Sports University.",
+        "I met the Head of the Sports Science Department, the Head of Exercise Physiology, and the Dean, learned about their planned centre upgrade, and shared our proposal.",
+      ],
+    },
+    {
+      label: "the real hurdle",
+      body: [
+        "Back in Delhi, two challenges were clear. Government procurement moves slowly, and trusting a brand that was new to them with a budget this size was a big ask.",
+        "I stayed in touch every two weeks, not with generic follow-ups, but with real updates on our technology and product upgrades.",
+      ],
     },
     {
       label: "show them",
-      body: ["Talking only gets you so far. I took the stakeholders through product demonstrations, so they could see what the upgrade would involve."],
+      body: [
+        "To earn their confidence, I leaned on evidence. I shared published research papers and articles backing the equipment, invited their team to see the machines in person, and set up direct online meetings between the university stakeholders and our global OEM partners.",
+        "That sustained, proof-led effort paid off. The university released the ₹2.3 crore tender, and Grand Slam Fitness won the award.",
+      ],
     },
   ] as Beat[],
 };
@@ -32,40 +48,27 @@ export const tender = {
 /** The Work page, told in the order it happened. Photos sit next to the part they show. */
 const photos = "/images/grand-slam";
 export const workStory = {
-  hook: "I took a detour *through a lab*",
+  hook: "I’m moving from sales *to marketing*",
   start: {
-    hook: "It started with *marketing*",
-    body: "I got my first marketing internship in 2019, while I was studying life sciences. Two more followed: social media, then healthcare writing.",
+    hook: "I met *marketing* first",
+    body: "My first marketing internship was in 2019, while I was studying life sciences. Three more followed. I got people to sign up, kept them engaged, and made hard science easy to read.",
   },
   lab: {
     hook: "Then I put on a *lab coat*",
     body: [
       "My first job after a master’s in zoology was at Dabur Research Foundation. I was Deputy Head of the Test Item Control Unit, so I looked after test items, the equipment around them and the paperwork that keeps a lab audit-ready.",
-      "I fixed the workflow and coordinated the vendors, and equipment turnaround time dropped by 67%.",
-      "I also wrote 6+ standard operating procedures and kept the unit at 100% GLP (good laboratory practice) compliance. It’s good training for explaining things clearly.",
+      "Equipment was taking too long to come back into use. I fixed the workflow, coordinated the vendors and sorted out the issues, and turnaround time dropped by 67%.",
+      "I also wrote 6+ standard operating procedures. The lab taught me two things I still use: check before you claim, and write it so nobody has to ask twice.",
     ],
   },
   slam: {
-    hook: "Then I got on the *treadmill*",
-    intro: "Grand Slam Fitness sells fitness equipment to institutions. I sold it, and made the marketing that got us into the room.",
+    hook: "Then sales taught me *people*",
+    intro: "Grand Slam Fitness sells sports science equipment to institutions. My job was to find the right customers, give them a clear reason to care, and close the deal. It’s where I learned what makes people say yes.",
     beats: [
       {
-        label: "first, the brochure",
+        label: "first, the selling",
         body: [
-          "I wrote product brochures and presentations that turned features into customer benefits, and set the content themes and social calendars around what the audience cared about.",
-          "Then I took the presentations into the room.",
-        ],
-        shots: [
-          {
-            src: `${photos}/presenting.webp`, width: 2000, height: 1333, wide: true, note: "me, with the microphone",
-            alt: "Diksha speaking into a microphone to a seated audience that fills the room",
-          },
-        ],
-      },
-      {
-        label: "then, the rowing machine",
-        body: [
-          "A brochure can’t tell you what a rowing machine feels like. So I demonstrated the products, and represented the company at 6 national conferences. That opened 20+ enterprise opportunities.",
+          "A brochure can’t tell you what a rowing machine feels like. So I demonstrated the products in person and represented the company at national conferences. That generated 20+ enterprise opportunities.",
         ],
         shots: [
           {
@@ -79,10 +82,23 @@ export const workStory = {
         ],
       },
       {
-        label: "and a lot of listening",
+        label: "then, the telling",
         body: [
-          "I ran 15+ targeted marketing campaigns built on customer insight. I also shared quarterly reviews and market insight with our global equipment partners.",
-          "Product adoption went up 25%. Targeted prospecting improved conversions by 18%.",
+          "A spec sheet tells you what a machine does. It doesn’t tell you why you need it. So I wrote brochures and sales presentations that did, and planned content themes and social calendars around what our audience cared about.",
+          "Then I presented them myself.",
+        ],
+        shots: [
+          {
+            src: `${photos}/presenting.webp`, width: 2000, height: 1333, wide: true, note: "me, with the microphone",
+            alt: "Diksha speaking into a microphone to a seated audience that fills the room",
+          },
+        ],
+      },
+      {
+        label: "the part that hooked me",
+        body: [
+          "Working out why people choose one thing over another. I ran 15+ targeted marketing campaigns, using what we knew about customers to bring in more qualified leads. I also shared market insights and quarterly business reviews with our global equipment partners.",
+          "Product adoption went up 25%. Targeted prospecting and stronger relationships improved sales conversions by 18%.",
         ],
         shots: [
           {
@@ -93,7 +109,7 @@ export const workStory = {
       },
       {
         label: "where it got us",
-        body: ["Partnerships across 50+ institutional clients, growing 32% year on year, and growth opportunities in 11+ cities."],
+        body: ["Partnerships across 50+ institutional clients, 32% growth year on year, and a wider presence across 11+ cities."],
         shots: [
           {
             src: `${photos}/group.webp`, width: 2000, height: 1333, wide: true, note: "after the session",
@@ -104,10 +120,11 @@ export const workStory = {
     ] as Beat[],
   },
   now: {
-    hook: "Now I’m back in *class*",
+    hook: "Now I’m making the *pivot*",
     body: [
-      "I’m at Masters’ Union, studying how technology and business fit together. I’m a core member of the Moderator Committee, and first runner-up at Startup Weekend.",
-      "After this, I want to work in brand or marketing.",
+      "In sales, I met customers one at a time. In marketing, I want to reach them before anyone books a meeting.",
+      "That’s why I’m at Masters’ Union, studying how technology and business fit together. I’m a core member of the Moderator Committee, and first runner-up at Startup Weekend.",
+      "Next, I want a brand or marketing role where I can take a campaign from the first customer insight to the final result.",
     ],
   },
 };
@@ -123,26 +140,26 @@ export const grandSlam = {
     "I sold to institutions and made the marketing that got us into the room: campaigns, brochures, presentations and social calendars.",
   groups: [
     {
-      title: "Winning the room",
-      points: [
-        "Built partnerships across 50+ institutional clients, with 32% year-on-year growth.",
-        "Demonstrated products and represented the company at 6 national conferences, which opened 20+ enterprise opportunities.",
-        "Improved conversions by 18% through targeted prospecting.",
-      ],
-    },
-    {
       title: "Reading the audience",
       points: [
-        "Ran 15+ targeted marketing campaigns built on customer insight.",
+        "Ran 15+ targeted marketing campaigns, using customer insights to bring in more qualified leads.",
         "Increased product adoption by 25% through quarterly reviews and market insight shared with global OEM partners.",
-        "Identified customer segments and growth opportunities across 11+ cities.",
+        "Expanded market presence across 11+ cities by identifying key customer segments and regional opportunities.",
       ],
     },
     {
       title: "Saying it clearly",
       points: [
-        "Wrote product brochures and presentations that turned features into customer benefits.",
-        "Set content themes and social calendars around what the audience cared about.",
+        "Wrote product brochures and sales presentations that turned product benefits into clear, customer-led messages.",
+        "Kept the brand consistent with content themes and social calendars matched to audience interests.",
+      ],
+    },
+    {
+      title: "Winning the room",
+      points: [
+        "Built partnerships across 50+ institutional clients, with 32% year-on-year growth.",
+        "Demonstrated products and represented the company at national conferences, which generated 20+ enterprise opportunities.",
+        "Improved sales conversions by 18% through targeted prospecting and relationship-driven sales.",
       ],
     },
   ],
@@ -158,7 +175,6 @@ export const dabur = {
   points: [
     "Cut equipment turnaround time by 67% by fixing the workflow and coordinating vendors.",
     "Wrote 6+ standard operating procedures for inventory and product distribution.",
-    "Kept the unit at 100% GLP (good laboratory practice) compliance.",
   ],
 };
 
@@ -175,20 +191,26 @@ export const internships = [
   {
     company: "Dr Microbiologist",
     role: "Content Intern",
-    year: "2021",
-    body: "Wrote 40+ research-backed healthcare articles. Audience engagement rose 20%.",
+    year: "Dec 2020 to Jan 2021",
+    body: "Produced 40+ research-backed healthcare articles online by translating complex science into reader-friendly, SEO-optimised content.",
   },
   {
     company: "Eprise Trends",
     role: "Social Media Intern",
-    year: "2020",
-    body: "Planned and scheduled 60+ social posts. Audience engagement rose 18%.",
+    year: "Sep to Oct 2019",
+    body: "Planned and published 60+ social posts for an apparel label. Audience engagement rose 18%.",
   },
   {
     company: "Writm",
-    role: "Marketing Intern",
-    year: "2019",
-    body: "Worked on targeted content and campaign messaging. Reach rose 25% and sign-ups 20%.",
+    role: "Social Media Marketing Intern",
+    year: "Jun to Jul 2019",
+    body: "Grew user sign-ups by 20% and campaign reach by 25% through targeted social content, and co-created a social strategy of up to 20 days for its app launch.",
+  },
+  {
+    company: "Woovly",
+    role: "Social Media Marketing Intern",
+    year: "Feb to Apr 2019",
+    body: "Drove user enrolment through audience-acquisition tasks and created videos on bucket-list themes across multiple campaign rounds.",
   },
 ];
 
@@ -209,28 +231,38 @@ export const education = [
     school: "Hansraj College, University of Delhi",
     degree: "B.Sc. Life Sciences",
     dates: "2018 to 2021",
-    note: "CGPA 8.23/10. General Secretary of Terpsichorean, the choreography society.",
+    note: "CGPA 8.23/10. Core Member of Terpsichorean, the choreography dance society.",
   },
 ];
 
 export const achievements = [
   "National finalist among 3,798 teams, Consulting Consortium, ISB.",
-  "First place for research presentation, National Conference on Biotechnology in Drug Delivery.",
-  "Second place for research presentation, National Symposium on Pharmaceutical Technologies.",
+  "First place for poster presentation, National Conference on Biotechnology in Drug Delivery, Saurashtra University.",
+  "Second place for oral presentation, National Symposium on Pharma Technologies & Infertility, Gujarat University.",
 ];
 
 export const leadership = {
-  title: "General Secretary, Terpsichorean",
-  place: "Choreography society, Hansraj College",
+  title: "Core Member, Terpsichorean",
+  place: "Choreography dance society, Hansraj College",
   dates: "2018 to 2020",
   points: [
-    "Led end-to-end planning of the annual choreography festival across design, logistics and performance teams.",
-    "Secured ₹35K in sponsorships and coordinated 25+ stakeholders.",
+    "Delivered the annual choreography festival by leading end-to-end planning across design, logistics and performers.",
+    "Secured ₹35K in sponsorships by negotiating corporate partnerships and commercial collaborations.",
+    "Coordinated 25+ stakeholders, including sponsors, vendors and operations teams.",
+  ],
+};
+
+export const volunteering = {
+  title: "Volunteer Teacher, Leaders For Tomorrow",
+  place: "Delhi",
+  dates: "Aug 2017 to Mar 2019",
+  points: [
+    "Taught underprivileged children social and life skills alongside their academics to support all-round development.",
   ],
 };
 
 export const skills = {
-  Marketing: "Campaign management, consumer insights, market research, market expansion",
-  Commercial: "B2B sales, business development, key accounts, partnerships, pipeline and stakeholder management",
+  "Marketing & Insights": "Campaign management, market research, consumer insights, market expansion, stakeholder management",
+  "Sales & Accounts": "B2B sales, business & partnership development, key account management, pipeline management",
   Tools: "Microsoft Excel, Microsoft PowerPoint, Canva, Google Analytics",
 };

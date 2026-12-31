@@ -1,0 +1,82 @@
+.around {
+  position: relative;
+}
+.around > * {
+  position: relative;
+}
+.around > .half {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.around[data-waiting] > .half {
+  visibility: hidden;
+}
+
+/* Diksha's clip is a square picture, centred on a 600 x 900 figure */
+.diksha {
+  aspect-ratio: 600 / 900;
+}
+.diksha > div {
+  width: 150%;
+  height: 100%;
+  margin-left: -25%;
+}
+/* above the link that covers the poster */
+.diksha button {
+  z-index: 2;
+}
+
+.hops {
+  position: relative;
+}
+.hopper {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 44px;
+  opacity: 0;
+  pointer-events: none;
+}
+.hops li[data-hit] strong {
+  transform-origin: 0 100%;
+  animation: hit 0.5s var(--ease);
+}
+@keyframes hit {
+  25% {
+    transform: translateY(5px) scale(1.03, 0.86);
+  }
+  60% {
+    transform: translateY(-5px) scale(0.99, 1.06);
+  }
+}
+
+.seesaw {
+  position: relative;
+  transform: rotate(var(--tip, 2.5deg));
+  transform-origin: 50% 60%;
+}
+.roller {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 5px);
+  width: clamp(62px, 7vw, 104px);
+  pointer-events: none;
+}
+.roller svg,
+.hopper svg {
+  width: 100%;
+}
+/* these two play on cream, where cream tape would vanish */
+.roller g path:last-child,
+.hopper g path:last-child {
+  stroke: var(--pink);
+}
+@media print {
+  .hopper {
+    display: none;
+  }
+}

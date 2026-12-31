@@ -197,7 +197,7 @@ export function HoopDoor({ at, stop, opening, children }: Props) {
     <div ref={track} className={s.track} style={vars}>
       <div ref={page} className={s.page} data-page="">
         {children}
-        <Footer>
+        <Footer brief={at === "/"}>
           <Link href={next} className={s.link}>
             <svg ref={rest} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
               <HoopPaths d={[back, front]} width={stroke} />

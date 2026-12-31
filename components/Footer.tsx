@@ -1,10 +1,23 @@
 import Link from "next/link";
+import { CurtainCall, LastLine } from "@/components/CurtainCall";
 import { contact, social } from "@/content/site";
 
 import type { ReactNode } from "react";
 
-/** `children` is the hoop that leads to the next page, lying at the edge of the footer. */
-export function Footer({ children }: { children?: ReactNode }) {
+/**
+ * `children` is the hoop that leads to the next page, lying at the edge of the footer.
+ * `brief` swaps the links for the curtain call, for Home, which ends with its own Résumé and Contact sections.
+ */
+export function Footer({ children, brief }: { children?: ReactNode; brief?: boolean }) {
+  if (brief) {
+    return (
+      <footer className="footer wrap">
+        <LastLine />
+        {children && <div className="footer-door">{children}</div>}
+        <CurtainCall />
+      </footer>
+    );
+  }
   return (
     <footer className="footer wrap">
       <p className="big">

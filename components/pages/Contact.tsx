@@ -23,7 +23,7 @@ export function ContactPage() {
         <StripeField className={s.ground} color="#bd1428" count={10} wave={12} waves={1.5} seed={14} />
         <div>
           <h1 className="title"><Cut seed={12}>Contact</Cut></h1>
-          <p className="lede">I’m looking for: {site.seeking.charAt(0).toLowerCase() + site.seeking.slice(1)}</p>
+          <p className="lede">I’m moving from sales to marketing, and I’m bringing what customers taught me. I’m looking for {site.seeking.charAt(0).toLowerCase() + site.seeking.slice(1)} Tell me what you’re working on.</p>
           <ul className={s.list}>
             {links.map((l) => (
               <li key={l.href}>

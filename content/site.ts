@@ -5,7 +5,7 @@
 export const site = {
   name: "Diksha Matia",
   description:
-    "Diksha Matia went from toxicology to sales and marketing. See the ₹2.3 crore university tender, her projects and her résumé.",
+    "Diksha Matia is moving from sales to marketing. See the ₹2.3 crore tender she led, the AI app she launched, and what customers taught her.",
   /** Optional custom domain, e.g. "https://example.com". Falls back to the Vercel URL. */
   url: null as string | null,
   seeking: "Brand manager, marketing manager, and brand or marketing associate roles.",

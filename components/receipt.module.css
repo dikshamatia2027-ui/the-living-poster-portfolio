@@ -1,0 +1,143 @@
+.band {
+  --focus: var(--cream);
+  background: var(--cherry);
+  color: var(--cream);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px clamp(28px, 6vw, 110px);
+  align-items: center;
+  padding-block: clamp(44px, 5vw, 80px);
+}
+.title {
+  font-size: clamp(2.6rem, 1.4rem + 4.2vw, 6rem);
+}
+.row :global(.lede) {
+  margin-top: 0.7em;
+  max-width: 24em;
+}
+.lenses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.lenses button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.lenses button[aria-pressed="true"] {
+  --fill: var(--ink);
+  color: var(--cream);
+}
+
+/* the slot, with the paper hanging out of it */
+.printer {
+  width: min(100%, 500px);
+  justify-self: center;
+}
+.printer::before {
+  content: "";
+  display: block;
+  height: 20px;
+  margin-inline: -14px;
+  background: var(--ink);
+  clip-path: polygon(0 12%, 48% 0, 100% 8%, 99% 94%, 40% 100%, 0.6% 90%);
+}
+.window {
+  overflow: clip;
+  margin-top: -9px;
+  /* keeps the page still when a shorter one prints */
+  min-height: 470px;
+}
+.paper {
+  --focus: var(--cobalt);
+  padding: 34px clamp(18px, 2.4vw, 32px) 44px;
+  background: #fffaf0;
+  color: var(--ink);
+  /* a torn edge */
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
+}
+.head {
+  font-size: 1.7rem;
+}
+.line {
+  margin-top: 6px;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--cobalt);
+}
+.paper ul {
+  margin-top: 18px;
+  border-top: 3px dashed var(--ink);
+}
+.paper li {
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  min-height: 72px;
+  padding-block: 8px;
+}
+.paper li strong {
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--cherry);
+}
+.paper li strong:has(svg) {
+  font-size: 1.45rem;
+}
+.paper li a {
+  padding-block: 10px;
+  font-weight: 600;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 3px dashed var(--ink);
+  font-size: 1.5rem;
+}
+.total a {
+  padding-block: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper[data-printing] {
+    animation: print 0.9s steps(14) both;
+  }
+}
+@keyframes print {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@media (max-width: 800px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .printer {
+    width: calc(100% - 20px);
+  }
+  .window {
+    min-height: 590px;
+  }
+  .lenses {
+    gap: 8px;
+  }
+  .lenses button {
+    padding-inline: 1.05rem;
+  }
+  .paper li {
+    grid-template-columns: 6.2rem minmax(0, 1fr);
+    gap: 10px;
+  }
+  .paper li strong:has(svg) {
+    font-size: 1.25rem;
+  }
+}

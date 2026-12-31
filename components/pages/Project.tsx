@@ -4,7 +4,7 @@ import { Ending, Hook, Intro, StoryBeat } from "@/components/Story";
 import { CheckField, StripeField } from "@/components/art/ReelCovers";
 import { ProjectArt } from "@/components/projects/art";
 import s from "@/components/projects/projects.module.css";
-import { projects, type Project } from "@/content/projects";
+import { practice, projects, type Project } from "@/content/projects";
 
 const isDark = (p: Project) => p.ground === "green" || p.ground === "cherry";
 
@@ -36,6 +36,7 @@ export function ProjectPage({ project: p }: { project: Project }) {
       <Ending ground={s[p.ground]}>
         <h2>{line}</h2>
         {body && <p className="lede">{body}</p>}
+        <p className="lede"><strong>Marketing practice:</strong> {practice[p.slug]}.</p>
         {link && <Link href={link.href} className={btn}>{link.label}</Link>}
       </Ending>
       <nav className={`wrap ${s.more}`} aria-labelledby="more">

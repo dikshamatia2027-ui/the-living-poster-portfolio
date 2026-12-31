@@ -4,6 +4,7 @@ import { PageShell } from "@/components/PageShell";
 import { Rupee } from "@/components/Rupee";
 import { Ending, Hook, Intro, StoryBeat } from "@/components/Story";
 import { StripeField } from "@/components/art/ReelCovers";
+import { TripMap } from "@/components/art/TripMap";
 import { Equipment } from "@/components/art/Small";
 import { Tortoise } from "@/components/art/Tortoise";
 import { Picture } from "@/components/Picture";
@@ -17,8 +18,9 @@ export const metadata: Metadata = {
   alternates: { canonical: tender.href },
 };
 
-/** Evidence for a beat: the drawing next to "show them", or a real photo if one is supplied in content/media.ts. */
+/** Evidence for a beat: a map of the trip, and the drawing next to "show them", or a real photo if one is supplied in content/media.ts. */
 const evidence: Record<string, React.ReactNode> = {
+  "six cities, face to face": <TripMap />,
   "show them": (
     <Picture
       media={media.tenderSite}
@@ -50,7 +52,11 @@ export default function Tender() {
           <h2>We won it</h2>
           <p className={`display ${s.won}`}><Rupee amount={tender.value} /></p>
           <p className="lede">
-            That’s the value of this one tender. Across multiple deals at {grandSlam.company}, I brought in ₹
+            It was a sale. What won it was knowing the audience and giving them proof, and that’s what I’m taking into
+            marketing.
+          </p>
+          <p className="lede">
+            ₹{tender.value} is the value of this one tender. Across multiple deals at {grandSlam.company}, I brought in ₹
             {grandSlam.revenue} in annual revenue.
           </p>
           <Link href="/work#grand-slam" className="btn paper">See the whole role</Link>

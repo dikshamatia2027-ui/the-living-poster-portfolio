@@ -20,6 +20,114 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-31, Saprabh (Claude Code): a recruiter receipt and a trip map, from Diksha's ideas (branch `threeJs` only)
+
+- **What:** Two things built from Diksha's list of ideas.
+  - **Receipt on Work:** "Short on time?" prints a four-line receipt for Brand, Growth or Sales. It joins the ideas "Pick your lens" and
+    "30-second receipt". The words and numbers are in `content/receipt.ts`.
+  - **Map in the tender story:** the six-city trip draws itself across South India, and the hoop lands on Chennai.
+- **Why:** Saprabh asked to take ideas from Diksha's message. The Work page is long, so it needed a quick version at the top.
+- **Files:** `content/receipt.ts`, `components/Receipt.tsx`, `components/receipt.module.css`, `components/art/TripMap.tsx`,
+  `components/art/tripmap.module.css`, `components/useAway.ts` (all new), `components/pages/Work.tsx`, `components/CurtainCall.tsx`, the
+  tender page, the docs.
+- **Checked:** types, lint and build, mouse and keyboard, reduced motion, and 320 to 1440 px wide. Not tried in Safari or on a real iPhone.
+- **For the other person:** Diksha, please check the map. It draws the cities in the order the story lists them, puts Kovalam next to
+  Trivandrum (not the Kovalam near Chennai), and marks Chennai as where the university is. One line about each city would let us make the
+  pins clickable. A 20-second recording of your voice would make the voice intro possible.
+  Not built: peel cards (Home already has flipping cards) and stamps on Contact (Saprabh wants Contact plain).
+
+### 2026-12-31, Saprabh (Claude Code): a curtain call in Home's footer (branch `threeJs` only)
+
+- **What:** Home's footer now says "Still here? That's usually a yes." and three animals pop up holding the social links: the flamingo has
+  Consumer Gossip, the cat has Medium and the dog has Instagram. They jump up when pointed at. The hoop to Work is still there.
+- **Why:** Saprabh said the shorter footer looked empty and asked for something creative.
+- **Files:** `components/CurtainCall.tsx` and `components/curtaincall.module.css` (new), `components/Footer.tsx`,
+  `components/art/Flamingos.tsx`, the docs.
+- **Checked:** types, lint and build, every footer link, the hoop from Home to Work, and 320 to 1440 px wide. Not tried in Safari or on a
+  real iPhone.
+- **For the other person:** Diksha, please check the closing line and the three small notes, in `components/CurtainCall.tsx`.
+
+### 2026-12-31, Saprabh (Claude Code): shorter footer on Home (branch `threeJs` only)
+
+- **What:** Home's footer now has only the social links and the hoop. The big Contact and Résumé links, the email and LinkedIn are gone from
+  it, because Home already has those sections. Other pages keep the full footer, as the menu hides while scrolling down.
+- **Why:** Saprabh noticed the footer repeated the sections above it.
+- **Files:** `components/Footer.tsx`, `components/HoopDoor.tsx`, `app/globals.css`, the docs.
+- **Checked:** types, lint and build, the hoop from Home to Work, and 320 to 1440 px wide. Not tried in Safari or on a real iPhone.
+- **For the other person:** Diksha's footer on `main` drops the big links on every page. Decide which to keep when the branches are merged.
+
+### 2026-12-31, Saprabh (Claude Code): Diksha's clip moved to About, plain Contact on Home (branch `threeJs` only)
+
+- **What:** On Home, the clip of Diksha hula hooping is now in About, in place of the lab coat and dog. Contact is a plain section with her
+  email, phone and LinkedIn beside the text.
+- **Why:** Saprabh asked for the clip in About and a normal contact section.
+- **Files:** `components/home/Sections.tsx`, `components/home/sections.module.css`, `components/home/HoopTricks.tsx`, the docs.
+- **Checked:** types, lint and build, every link in both sections, and 320 to 1440 px wide. Not tried in Safari or on a real iPhone.
+
+### 2026-12-31, Saprabh (Claude Code): the whole site tells the pivot from sales to marketing (branch `threeJs` only)
+
+- **What:** Every page now carries one story: marketing internships, a lab, then sales, where Diksha learned why people say yes, and now a
+  move into marketing. Work is headed "I'm moving from sales *to marketing*" and tells Grand Slam Fitness as selling, then telling, then "the part
+  that hooked me". The Home timeline marks "Now, the pivot" in red. Each project says which part of marketing it was practice for. The
+  tender ending, About, Résumé, Contact and the search descriptions match. Marketing points come before sales points on Résumé.
+- **Why:** Saprabh asked for the whole portfolio to show Diksha pivoting from sales to marketing.
+- **Files:** `content/*.ts` except `questions.ts`, `components/pages/*.tsx`, `components/home/ProjectCards.tsx`, `components/home/Sections.tsx`,
+  the page descriptions in `app/`, the docs.
+- **Checked:** types, lint and build, and the pages at 1440, 390 and 320 px wide. Not tried in Safari or on a real iPhone.
+- **For the other person:** Diksha, these lines say how you feel, so please check them: "Closing a deal was good. Working out why someone
+  said yes was better." (About), "the part that hooked me" and "In sales, I met customers one at a time." (Work). The hero sentences
+  and "Before you ask" were not changed.
+
+### 2026-12-31, Saprabh (Claude Code): Journey timeline and flipping project cards on Home (branch `threeJs` only)
+
+- **What:** The Work poster on Home is now "Journey", a timeline from college to "Your brand?". The hoop rolls along it as you scroll (down
+  it on tablets and phones). Projects now has four paper cards with pictures. Clicking one flips it over to tell a little more, with
+  a link to its story. About moved to just before Contact and now says writer, hula hooper and foster home. "Before you ask" was not changed.
+- **Why:** Saprabh asked for a timeline, project cards that flip, and About near the bottom.
+- **Files:** `components/home/ProjectCards.tsx` and `components/home/cards.module.css` (new), `content/home-sections.ts`,
+  `components/home/Sections.tsx`, `components/home/sections.module.css`, `components/home/HoopTricks.tsx`,
+  `components/home/tricks.module.css`, the docs.
+- **Checked:** types, lint and build, flipping by mouse, keyboard and touch, every link, 320 to 1440 px wide, reduced motion and no
+  JavaScript. Not tried in Safari or on a real iPhone.
+- **For the other person:** Diksha, please check the words on the cards and the timeline, in `content/home-sections.ts`.
+
+### 2026-12-31, Saprabh (Claude Code): one hoop, five tricks on Home (branch `threeJs` only)
+
+- **What:** Diksha's hoop now plays its way down the posters under "Before you ask". It drops over the lab coat and spins (About), hops
+  down the numbers (Work), spins round a flamingo's neck (Projects), rolls along the top of the résumé sheet, which tips under it
+  (Résumé), and ends with the clip of Diksha hula hooping (Contact). Scrolling moves it, and it slows to a stop on its own.
+- **Why:** Saprabh asked for more animation on the second page that is creative, unique and Diksha's own.
+- **Files:** `components/home/HoopTricks.tsx` and `components/home/tricks.module.css` (new), `components/home/Sections.tsx`,
+  `components/home/sections.module.css`, `components/art/Flamingos.tsx` (parts named so they can move), the docs.
+- **Checked:** types, lint and build, every poster link, 320 to 1440 px wide, about 60 frames a second in Chrome on a Mac, reduced
+  motion, and no JavaScript. Not tried in Safari or on a real iPhone.
+- **For the other person:** "Before you ask" was not touched.
+
+### 2026-12-31, Saprabh (Claude Code): Diksha's story from the new résumé (branch `threeJs` only)
+
+- **What:** The Home posters below "Before you ask" now tell a story with bold bullet points: About (who she is), Work (what she does),
+  Projects (what she starts on her own), Résumé (proof) and Contact (what she wants). About moved to the front, with the lab coat drawing.
+  Work, About, Résumé, Contact and two projects were updated to match the résumé. Added: the Woovly internship, exact internship dates,
+  volunteering, the Consumer Gossip Radar and her Core Member role. **"Before you ask" was not changed.**
+- **Why:** Saprabh asked for clear, impactful storytelling from the new résumé, and for "Before you ask" to stay as it is.
+- **Files:** `content/home-sections.ts`, `components/home/Sections.tsx`, `components/home/sections.module.css`, `content/work.ts`,
+  `content/about.ts`, `content/projects.ts`, `content/site.ts`, `components/pages/Contact.tsx`, `components/pages/Resume.tsx`,
+  `app/work/page.tsx`, the docs.
+- **Checked:** types, lint and build, every poster link, and the Home posters from 320 to 1440 px wide. Not tried on a real iPhone.
+- **For the other person:** Diksha, please check the lines written in your voice, above all "The work I want" and "What I'm hoping for" on
+  the Contact poster. Your fuller tender story from `main` is used here. Claims the new résumé dropped (100% GLP, "6" conferences,
+  20% engagement) are gone from this branch but are still on `main`.
+
+### 2026-12-31, Saprabh (Claude Code): posters for every page on Home (branch `threeJs` only)
+
+- **What:** After "Before you ask", Home now has one large poster each for Work, Projects, About, Résumé and Contact. Clicking anywhere on
+  a poster opens that page. Work also links straight to the ₹2.3 crore tender, and Projects links straight to each of the four projects.
+- **Why:** Saprabh wanted visitors to be able to go to every part of the portfolio from Home.
+- **Files:** `components/home/Sections.tsx`, `components/home/sections.module.css` and `content/home-sections.ts` (all new),
+  `components/pages/Home.tsx`, the docs.
+- **Checked:** types, lint and build. Every poster link, and the layout from 320 to 1440 px wide. Not tried on a real iPhone.
+- **For the other person:** Diksha, please check the short lines on the posters. They are in `content/home-sections.ts`.
+
 ### 2026-12-20, Saprabh (Claude Code): the name in 3D (branch `threeJs` only)
 
 - **What:** "DIKSHA MATIA" on Home is now made of thick 3D cut-out letters with cobalt sides and real shadows, drawn with three.js.

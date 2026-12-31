@@ -1,0 +1,169 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.9vw, 30px);
+}
+.card {
+  position: relative;
+  perspective: 1400px;
+}
+.card[data-over] {
+  z-index: 1;
+}
+.turner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotate(var(--tilt));
+  transition: transform 0.75s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+/* a peek at the other side, so it is clear the card turns */
+.card:not([data-over]):has(.front:hover, .front:focus-visible) .turner {
+  transform: rotate(var(--tilt)) rotateY(16deg) translateY(-8px);
+}
+.card[data-over] .turner {
+  transform: rotate(0deg) rotateY(180deg) scale(1.04);
+}
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 16px 18px;
+  text-align: left;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.front {
+  --focus: var(--cream);
+  border: 0;
+  background: #fffaf0;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.photo {
+  display: block;
+  aspect-ratio: 1 / 0.92;
+  overflow: hidden;
+  background: var(--paper);
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.front strong {
+  margin-top: 16px;
+  font-size: clamp(1.7rem, 1.1rem + 1.1vw, 2.35rem);
+}
+.line {
+  margin-top: 6px;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+.hint {
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--cobalt);
+  font-size: 1.25rem;
+}
+
+.back {
+  transform: rotateY(180deg);
+  padding: 22px 22px 14px;
+  cursor: pointer;
+}
+.back:focus {
+  outline: none;
+}
+.back:focus-visible {
+  outline: 3px solid var(--focus);
+}
+.back h3 {
+  font-size: clamp(1.8rem, 1.2rem + 1.1vw, 2.4rem);
+}
+.back p {
+  margin-top: 0.75em;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.back .result {
+  font-size: clamp(1.45rem, 1.1rem + 0.7vw, 1.85rem);
+  line-height: 1;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 14px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.read,
+.again {
+  padding: 12px 0;
+}
+.read {
+  font-weight: 600;
+}
+.again {
+  border: 0;
+  background: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.cherry {
+  --focus: var(--cream);
+  background: var(--cherry);
+  color: var(--cream);
+}
+.cobalt {
+  --focus: var(--cream);
+  background: var(--cobalt);
+  color: var(--cream);
+}
+.cream,
+.pink {
+  --focus: var(--cobalt);
+  color: var(--ink);
+}
+.cream {
+  background: var(--cream);
+}
+.cream .result {
+  color: var(--cherry);
+}
+.pink {
+  background: var(--pink);
+}
+
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+}
+/* on a phone the cards sit in a row to swipe through, with the next one peeking in */
+@media (max-width: 800px) {
+  .cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78vw, 330px);
+    gap: 18px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 16px var(--gutter) 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+  }
+  .card {
+    scroll-snap-align: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turner {
+    transition: none;
+  }
+}

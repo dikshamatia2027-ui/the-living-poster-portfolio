@@ -4,7 +4,7 @@ import { ResumePage } from "@/components/pages/Resume";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: "Diksha Matia’s experience, education, projects and skills in sales and marketing.",
+  description: "Diksha Matia’s résumé: from sales to marketing, with experience, education, projects and skills.",
   alternates: { canonical: "/resume" },
 };
 

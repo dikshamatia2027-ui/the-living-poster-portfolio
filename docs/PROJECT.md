@@ -62,9 +62,15 @@ These depend on each other, so test scrolling after touching any of them.
 | File | What it does |
 | --- | --- |
 | `components/home/PosterStage.tsx` | The scene on Home, where the poster goes through the hoop |
+| `components/home/Sections.tsx` | The posters under "Before you ask", one for each page. Their words are in `content/home-sections.ts` |
+| `components/home/ProjectCards.tsx` | The project cards on Home that flip over. Words, pictures and the timeline are in `content/home-sections.ts`. Keep the back of a card short |
+| `components/home/HoopTricks.tsx` | The hoop's trick in each poster: `SpinHoop`, `HopHoop`, `SeesawHoop` and `DikshaHoop`. With reduced motion or no JavaScript they are still pictures |
 | `components/home/posterLetters.ts` | The 3D name on Home (three.js). `PosterStage` loads it after the page, and the flat name stays if it cannot run. It measures the flat name, so change size and position in the CSS |
 | `content/poster-letters.json` | Outlines of the letters in "DIKSHA MATIA", taken from Londrina Solid Black. A letter that is not in this file will not show in 3D |
 | `components/home/HeroLoop.tsx` | The looping cut-out video, and the hoop that follows it |
+| `components/Receipt.tsx` | The receipt on Work. Its words are in `content/receipt.ts` |
+| `components/art/TripMap.tsx` | The six-city map in the tender story |
+| `components/CurtainCall.tsx` | The closing line and the animals with the social links, in Home's footer |
 | `components/HoopDoor.tsx` | The hoop in each footer, and the change to the next page |
 | `components/PageShell.tsx` | Wraps each page and draws the next page inside the hoop |
 | `content/journey.ts` | Where each hoop leads, what it says, and where it lies |

@@ -1,11 +1,12 @@
 import { Svg } from "./Svg";
 import { c, type ArtProps } from "./palette";
 
-/** Two flamingos, one secret. */
-export function Flamingos(props: ArtProps) {
+/** Two flamingos, one secret. `solo` draws only the one telling it. */
+export function Flamingos({ solo, ...props }: ArtProps & { solo?: boolean }) {
   return (
-    <Svg box="0 0 1200 800" {...props}>
+    <Svg box={solo ? "-14 70 680 730" : "0 0 1200 800"} {...props}>
       {/* right bird, listening */}
+      {!solo && <g data-bird="listening">
       <path d="M1230 570C1120 470 930 500 880 640C858 702 866 760 876 810H1230Z" fill={c.cherry} />
       <path d="M1230 620C1150 580 1010 600 960 700C946 732 944 770 946 810H1230Z" fill={c.cherryDeep} />
       <path d="M980 620C880 660 800 590 850 480C890 390 960 340 900 250C880 220 850 206 800 216" stroke={c.cherry} strokeWidth="76" fill="none" strokeLinecap="round" />
@@ -18,8 +19,10 @@ export function Flamingos(props: ArtProps) {
       <circle cx="783" cy="200" r="5" fill={c.cream} />
       <path d="M768 168C782 154 806 152 822 162" stroke={c.ink} strokeWidth="8" fill="none" strokeLinecap="round" />
       <path d="M832 190l22-12M836 204l26-2M832 218l22 10" stroke={c.ink} strokeWidth="6" strokeLinecap="round" />
+      </g>}
 
       {/* left bird, telling */}
+      <g data-bird="telling">
       <path d="M350 810C364 750 368 676 344 610C296 492 170 474 92 540C48 578 40 640 -12 676C26 682 34 704 20 742C12 766 18 792 34 810Z" fill={c.pink} />
       <path d="M266 810C272 750 262 690 226 650C176 600 110 606 76 644C96 660 92 682 66 700C88 712 86 734 62 752C78 766 84 788 80 810Z" fill="#e8739a" />
       <path d="M230 600C340 660 440 580 384 460C340 366 270 300 330 200C352 164 392 148 440 160" stroke={c.pink} strokeWidth="80" fill="none" strokeLinecap="round" />
@@ -34,11 +37,12 @@ export function Flamingos(props: ArtProps) {
       {/* whispering wing */}
       <path d="M330 640C420 600 470 480 560 400C580 384 600 392 596 412C622 400 636 414 624 434C644 430 654 446 638 462C590 530 500 690 350 730Z" fill="#e8739a" />
       <path d="M596 412C560 440 540 466 524 490M624 434C590 462 566 490 550 514" stroke={c.pinkPale} strokeWidth="6" fill="none" strokeLinecap="round" />
+      </g>
       {/* the secret */}
-      <g fill="none" stroke={c.cream} strokeWidth="11" strokeLinecap="round">
+      {!solo && <g data-secret="" fill="none" stroke={c.cream} strokeWidth="11" strokeLinecap="round">
         <path d="M604 92c10-22 26-22 34-4s24 18 34-4" />
         <path d="M624 50c10-22 26-22 34-4s24 18 34-4" />
-      </g>
+      </g>}
     </Svg>
   );
 }

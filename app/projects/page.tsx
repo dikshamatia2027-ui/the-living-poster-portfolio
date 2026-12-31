@@ -5,7 +5,7 @@ import { ProjectsPage } from "@/components/pages/Projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Consumer Gossip, SpeakCoach.live, a dropshipping challenge and an anti-tarnish jewelry business by Diksha Matia.",
+    "How Diksha Matia practises marketing: Consumer Gossip, SpeakCoach.live, a dropshipping challenge and an anti-tarnish jewelry business.",
   alternates: { canonical: "/projects" },
 };
 
