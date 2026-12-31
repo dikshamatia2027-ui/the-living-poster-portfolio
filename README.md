@@ -43,10 +43,13 @@ npm run build:founders
 
 Import this repository **twice**, as two projects, both from `main`. Accept the Next.js defaults, and add one environment variable to each:
 
-| Vercel project | `PORTFOLIO` |
-| --- | --- |
-| Marketing site | `marketing` (also the default if it is not set) |
-| Founder's Office site | `founders` |
+| Vercel project | `PORTFOLIO` | Live |
+| --- | --- | --- |
+| Marketing site | `marketing` (also the default if it is not set) | https://dikshamatia.vercel.app |
+| Founder's Office site | `founders` | https://dikshamatia-office.vercel.app |
+
+Both are in Diksha's Vercel account, on the free plan. Keep the GitHub repository public: when it is private, that plan shows "Deployment
+Blocked" for any commit that is not Diksha's.
 
 Every push to `main` then updates both. After changing the variable, redeploy. Any other value stops the build.
 

@@ -20,6 +20,15 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-31, Saprabh (Claude Code): both sites are on `main` and on Vercel
+
+- **What:** The two-site work below is merged into `main`, so the `two-portfolios` branch is finished. The live links and the Vercel setup are now
+  in `AGENTS.md` and `README.md`. Nothing on the sites changed.
+- **Why:** So both AI tools know where each site lives. A push was blocked today because the repository had been made private.
+- **Files:** `AGENTS.md`, `README.md`, `docs/DECISIONS.md`.
+- **Checked:** the notes against the project and the live links.
+- **For the other person:** Keep the GitHub repository public, or Vercel blocks Saprabh's commits.
+
 ### 2026-12-31, Saprabh (Claude Code): the Founder's Office site is written (branch `two-portfolios`)
 
 - **What:** The founders site has its own hero, sticker, Home sections, timeline, Work story, receipt, "Before you ask", About intro, project order,

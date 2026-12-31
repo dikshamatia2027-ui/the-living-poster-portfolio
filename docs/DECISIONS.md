@@ -4,7 +4,8 @@ What was decided for this site, and why. If a decision changes, edit it here and
 
 ## What the site is for
 
-Diksha wants a **brand or marketing role**. A recruiter should understand that quickly, open a case study in one click, and find
+The marketing site is for a **brand or marketing role**, and the founders site for a **Founder's Office or Chief of Staff role**. A recruiter
+should understand which one quickly, open a case study in one click, and find
 the résumé and contact pages from anywhere.
 
 **There are two sites from this code**, decided on 2026-12-31: marketing, and one for Founder's Office and Chief of Staff roles. They share

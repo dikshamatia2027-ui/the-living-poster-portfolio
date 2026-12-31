@@ -22,7 +22,13 @@ The setting `PORTFOLIO` picks one. They share the design, animations, photos and
 - Wording about her career goal applies **only to the site the person named**. If it is unclear which one, ask.
 - Changing a file in `content/` also changes the founders site wherever it has no wording of its own. Check both.
 - Neither site may link to or mention the other.
-- Both sites come from the same branch, `main`. Do not make a branch for each site.
+- Both sites come from the same branch, `main`. Do not make a branch for each site. Every push to `main` updates both live sites.
+- **The GitHub repository must stay public.** Diksha's free Vercel plan blocks Saprabh's commits when it is private.
+
+| Site | See it on your computer | Live |
+| --- | --- | --- |
+| Marketing | `npm run dev`, then http://localhost:3000 | https://dikshamatia.vercel.app |
+| Founder's Office | `npm run dev:founders`, then http://localhost:3001 | https://dikshamatia-office.vercel.app |
 
 ## 1. Every time you start
 
