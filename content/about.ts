@@ -2,7 +2,7 @@ import { social } from "@/content/site";
 
 export const intro = [
   "I trained as a zoologist, with a minor in toxicology, and my first job was in a lab at Dabur Research Foundation. Then I went into sales at Grand Slam Fitness, where the thing under observation was people.",
-  "Closing a deal was good. Working out why someone said yes was better. So I’m pivoting to marketing, where that question is the whole job, and studying technology and business management at Masters’ Union.",
+  "After two and a half years in B2B sales and marketing, I wanted to focus fully on the brand and customer side. Now I’m studying technology and business management at Masters’ Union.",
 ];
 
 export type Story = {

@@ -34,7 +34,7 @@ export const homeSections: HomeSection[] = [
     points: [
       { lead: "The role I want", text: "Founder’s Office or Chief of Staff." },
       { lead: "What I bring", text: "Strategy, operations, marketing, partnerships and sales, all from real work." },
-      { lead: "What I’m hoping for", text: "A founder who hands me hard problems and trusts me to finish them." },
+      { lead: "What I’m hoping for", text: "Any fast-moving founder who needs someone to own messy, cross-team problems from start to finish." },
     ],
   },
 ];
@@ -45,7 +45,7 @@ export const projectCards: typeof cards = [card("dropshipping-challenge"), card(
 
 /** Same stops and dates as the shared timeline, with what she took from each. */
 const changes: Record<string, Partial<Stop>> = {
-  "Hansraj College": { what: "B.Sc. Life Sciences. I also raised ₹35K in sponsorships and worked with 25+ people to run our dance festival." },
+  "Hansraj College": { what: "B.Sc. Life Sciences. Coordinated 25+ teams, vendors and logistics for our annual dance festival and raised ₹35K in sponsorships." },
   "Four internships": { what: "Social media and content at Woovly, Writm, Eprise Trends and Dr Microbiologist." },
   "Grand Slam Fitness": {
     what: `Many jobs in one. I brought in ₹${grandSlam.revenue} in annual revenue across multiple deals.`,

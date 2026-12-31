@@ -12,7 +12,10 @@ export const meta: typeof base.meta = {
 
 /** Must stay clear at a glance: what she does, then the role to hire her for. */
 export const hero: typeof base.hero = {
-  lines: ["founders have the ideas. i get them done.", "hire me for your founder’s office, or as your chief of staff."],
+  lines: [
+    "i’ve run a lab team, closed ₹4.5 crore+ in sales, and won a ₹2.3 crore tender.",
+    "now i’m looking for a founder’s office or chief of staff role.",
+  ],
   caption: "me, in the messy middle",
   openTo: "founder’s office & chief of staff",
   startWith: "I’ve done strategy, operations, marketing and sales in one job. For proof, see the",

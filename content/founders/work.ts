@@ -11,7 +11,15 @@ export const workStory: typeof base.workStory = {
     hook: "I started with *four internships*",
     body: "I did them between 2019 and 2021, while I was studying life sciences. I got people to sign up, kept them engaged, and made hard science easy to read.",
   },
-  lab: { ...lab, hook: "Then I fixed *how a lab ran*" },
+  lab: {
+    ...lab,
+    hook: "Then I fixed *how a lab ran*",
+    body: [
+      "At Dabur Research Foundation, I was Deputy Head of the Test Item Control Unit, managing a team of 4 to 5 people and coordinating inventory and distribution of research material across departments.",
+      "Equipment was taking too long to come back into use. I fixed the workflow, coordinated the vendors and sorted out the issues, and turnaround time dropped by 67%.",
+      "I also wrote 6+ standard operating procedures. The role taught me coordination, process discipline and operational ownership.",
+    ],
+  },
   slam: {
     hook: "Then I did *five jobs in one*",
     intro: "Grand Slam Fitness sells sports science equipment to institutions. My title said sales and marketing. The work was strategy, operations, marketing, partnerships and sales.",

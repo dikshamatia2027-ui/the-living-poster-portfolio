@@ -20,6 +20,14 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-31, Diksha (Antigravity): update Founder's Office copy, Dropshipping link, full India map, and humanise Marketing lines
+
+- **What:** Updated the Founder's Office hero, "What I'm hoping for", Dabur (managing a team of 4 to 5 people) and Hansraj Terpsichorean (25+ teams) stories in Diksha's voice. On Dropshipping Challenge (shared by both sites), confirmed ₹1.5 lakh, removed the line saying the team made more than she had alone, and added the `@project_heist_` Instagram link. Replaced the South-India-only TripMap with a full map of India showing the trip from Delhi to the six southern cities. Rewrote four lines on About, Work, and the Home Curtain Call footer that felt too AI-written.
+- **Why:** Diksha reviewed both sites side by side and answered all open questions in `docs/DECISIONS.md`.
+- **Files:** `content/founders/pages.ts`, `content/founders/home-sections.ts`, `content/founders/work.ts`, `content/projects.ts`, `content/about.ts`, `content/work.ts`, `components/CurtainCall.tsx`, `components/art/TripMap.tsx`, `docs/DECISIONS.md`, `CHANGES.md`.
+- **Checked:** types, lint, `npm run build` and `npm run build:founders`.
+- **For the other person:** Saprabh, Diksha will share a separate Founder's Office résumé PDF link later. Note that `TripMap` now shows all of India and the "made more than I ever had alone" line is gone per her feedback.
+
 ### 2026-12-31, Saprabh (Claude Code): both sites are on `main` and on Vercel
 
 - **What:** The two-site work below is merged into `main`, so the `two-portfolios` branch is finished. The live links and the Vercel setup are now

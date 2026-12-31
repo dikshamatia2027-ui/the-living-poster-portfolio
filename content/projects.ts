@@ -156,6 +156,7 @@ export const projects: Project[] = [
       "The challenge at Masters’ Union: build a dropshipping business as a team, and make it grow.",
       "We bet on the wrong product. Then we found the right one, and it had been mine all along.",
     ],
+    link: { href: "https://www.instagram.com/project_heist_/", label: "See @project_heist_ on Instagram" },
     facts: [
       { value: "₹1.5 lakh", text: "in revenue, as a team" },
       { value: "6", text: "pop-up stalls" },
@@ -232,7 +233,8 @@ export const projects: Project[] = [
     ],
     ending: {
       line: "₹1.5 lakh. No tarnish.",
-      body: "Two months, six stalls and one team made more than I ever had with it alone. When people walk past, look at what’s on the table before you blame the people.",
+      body: "Two months, six stalls across Delhi and Gurugram, and one team behind the jewelry I had already started. When people walk past, look at what’s on the table before you blame the people.",
+      link: { href: "https://www.instagram.com/project_heist_/", label: "See @project_heist_ on Instagram" },
     },
   },
   {

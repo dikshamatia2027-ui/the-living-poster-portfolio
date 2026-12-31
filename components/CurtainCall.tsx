@@ -22,7 +22,7 @@ export function CurtainCall() {
 
   return (
     <footer className={`footer wrap ${s.call}`}>
-    <p className={`display ${s.line}`}><Cut seed={31} loose={0.8}>Still here? That’s usually a yes.</Cut></p>
+    <p className={`display ${s.line}`}><Cut seed={31} loose={0.8}>Find me around the internet.</Cut></p>
     <ul ref={ref} className={s.cast}>
       {cast.map(({ href, label, note, art, look }) => (
         <li key={href}>

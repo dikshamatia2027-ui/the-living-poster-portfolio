@@ -14,7 +14,7 @@ sales to marketing story does not apply to the founders site.
 
 ## The Founder's Office site
 
-- **The message:** "founders have the ideas. i get them done." It is for both Founder's Office and Chief of Staff roles.
+- **The message:** "i've run a lab team, closed ₹4.5 crore+ in sales, and won a ₹2.3 crore tender. now i'm looking for a founder's office or chief of staff role." Approved by Diksha on 2026-12-31. It is for both Founder's Office and Chief of Staff roles.
 - **Clear before clever.** Saprabh asked for simple and impactful: anyone opening it must know at once who she is and what to hire her for. So the
   hero names the roles, and the labels are plain words. Do not swap them for wordplay.
 - **The proof is Grand Slam Fitness**, told as five jobs in one: strategy, operations, marketing, partnerships and sales.
@@ -50,7 +50,7 @@ parts of marketing. Do not claim she is new to marketing: her job was "Sales & M
 | **₹2.3 crore** | One tender only: Tamil Nadu Physical Education and Sports University, High Performance Sports Science Center. Diksha led it at Grand Slam Fitness, from first outreach to the win |
 | **₹4.5 crore+** | Annual revenue at Grand Slam Fitness **across multiple deals**. Never describe it as the tender |
 | **₹1.5 lakh** | Revenue of the dropshipping challenge, **made by the team in two months**, selling Diksha's anti-tarnish jewelry online and at six pop-up stalls in Delhi and Gurugram, ending at the Dropshipping Mela at CyberCity on 6 September 2026. Confirmed by Saprabh on 2026-12-31; it replaces the older ₹1.08 lakh. Always say it was a team result |
-| The jewelry business | Diksha started and ran it herself before her MBA. The team's first products, RC cars and toys, did not stick, so they got behind her jewelry and made more than she had alone. No figure is given for her solo time, so do not state one. It is **one project** with the dropshipping challenge, because they are one story, and it is called **"Dropshipping Challenge"**. Do not split them again. The tagline is "Toys lost their shine. My jewelry didn't": Saprabh found "It was mine first" and the lone magpie on pink too weak |
+| The jewelry business | Diksha started and ran it herself before her MBA. The team's first products, RC cars and toys, did not stick, so they got behind her jewelry. **Never say the team made more than she had made alone** (Diksha asked to remove that line on 2026-12-31). No figure is given for her solo time, so do not state one. It is **one project** with the dropshipping challenge, because they are one story, and it is called **"Dropshipping Challenge"**. Instagram: `https://www.instagram.com/project_heist_/`. Do not split them again. The tagline is "Toys lost their shine. My jewelry didn't" |
 | Other job numbers | All in `content/work.ts`. They come from the résumé Saprabh supplied on 2026-12-31. It no longer mentions 100% GLP compliance, "6" conferences or a 20% engagement rise at Dr Microbiologist, so the site does not either |
 | SpeakCoach.live | Diksha conceptualised and launched it. The résumé says "7+" speaking metrics and the live site says six, so the page gives no number |
 
@@ -107,18 +107,16 @@ Reduced motion, keyboard use, native scrolling, reading without JavaScript, and 
 ## Waiting for Diksha
 
 **For the Founder's Office site:**
-- Approve the hero, "What I'm hoping for" on Home, and the closing lines on Work. Saprabh and Claude wrote them.
-- Is there a separate résumé for it? The site opens the marketing one for now.
-- What kind of company, and any story from outside Grand Slam Fitness that shows running something across teams?
+- **Done:** Diksha approved the updated hero, "me, in the messy middle", "What I'm hoping for" (open to any fast-moving founder), Work closing line, and added her Dabur team (4 to 5 people) and Terpsichorean (25+ teams) cross-team stories.
+- **Pending:** Separate Founder's Office résumé PDF link (Diksha will share it once her cloud doc limit resets).
 
 **For the marketing site:**
 
 1. **Email, phone and LinkedIn:** Done — Diksha's Masters' Union email, phone number and LinkedIn profile are all published in `content/site.ts`.
 2. **Public résumé PDF:** Published in `content/site.ts` using Diksha's Google Drive link (opens in a new tab).
-3. **Tamil Nadu university photos:** Diksha added 12 real facility photos in `Grand Slam Fitness/Tamil Nadu Project `. Enhanced `PXL_20250909_100457512.jpg` (removed window glare and sharpened clarity without altering equipment or adding people), saved as `public/images/tender-site.webp`, and added it to `tenderSite` in `content/media.ts` to replace the drawing in the tender story.
-4. **Copy checks:**
-   - **Dropshipping:** "Our first products weren't the ones that stuck" is true (started with RC cars and toys before pivoting to jewelry). **Done:** the "media spend" line is gone and the page says they ran ads. Diksha will check what ad details/content she has. She also has a dropshipping Instagram page to link.
-   - **Jewelry:** She started and ran the jewelry business herself before her MBA, and the team used her existing business to scale up when they pivoted in the dropshipping challenge. **Done:** the Jewelry and Dropshipping pages now tell it in that order. Still to do: the store name, once Diksha confirms the spelling.
-   - **Work:** "Then I took the presentations into the room" felt weird. **Done:** it is now "Then I presented them myself."
+3. **Tamil Nadu university photos & India map:** Facility photo is live (`tender-site.webp`). On 2026-12-31, Diksha asked for the TripMap to show the **entire map of India** (updated in `components/art/TripMap.tsx`).
+4. **Copy & Dropshipping checks:**
+   - **Dropshipping:** Confirmed **₹1.5 lakh in 2 months**. Removed the line saying the team made more than she had alone. Added `@project_heist_` Instagram link.
+   - **Marketing tone:** Replaced the four lines Diksha flagged as "too much AI" on About, Work, and the Home Curtain Call footer.
 5. **Consumer Gossip reel covers:** Keep the original Instagram thumbnails and link directly to her Instagram.
 6. **Real iPhone test:** Not tested on a real iPhone yet.

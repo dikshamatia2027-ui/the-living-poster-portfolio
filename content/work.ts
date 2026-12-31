@@ -95,7 +95,7 @@ export const workStory = {
         ],
       },
       {
-        label: "the part that hooked me",
+        label: "the marketing side",
         body: [
           "Working out why people choose one thing over another. I ran 15+ targeted marketing campaigns, using what we knew about customers to bring in more qualified leads. I also shared market insights and quarterly business reviews with our global equipment partners.",
           "Product adoption went up 25%. Targeted prospecting and stronger relationships improved sales conversions by 18%.",
@@ -122,7 +122,7 @@ export const workStory = {
   now: {
     hook: "Now I’m making the *pivot*",
     body: [
-      "In sales, I met customers one at a time. In marketing, I want to reach them before anyone books a meeting.",
+      "Working directly with buyers across 11+ cities showed me what actually makes them trust a brand.",
       "That’s why I’m at Masters’ Union, studying how technology and business fit together. I’m a core member of the Moderator Committee, and first runner-up at Startup Weekend.",
       "Next, I want a brand or marketing role where I can take a campaign from the first customer insight to the final result.",
     ],
