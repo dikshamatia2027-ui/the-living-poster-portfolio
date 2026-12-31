@@ -95,8 +95,8 @@ export const projectCards: ProjectCard[] = [
     href: "/projects/krave-gtm", title: "KRAVE GTM Strategy", ground: "cream",
     line: "Protein that tastes like a real snack.",
     image: { src: "/images/krave/slide-01.webp", width: 2000, height: 1125, focus: "86% 50%", alt: "Packs of KRAVE protein chips, brownie and bar from the strategy deck" },
-    more: ["A protein snack startup idea from Masters’ Union. We surveyed 51 people, found the gap, and planned the positioning, pricing and launch."],
-    result: "The full 10-slide deck is inside.",
+    more: ["A protein snack startup idea from Masters’ Union. We researched the category gap and planned the positioning, pricing and launch."],
+    result: "Full GTM strategy deck inside.",
     practice: practice["krave-gtm"],
   },
   {
@@ -112,8 +112,16 @@ export const projectCards: ProjectCard[] = [
     line: "It’s gossip, but about brands.",
     image: { src: "/images/reels/fred-again.webp", width: 360, height: 640, focus: "50% 22%", alt: "Cover of the Fred again.. reel, with Diksha talking to the camera" },
     more: ["Instagram reels on the marketing behind things everyone is talking about, like Fred again..’s India show and the Dyson Airwrap."],
-    result: "I built an AI workflow that sends me ideas three times a week.",
+    result: "Brand teardowns in short reels.",
     practice: practice["consumer-gossip"],
+  },
+  {
+    href: "/projects/consumer-gossip-radar", title: "Consumer Gossip Radar", ground: "cream",
+    line: "Three emails a week, zero blank pages.",
+    image: { src: "/images/reels/dyson.webp", width: 360, height: 640, focus: "50% 22%", alt: "Consumer Gossip research and reel script automation" },
+    more: ["An AI marketing insights workflow powered by Gemini AI and GitHub Actions that sends source-cited brand insights and Reel scripts automatically."],
+    result: "Automated 3x/week research pipeline.",
+    practice: practice["consumer-gossip-radar"],
   },
   {
     href: "/projects/dropshipping-challenge", title: "Dropshipping Challenge", ground: "pink",

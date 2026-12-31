@@ -4,6 +4,7 @@ import { social } from "@/content/site";
 
 export type ProjectSlug =
   | "consumer-gossip"
+  | "consumer-gossip-radar"
   | "speakcoach-live"
   | "dropshipping-challenge"
   | "krave-gtm";
@@ -44,6 +45,7 @@ export type Project = {
 /** The story behind the projects: each one was practice for a part of marketing. */
 export const practice: Record<ProjectSlug, string> = {
   "consumer-gossip": "consumer insight and content",
+  "consumer-gossip-radar": "automating weekly marketing research with AI",
   "speakcoach-live": "taking a product from idea to launch",
   "dropshipping-challenge": "product choice, pricing, and selling online and in person",
   "krave-gtm": "positioning, pricing and go-to-market strategy",
@@ -56,7 +58,7 @@ export const projects: Project[] = [
   {
     slug: "consumer-gossip",
     title: "Consumer Gossip",
-    summary: "My Instagram project about why people buy what they buy, with an AI workflow that does the research three times a week.",
+    summary: "My Instagram project about brands, marketing and why people buy what they buy.",
     ground: "green",
     hook: "It’s gossip, but about *brands*",
     intro: [
@@ -81,17 +83,40 @@ export const projects: Project[] = [
         ],
         reel: { key: "dysonReel", title: "Dyson Airwrap", href: "https://www.instagram.com/reel/DZKgkUABIT0/" },
       },
-      {
-        label: "the radar behind it",
-        body: [
-          "To keep ideas coming without starting from a blank page every week, I built The Consumer Gossip Radar: an AI marketing insights workflow that runs on Gemini AI and GitHub Actions.",
-          "Three times a week, it emails me marketing insights and Reel scripts, with the sources cited.",
-        ],
-      },
     ],
     ending: {
       line: "There’s more gossip where that came from.",
       link: { href: social.consumerGossip.href, label: "Follow Consumer Gossip" },
+    },
+  },
+  {
+    slug: "consumer-gossip-radar",
+    title: "Consumer Gossip Radar",
+    summary: "An AI marketing insights automation built with Gemini AI and GitHub Actions that sends source-cited insights and Reel scripts three times a week.",
+    ground: "pink",
+    hook: "Three emails a week, *zero blank pages*",
+    intro: [
+      "Running a weekly brand content channel means constantly tracking campaigns, trends and consumer stories before they go stale.",
+      "I built The Consumer Gossip Radar to automate that research pipeline so ideas land in my inbox ready to script.",
+    ],
+    beats: [
+      {
+        label: "the workflow",
+        body: [
+          "The workflow runs automatically three times a week using Gemini AI and GitHub Actions.",
+          "It scans current marketing and consumer stories, pulls out the sharpest angles, and drafts structured Reel scripts.",
+        ],
+      },
+      {
+        label: "source-cited output",
+        body: [
+          "Every email arrives with the original sources cited, so I can verify every claim quickly and spend my time on the storytelling rather than starting from a blank page.",
+        ],
+      },
+    ],
+    ending: {
+      line: "Research automated. Storytelling stays human.",
+      link: { href: "/projects/consumer-gossip", label: "See the reels it powers" },
     },
   },
   {
@@ -245,7 +270,7 @@ export const projects: Project[] = [
     hook: "Protein that tastes like a *real snack*",
     intro: [
       "KRAVE is a protein snacking startup idea we built at Masters’ Union, focused on marketing and go-to-market strategy.",
-      "The full 10-slide deck below walks through our need gap analysis, primary consumer survey (n=51), market scanning, STP, positioning map, 4Ps, and launch roadmap, presented as-is.",
+      "The strategy deck below walks through our need gap analysis, consumer research, market scanning, STP, positioning map, 4Ps, and launch roadmap.",
     ],
     beats: [],
     slides: [
@@ -263,7 +288,7 @@ export const projects: Project[] = [
         height: 1125,
         label: "Need Gap Analysis",
         note: "Need gap and primary survey",
-        alt: "Slide 2: Need Gap Analysis showing protein consumption gap data and primary market survey findings from 51 respondents",
+        alt: "Slide 2: Need Gap Analysis showing protein consumption gap data and primary market survey findings",
       },
       {
         src: "/images/krave/slide-03.webp",

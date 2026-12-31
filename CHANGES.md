@@ -20,6 +20,13 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-31, Diksha (Antigravity): separate Consumer Gossip Radar into its own project and tighten KRAVE wording
+
+- **What:** Split the AI marketing insights workflow ("Consumer Gossip Radar", built with Gemini AI and GitHub Actions) out of Consumer Gossip into its own fifth project at `/projects/consumer-gossip-radar` on both portfolios, with a new cut-paper radar illustration and its own flip card on Home. Updated the Home project cards grid so five cards align cleanly from the left (3 on top, 2 below). Removed mentions of "51 people" / "n=51" and "10-slide deck" from KRAVE copy across both sites while keeping all 10 slide images intact.
+- **Why:** Diksha asked to separate the automation project from Consumer Gossip so the projects fill out the left side cleanly, and to remove the "51 people" and "10-slide deck" phrases on KRAVE because they sounded childish.
+- **Files:** `components/art/Radar.tsx` (new), `content/projects.ts`, `content/founders/projects.ts`, `content/home-sections.ts`, `content/founders/home-sections.ts`, `content/founders/highlights.ts`, `content/founders/receipt.ts`, `components/projects/art.tsx`, `components/projects/projects.module.css`, `components/pages/Projects.tsx`, `components/projects/SlideBoard.tsx`, `components/home/cards.module.css`, `docs/DECISIONS.md`, `docs/PROJECT.md`, `CHANGES.md`.
+- **Checked:** types, lint, `npm run build`, `npm run build:founders`, and both sites in the browser at desktop and phone (390 px) widths.
+
 ### 2026-12-31, Diksha (Antigravity): update Founder's Office copy, Dropshipping link, full India map, and humanise Marketing lines
 
 - **What:** Updated the Founder's Office hero, "What I'm hoping for", Dabur (managing a team of 4 to 5 people) and Hansraj Terpsichorean (25+ teams) stories in Diksha's voice. On Dropshipping Challenge (shared by both sites), confirmed ₹1.5 lakh, removed the line saying the team made more than she had alone, and added the `@project_heist_` Instagram link. Replaced the South-India-only TripMap with a full map of India showing the trip from Delhi to the six southern cities. Rewrote four lines on About, Work, and the Home Curtain Call footer that felt too AI-written.

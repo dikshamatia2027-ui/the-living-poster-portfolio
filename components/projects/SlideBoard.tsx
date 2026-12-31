@@ -36,8 +36,8 @@ export function SlideBoard({ slides }: { slides: Slide[] }) {
     <section className={`wrap ${s.board}`} aria-label="Pitch deck slides">
       <div className={s.head}>
         <div>
-          <p className={`hand ${s.eyebrow}`}>the full deck, pinned to the wall</p>
-          <h2 className={s.title}>All {slides.length} GTM slides</h2>
+          <p className={`hand ${s.eyebrow}`}>pinned to the wall</p>
+          <h2 className={s.title}>GTM strategy deck</h2>
         </div>
         <p className={s.tip}>Click any slide to view full-screen</p>
       </div>

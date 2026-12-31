@@ -1,9 +1,9 @@
 .cards {
-  --n: 4;
-  --gap: clamp(16px, 1.6vw, 26px);
+  --n: 3;
+  --gap: clamp(16px, 1.8vw, 28px);
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--gap);
 }
 .card {

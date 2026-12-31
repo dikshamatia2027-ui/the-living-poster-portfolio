@@ -2,6 +2,7 @@ import { Picture } from "@/components/Picture";
 import { Flamingos } from "@/components/art/Flamingos";
 import { Frog } from "@/components/art/Frog";
 import { NightStall } from "@/components/art/NightStall";
+import { Radar } from "@/components/art/Radar";
 import { media } from "@/content/media";
 import type { ProjectSlug } from "@/content/projects";
 
@@ -10,6 +11,8 @@ export function ProjectArt({ slug, decorative, preload }: { slug: ProjectSlug; d
   switch (slug) {
     case "consumer-gossip":
       return <Flamingos title={t("Illustration of one flamingo whispering to another")} />;
+    case "consumer-gossip-radar":
+      return <Radar title={t("Illustration of a cut-paper radar dish sending out signal arcs and weekly notes")} />;
     case "speakcoach-live":
       return <Picture preload={preload} media={media.speakCoach} art={<Frog title={t("Illustration of a frog in a bow tie speaking into a microphone")} />} />;
     case "dropshipping-challenge":

@@ -9,7 +9,7 @@ export const lenses: Lens[] = [
     items: [
       { value: "11+", text: "cities reached, by finding the right customers in each" },
       { value: "6", text: "southern cities visited to meet decision-makers", href: tender.href },
-      { value: "51", text: "people surveyed by our team for the KRAVE launch plan", href: "/projects/krave-gtm" },
+      { value: "GTM", text: "full launch strategy built for KRAVE, from positioning to channels", href: "/projects/krave-gtm" },
       { value: "Finalist", text: "among 3,798 teams at ISB’s Consulting Consortium" },
     ],
   },
@@ -20,7 +20,7 @@ export const lenses: Lens[] = [
       { value: "67%", text: "less equipment turnaround time at Dabur" },
       { value: "6+", text: "standard operating procedures written" },
       { value: "25+", text: "stakeholders coordinated for a college festival" },
-      { value: "3x", text: "a week, an AI workflow I built does my research", href: "/projects/consumer-gossip" },
+      { value: "3x", text: "a week, an AI workflow I built does my research", href: "/projects/consumer-gossip-radar" },
     ],
   },
   {

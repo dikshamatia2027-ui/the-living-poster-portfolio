@@ -30,6 +30,6 @@ export const highlights: Question[] = [
   {
     q: "Automated my own research",
     a: "I built an AI workflow with Gemini and GitHub Actions. Three times a week it emails me ideas, with sources.",
-    link: { href: "/projects/consumer-gossip", label: "See the project" },
+    link: { href: "/projects/consumer-gossip-radar", label: "See the project" },
   },
 ];

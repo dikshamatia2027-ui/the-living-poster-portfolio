@@ -19,7 +19,7 @@ sales to marketing story does not apply to the founders site.
   hero names the roles, and the labels are plain words. Do not swap them for wordplay.
 - **The proof is Grand Slam Fitness**, told as five jobs in one: strategy, operations, marketing, partnerships and sales.
 - **It never says she is moving into marketing.** "Wears multiple hats" and "gets things done" are shown through real work, not claimed as slogans.
-- **Projects run in this order:** Dropshipping Challenge, SpeakCoach.live, KRAVE, Consumer Gossip.
+- **Projects run in this order:** Dropshipping Challenge, SpeakCoach.live, Consumer Gossip Radar, KRAVE, Consumer Gossip.
 
 ## The idea: "The Living Poster"
 
@@ -66,7 +66,7 @@ brand and marketing roles, so a recruiter knows within a second. The video and t
 The name is in 3D, which Saprabh likes. **Do not add a tunnel, a hole or a fly-through:** one was tried in
 pink and rejected, because it looked sexual.
 One poster for each page follows "What I've done", in this order: Journey (a timeline that links to Work),
-Projects (four cards that flip over when clicked), Résumé, About, Contact. Saprabh asked for the timeline, the cards and that order.
+Projects (five cards that flip over when clicked), Résumé, About, Contact. Saprabh asked for the timeline, the cards and that order.
 Saprabh does not want the wording of "Before you ask" changed. The posters share **one animated idea, Diksha's hoop doing a different
 trick in each**, ending with Diksha herself in About. Contact is plain on purpose. Add to that idea rather than adding unrelated effects. The hoop winds down when scrolling stops.
 

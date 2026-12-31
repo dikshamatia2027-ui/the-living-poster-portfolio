@@ -17,7 +17,7 @@ export function ProjectsPage({ opening }: { opening?: boolean }) {
       <div className={s.index}>
         {projects.slice(0, opening ? 3 : undefined).map((p, i) => (
           <Link key={p.slug} href={`/projects/${p.slug}`} data-slug={p.slug} className={`wrap ${s.entry} ${s[p.ground]}`}>
-            <StripeField className={s.ground} color="var(--g2)" count={[11, 9, 7, 8][i]} wave={i === 1 ? 26 : 5} seed={i + 2} />
+            <StripeField className={s.ground} color="var(--g2)" count={[11, 6, 9, 7, 8][i]} wave={i === 2 ? 26 : 5} seed={i + 2} />
             <div className={s.words}>
               <h2><Cut seed={i + 11} loose={0.8}>{p.title}</Cut></h2>
               <p className={`display ${s.hook}`}><Hook>{p.hook}</Hook></p>

@@ -93,6 +93,19 @@
   z-index: -1;
 }
 
+.entry[data-slug="consumer-gossip-radar"] {
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 4vw;
+  padding-block: clamp(32px, 4vw, 60px);
+}
+.entry[data-slug="consumer-gossip-radar"] .words {
+  flex: 1 1 0;
+}
+.entry[data-slug="consumer-gossip-radar"] .art {
+  flex: 0 1 42%;
+}
+
 .entry[data-slug="speakcoach-live"] {
   grid-column: 1 / -1;
   align-items: center;

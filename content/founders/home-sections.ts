@@ -41,7 +41,13 @@ export const homeSections: HomeSection[] = [
 
 const cards = base.projectCards;
 const card = (slug: string) => cards.find((c) => c.href.endsWith(slug))!;
-export const projectCards: typeof cards = [card("dropshipping-challenge"), card("speakcoach-live"), card("krave-gtm"), card("consumer-gossip")];
+export const projectCards: typeof cards = [
+  card("dropshipping-challenge"),
+  card("speakcoach-live"),
+  card("consumer-gossip-radar"),
+  card("krave-gtm"),
+  card("consumer-gossip"),
+];
 
 /** Same stops and dates as the shared timeline, with what she took from each. */
 const changes: Record<string, Partial<Stop>> = {
