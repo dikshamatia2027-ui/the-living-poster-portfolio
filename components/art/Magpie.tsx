@@ -1,10 +1,9 @@
-import { Svg } from "./Svg";
-import { c, type ArtProps } from "./palette";
+import { c } from "./palette";
 
-/** A magpie with excellent taste. */
-export function Magpie(props: ArtProps) {
+/** A magpie with excellent taste, 800 x 900. Drawn inside another picture. */
+export function Magpie() {
   return (
-    <Svg box="0 0 800 900" {...props}>
+    <>
       {/* tail */}
       <path d="M520 620C620 700 700 800 740 920H620C590 830 530 760 440 700Z" fill={c.cobaltDeep} />
       {/* body */}
@@ -31,6 +30,6 @@ export function Magpie(props: ArtProps) {
       <path d="M150 604L166 636L150 676L134 636Z" fill={c.pink} />
       {/* shine */}
       <path d="M62 640l9 27 27 9-27 9-9 27-9-27-27-9 27-9zM236 470l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill={c.gold} />
-    </Svg>
+    </>
   );
 }

@@ -4,11 +4,12 @@ import { Ending, Hook, Intro, StoryBeat } from "@/components/Story";
 import { CheckField, StripeField } from "@/components/art/ReelCovers";
 import { ProjectArt } from "@/components/projects/art";
 import { LiveEmbed } from "@/components/projects/LiveEmbed";
+import { PriceTags } from "@/components/projects/PriceTags";
 import { SlideBoard } from "@/components/projects/SlideBoard";
 import s from "@/components/projects/projects.module.css";
 import { practice, projects, type Project } from "@/content/projects";
 
-const isDark = (p: Project) => p.ground === "green" || p.ground === "cherry";
+const isDark = (p: Project) => ["green", "cherry", "cobalt"].includes(p.ground);
 
 /** The story, told in order, then how it turned out, then the other projects. */
 export function ProjectPage({ project: p }: { project: Project }) {
@@ -34,6 +35,7 @@ export function ProjectPage({ project: p }: { project: Project }) {
         <div className={s.art}><ProjectArt slug={p.slug} preload /></div>
       </header>
       <Intro lines={p.intro} />
+      {p.facts && <PriceTags facts={p.facts} />}
       {p.embed && <LiveEmbed embed={p.embed} />}
       {p.beats.length > 0 && <div>{p.beats.map((b) => <StoryBeat key={b.label} beat={b} />)}</div>}
       {p.slides && p.slides.length > 0 && <SlideBoard slides={p.slides} />}

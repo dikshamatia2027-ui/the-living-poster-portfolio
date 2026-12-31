@@ -6,7 +6,6 @@ export type ProjectSlug =
   | "consumer-gossip"
   | "speakcoach-live"
   | "dropshipping-challenge"
-  | "anti-tarnish-jewelry"
   | "krave-gtm";
 
 export type Slide = {
@@ -18,15 +17,20 @@ export type Slide = {
   note: string;
 };
 
+/** A key number. A value that starts with ₹ gets the drawn rupee sign. */
+export type Fact = { value: string; text: string };
+
 export type Project = {
   slug: ProjectSlug;
   title: string;
   /** One line for search results. */
   summary: string;
-  ground: "green" | "cherry" | "cream" | "pink";
+  ground: "green" | "cherry" | "cobalt" | "cream" | "pink";
   /** The opening line. The part between asterisks is set in handwriting. */
   hook: string;
   intro: string[];
+  /** Three key numbers, shown as price tags under the intro. */
+  facts?: Fact[];
   beats: Beat[];
   /** Optional full slide deck shown as a pinboard gallery with full-screen zoom. */
   slides?: Slide[];
@@ -41,8 +45,7 @@ export type Project = {
 export const practice: Record<ProjectSlug, string> = {
   "consumer-gossip": "consumer insight and content",
   "speakcoach-live": "taking a product from idea to launch",
-  "dropshipping-challenge": "product choice, pricing and selling online",
-  "anti-tarnish-jewelry": "running something of my own",
+  "dropshipping-challenge": "product choice, pricing, and selling online and in person",
   "krave-gtm": "positioning, pricing and go-to-market strategy",
 };
 export const projectsIntro = "Outside a job, I practise marketing by making real things and seeing if people want them.";
@@ -146,41 +149,79 @@ export const projects: Project[] = [
   {
     slug: "dropshipping-challenge",
     title: "Dropshipping Challenge",
-    summary: "A team challenge that found its product on the second try and made about ₹1.08 lakh.",
-    ground: "cream",
-    hook: "We got the product *wrong* first",
+    summary: "One team, two months and a product that flopped. Then we got behind the jewelry business I already had, and made ₹1.5 lakh.",
+    ground: "cobalt",
+    hook: "Toys lost their shine. My jewelry *didn’t*",
     intro: [
-      "The challenge: build a dropshipping business as a team, and make it grow.",
-      "I was part of the team that built and ran it. Our first products weren’t the ones that stuck.",
+      "The challenge at Masters’ Union: build a dropshipping business as a team, and make it grow.",
+      "We bet on the wrong product. Then we found the right one, and it had been mine all along.",
+    ],
+    facts: [
+      { value: "₹1.5 lakh", text: "in revenue, as a team" },
+      { value: "6", text: "pop-up stalls" },
+      { value: "2", text: "months" },
     ],
     beats: [
       {
-        label: "take two",
-        body: ["So we changed the product. We had started with RC cars and toys. We switched to anti-tarnish jewelry, from the business I already ran, and worked through where to source it, what to charge and how to sell it online."],
+        label: "the wrong bet",
+        body: [
+          "We opened with RC cars and toys. They didn’t stick.",
+          "We could have pushed them harder. We changed the product instead.",
+        ],
         shots: [
           {
-            src: `${stall}/jewelry-trays.webp`, width: 1152, height: 1536, note: "the second idea",
+            src: `${stall}/team-closeup.webp`, width: 1280, height: 960, wide: true, note: "still smiling",
+            alt: "Diksha and the team behind their stall at night, holding up a tote bag with a white cat on it",
+          },
+        ],
+      },
+      {
+        label: "the plot twist",
+        body: [
+          "I already had a product. Before Masters’ Union, I had started an anti-tarnish jewelry business and ran it by myself: earrings, necklaces and bracelets.",
+          "So I put it on the table, and my one-person business became the whole team’s.",
+        ],
+        shots: [
+          {
+            src: `${stall}/jewelry-trays.webp`, width: 1152, height: 1536, note: "on the table",
             alt: "Wooden trays of packaged earrings and a stand of gold necklaces laid out on artificial grass",
           },
+        ],
+      },
+      {
+        label: "take two",
+        body: [
+          "We worked through where to source it, what to charge and how to sell it online. We ran ads. We added tote bags with cats on them, because cats.",
+        ],
+        shots: [
           {
-            src: `${stall}/tote-bags.webp`, width: 1280, height: 960, wide: true, note: "cat tote bags, also on sale",
+            src: `${stall}/tote-bags.webp`, width: 1280, height: 960, wide: true, note: "exhibit A",
             alt: "Three canvas tote bags printed with cats, hanging in a row",
           },
         ],
       },
       {
-        label: "offline, too",
-        body: ["We also sold face to face. Online, people scroll past you. At a stall they walk past you, and you can see their faces while they do it."],
+        label: "then, the street",
+        body: [
+          "Online, people scroll past you. At a stall they walk past you, and you can see their faces while they do it. We set up six, across Delhi and Gurugram.",
+          "The last was the Dropshipping Mela at CyberCity, on 6 September 2026.",
+        ],
         shots: [
           {
             src: `${stall}/selling.webp`, width: 2000, height: 1333, wide: true, note: "these ones stopped",
             alt: "Customers leaning over a brightly lit stall of jewelry and bags at night while the team serves them",
           },
+          {
+            src: `${stall}/team.webp`, width: 2000, height: 1333, wide: true, note: "open for business",
+            alt: "The team in matching black T-shirts behind a night-market stall with trays of jewelry",
+          },
         ],
       },
       {
-        label: "and one more sign",
-        body: ["We ran ads. At the stall, we had one sheet of pink paper, one marker and three words: “Excuse me brother.”"],
+        label: "our shortest ad",
+        body: [
+          "Every ad has one first job: make a stranger stop. Ours was a sheet of pink paper, one marker and three words. “Excuse me brother.”",
+        ],
         shots: [
           {
             src: `${stall}/sign.webp`, width: 1152, height: 1536, note: "it’s hard to walk past",
@@ -190,39 +231,8 @@ export const projects: Project[] = [
       },
     ],
     ending: {
-      line: "About ₹1.08 lakh in revenue, as a team.",
-      body: "The jewelry came from a business I started before the challenge.",
-      link: { href: "/projects/anti-tarnish-jewelry", label: "Where the jewelry came from" },
-    },
-  },
-  {
-    slug: "anti-tarnish-jewelry",
-    title: "Anti-tarnish jewelry",
-    summary: "My own anti-tarnish jewelry business, which our dropshipping team later used to scale up.",
-    ground: "pink",
-    hook: "It was mine *first*",
-    intro: [
-      "Before I joined Masters’ Union, I started an anti-tarnish jewelry business and ran it by myself.",
-      "Then it got a bigger team.",
-    ],
-    beats: [
-      {
-        label: "then, a whole team",
-        body: [
-          "In the dropshipping challenge, our team started with RC cars and toys. They weren’t the ones that stuck.",
-          "So we switched to my jewelry, and used the business I already had to scale it up together.",
-        ],
-        shots: [
-          {
-            src: `${stall}/team-closeup.webp`, width: 1280, height: 960, wide: true, note: "the bigger team",
-            alt: "Diksha and the team behind their stall at night, holding up a tote bag with a white cat on it",
-          },
-        ],
-      },
-    ],
-    ending: {
-      line: "It started as mine. Then a whole team helped it grow.",
-      link: { href: "/projects/dropshipping-challenge", label: "Read the team’s side" },
+      line: "₹1.5 lakh. No tarnish.",
+      body: "Two months, six stalls and one team made more than I ever had with it alone. When people walk past, look at what’s on the table before you blame the people.",
     },
   },
   {

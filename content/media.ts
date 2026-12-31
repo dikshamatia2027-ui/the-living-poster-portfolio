@@ -67,13 +67,7 @@ export const media = {
     alt: "Reel cover: Diksha talking to the camera above a picture of the Dyson Airwrap and its attachments",
   } as Slot,
   speakCoach: null as Slot,
-  dropshipping: {
-    src: "/images/dropshipping/team.webp",
-    width: 2000,
-    height: 1333,
-    alt: "The team in matching black T-shirts behind a night-market stall with trays of jewelry",
-  } as Slot,
-  jewelry: null as Slot,
+  dropshipping: null as Slot,
   kraveCover: {
     src: "/images/krave/slide-01.webp",
     width: 2000,

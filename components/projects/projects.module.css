@@ -1,6 +1,7 @@
 .green { --g: var(--green); --g2: #196b42; --t: var(--cream); --focus: var(--pink); --accent: var(--pink-pale); }
 .cherry { --g: var(--cherry); --g2: #bd1428; --t: var(--cream); --focus: var(--cream); --accent: var(--pink-pale); }
 .cream { --g: var(--paper); --g2: #ecdab8; --t: var(--ink); --focus: var(--cobalt); --accent: var(--cherry); }
+.cobalt { --g: var(--cobalt); --g2: #1f3aa6; --t: var(--cream); --focus: var(--pink); --accent: var(--pink); }
 .pink { --g: var(--pink); --g2: #f7a3be; --t: var(--ink); --focus: var(--ink); --accent: var(--cherry-deep); }
 
 .ground {
@@ -109,29 +110,20 @@
   margin-bottom: -2px;
 }
 
-.entry[data-slug="dropshipping-challenge"],
-.entry[data-slug="anti-tarnish-jewelry"] {
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: clamp(36px, 4.4vw, 72px);
-}
 .entry[data-slug="dropshipping-challenge"] {
-  grid-column: span 7;
-  padding-inline-end: 3vw;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 4vw;
 }
-.entry[data-slug="anti-tarnish-jewelry"] {
-  grid-column: span 5;
-  padding-inline-start: 3vw;
+.entry[data-slug="dropshipping-challenge"] .words {
+  flex: 1 1 0;
+  padding-block: clamp(36px, 4.4vw, 72px);
 }
-.entry[data-slug="dropshipping-challenge"] h2,
-.entry[data-slug="anti-tarnish-jewelry"] h2 {
-  font-size: clamp(2.9rem, 1.4rem + 4vw, 5.8rem);
-}
-.entry[data-slug="anti-tarnish-jewelry"] .art {
-  width: min(100%, 520px);
+.entry[data-slug="dropshipping-challenge"] .art {
+  flex: 0 1 56%;
   align-self: end;
-  margin-bottom: -6%;
+  padding-top: 40px;
+  margin-bottom: -2px;
 }
 
 .entry[data-slug="krave-gtm"] {
@@ -204,9 +196,6 @@
   width: calc(100% + 3vw + max(var(--gutter), (100vw - 1480px) / 2));
   margin-inline: -3vw calc(max(var(--gutter), (100vw - 1480px) / 2) * -1);
 }
-.hero[data-slug="dropshipping-challenge"] .art {
-  align-self: center;
-}
 
 /* supplied photos get a cut edge and some air, unlike the illustrations, which sit on the fold */
 .art > img {
@@ -275,8 +264,13 @@
     align-self: center;
     width: min(100%, 420px);
   }
-  .entry[data-slug="anti-tarnish-jewelry"] .art {
-    width: min(86%, 400px);
+  .entry[data-slug="dropshipping-challenge"] .words {
+    padding-block: 0;
+  }
+  .entry[data-slug="dropshipping-challenge"] .art {
+    padding-top: 12px;
+    align-self: center;
+    width: min(100%, 520px);
   }
   .hero {
     grid-template-columns: minmax(0, 1fr);

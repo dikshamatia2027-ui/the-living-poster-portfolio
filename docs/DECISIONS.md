@@ -35,8 +35,8 @@ parts of marketing. Do not claim she is new to marketing: her job was "Sales & M
 | --- | --- |
 | **₹2.3 crore** | One tender only: Tamil Nadu Physical Education and Sports University, High Performance Sports Science Center. Diksha led it at Grand Slam Fitness, from first outreach to the win |
 | **₹4.5 crore+** | Annual revenue at Grand Slam Fitness **across multiple deals**. Never describe it as the tender |
-| **About ₹1.08 lakh** | Revenue of the dropshipping challenge, **made by the team**. Never describe it as the jewelry business |
-| The jewelry business | Diksha started and ran it herself before her MBA; when the dropshipping team pivoted, they used her existing business to scale it up. No separate revenue figure is given, so do not state one |
+| **₹1.5 lakh** | Revenue of the dropshipping challenge, **made by the team in two months**, selling Diksha's anti-tarnish jewelry online and at six pop-up stalls in Delhi and Gurugram, ending at the Dropshipping Mela at CyberCity on 6 September 2026. Confirmed by Saprabh on 2026-12-31; it replaces the older ₹1.08 lakh. Always say it was a team result |
+| The jewelry business | Diksha started and ran it herself before her MBA. The team's first products, RC cars and toys, did not stick, so they got behind her jewelry and made more than she had alone. No figure is given for her solo time, so do not state one. It is **one project** with the dropshipping challenge, because they are one story, and it is called **"Dropshipping Challenge"**. Do not split them again. The tagline is "Toys lost their shine. My jewelry didn't": Saprabh found "It was mine first" and the lone magpie on pink too weak |
 | Other job numbers | All in `content/work.ts`. They come from the résumé Saprabh supplied on 2026-12-31. It no longer mentions 100% GLP compliance, "6" conferences or a 20% engagement rise at Dr Microbiologist, so the site does not either |
 | SpeakCoach.live | Diksha conceptualised and launched it. The résumé says "7+" speaking metrics and the live site says six, so the page gives no number |
 
@@ -52,7 +52,7 @@ brand and marketing roles, so a recruiter knows within a second. The video and t
 The name is in 3D, which Saprabh likes. **Do not add a tunnel, a hole or a fly-through:** one was tried in
 pink and rejected, because it looked sexual.
 One poster for each page follows "What I've done", in this order: Journey (a timeline that links to Work),
-Projects (five cards that flip over when clicked), Résumé, About, Contact. Saprabh asked for the timeline, the cards and that order.
+Projects (four cards that flip over when clicked), Résumé, About, Contact. Saprabh asked for the timeline, the cards and that order.
 Saprabh does not want the wording of "Before you ask" changed. The posters share **one animated idea, Diksha's hoop doing a different
 trick in each**, ending with Diksha herself in About. Contact is plain on purpose. Add to that idea rather than adding unrelated effects. The hoop winds down when scrolling stops.
 

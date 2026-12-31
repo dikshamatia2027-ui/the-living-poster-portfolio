@@ -1,5 +1,5 @@
 .cards {
-  --n: 5;
+  --n: 4;
   --gap: clamp(16px, 1.6vw, 26px);
   display: flex;
   flex-wrap: wrap;
@@ -143,15 +143,10 @@
   background: var(--pink);
 }
 
-@media (max-width: 1380px) {
-  .cards {
-    --n: 3;
-    --gap: 26px;
-  }
-}
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .cards {
     --n: 2;
+    --gap: 26px;
   }
 }
 /* on a phone the cards sit in a row to swipe through, with the next one peeking in */

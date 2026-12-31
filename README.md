@@ -70,7 +70,7 @@ on Contact. They also appear in Home's Contact section, and email and LinkedIn i
 | `heroPortrait` | Home, only if `heroLoop` is `null`. Transparent cut-out, about 600 x 900 | Lab coat illustration. Move the hoop with `portraitHoop` |
 | `tenderSite` | Tender case study | Equipment illustration |
 | `fredAgainReel`, `dysonReel` | Consumer Gossip. The reel covers, portrait 9:16 | Illustrated covers |
-| `speakCoach`, `dropshipping`, `jewelry` | Projects and each project page | Illustrations |
+| `speakCoach`, `dropshipping` | Projects and each project page | Illustrations |
 | `terpsichoreanEvent` | About, below the bookshelf | Nothing |
 | `fosterCat` | About, beside the bookshelf | Nothing (an illustrated cat sits on the shelf) |
 | `fosterDog` | About, lower section | Dog illustration |

@@ -33,7 +33,7 @@ export const highlights: Question[] = [
   },
   {
     q: "Turned a team challenge around",
-    a: "When our first products didn’t sell, the team moved to the anti-tarnish jewelry business I already ran. Together we made about ₹1.08 lakh.",
+    a: "When our first products didn’t sell, the team moved to the anti-tarnish jewelry business I already ran. Together we made ₹1.5 lakh in two months.",
     link: { href: "/projects/dropshipping-challenge", label: "See the project" },
   },
 ];

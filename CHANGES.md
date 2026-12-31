@@ -20,6 +20,23 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-31, Saprabh (Claude Code): jewelry and dropshipping are one project, with ₹1.5 lakh in two months
+
+- **What:** The Jewelry and Dropshipping pages are now one project, "Dropshipping Challenge", at `/projects/dropshipping-challenge`. New
+  tagline: "Toys lost their shine. My jewelry didn't." The story: the wrong bet (RC cars and toys), the plot twist (Diksha already had a jewelry
+  business), take two, the street, and "our shortest ad" (the Excuse me brother sign). A new drawing shows the magpie running the night stall
+  while an RC car sleeps out front. The old jewelry address goes to this page. The team's revenue is ₹1.5 lakh in two months, not
+  ₹1.08 lakh, everywhere on the site, and the key numbers hang as price tags on a string. There are now four projects.
+- **Why:** Saprabh said they are one project, gave the new figure, and wanted a more creative tagline and story. A teammate's portfolio
+  was a source for the six stalls and the Dropshipping Mela date.
+- **Files:** `content/projects.ts`, `content/home-sections.ts`, `content/highlights.ts`, `content/media.ts`, `next.config.ts`,
+  `components/art/NightStall.tsx` (new), `components/art/Magpie.tsx` (now only used inside the stall), `components/projects/` (`PriceTags.tsx`
+  and `pricetags.module.css` are new), `components/pages/Project.tsx`, `components/pages/Projects.tsx`, `components/home/cards.module.css`, the docs.
+- **Checked:** types, lint and build, the project page, Projects and the Home cards at 1440, 820, 390 and 320 px wide, and the old address.
+  Not tried in Safari or on a real iPhone.
+- **For the other person:** Diksha, please confirm ₹1.5 lakh and check that your résumé says the same. The page also says the team made more
+  than you had made alone. The jewelry Instagram page is still missing: send the link and it can go on the page.
+
 ### 2026-12-31, Saprabh (Claude Code): `main` and `threeJs` brought together
 
 - **What:** Diksha's four December updates and the `threeJs` work are now one site. Where they clashed:

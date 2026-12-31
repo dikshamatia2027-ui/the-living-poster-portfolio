@@ -1,0 +1,101 @@
+.tags {
+  position: relative;
+  display: flex;
+  gap: clamp(20px, 4vw, 64px);
+  margin-top: clamp(16px, 2vw, 32px);
+  padding-block: 0 clamp(28px, 4vw, 64px);
+}
+/* the string they hang from, right across the page */
+.tags::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--ink);
+}
+.tags li {
+  --tilt: -2.5deg;
+  position: relative;
+  flex: 0 1 300px;
+  margin-top: 46px;
+  padding: 62px 24px 26px;
+  color: var(--cream);
+  isolation: isolate;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% -46px;
+  transition: transform 0.7s cubic-bezier(0.3, 2.4, 0.5, 1);
+}
+.tags li:hover {
+  transform: rotate(calc(var(--tilt) * -1.4));
+}
+.tags li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* two cut corners and a punched hole */
+  background: radial-gradient(circle at 50% 30px, var(--cream) 10px, var(--fill, var(--cherry)) 11px);
+  clip-path: polygon(22% 0, 78% 1%, 100% 24%, 99% 99%, 1% 100%, 0 25%);
+}
+/* the thread, from the string to the hole */
+.tags li::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -46px;
+  width: 3px;
+  height: 76px;
+  background: var(--ink);
+}
+.tags li:nth-child(2) {
+  --tilt: 1.8deg;
+  --fill: var(--cobalt);
+  margin-top: 74px;
+  transform-origin: 50% -74px;
+}
+.tags li:nth-child(2)::after {
+  top: -74px;
+  height: 104px;
+}
+.tags li:nth-child(3) {
+  --tilt: -1.4deg;
+  --fill: var(--green);
+}
+.tags strong {
+  display: block;
+  font-size: clamp(2.5rem, 1.5rem + 2.6vw, 4.4rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+.tags li > span {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+@media (max-width: 800px) {
+  .tags {
+    gap: 10px;
+  }
+  .tags li {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 52px 10px 18px;
+    text-align: center;
+  }
+  .tags li:first-child {
+    flex-grow: 1.35;
+  }
+  .tags strong {
+    font-size: clamp(1.45rem, 7.4vw, 2.6rem);
+  }
+  .tags li > span {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tags li {
+    transition: none;
+  }
+}

@@ -116,19 +116,11 @@ export const projectCards: ProjectCard[] = [
     practice: practice["consumer-gossip"],
   },
   {
-    href: "/projects/dropshipping-challenge", title: "Dropshipping Challenge", ground: "cream",
-    line: "We got the product wrong first.",
+    href: "/projects/dropshipping-challenge", title: "Dropshipping Challenge", ground: "pink",
+    line: "Toys lost their shine. My jewelry didn’t.",
     image: { src: "/images/dropshipping/selling.webp", width: 2000, height: 1333, focus: "50% 50%", alt: "Customers at the team’s brightly lit stall at night" },
-    more: ["We started with RC cars and toys. They didn’t stick, so we switched to anti-tarnish jewelry and sold it online and at a stall."],
-    result: "About ₹1.08 lakh in revenue, as a team.",
+    more: ["Our team bet on RC cars and toys, and they flopped.", "I already had a jewelry business of my own. So we all got behind that."],
+    result: "₹1.5 lakh in two months, as a team.",
     practice: practice["dropshipping-challenge"],
-  },
-  {
-    href: "/projects/anti-tarnish-jewelry", title: "Anti-tarnish jewelry", ground: "pink",
-    line: "It was mine first.",
-    image: { src: "/images/dropshipping/jewelry-trays.webp", width: 1152, height: 1536, focus: "50% 60%", alt: "Wooden trays of packaged earrings and a stand of gold necklaces" },
-    more: ["I started this business before Masters’ Union and ran it by myself.", "When our dropshipping team needed a better product, we used it."],
-    result: "Then a whole team helped it grow.",
-    practice: practice["anti-tarnish-jewelry"],
   },
 ];
