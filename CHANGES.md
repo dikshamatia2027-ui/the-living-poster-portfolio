@@ -20,6 +20,13 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-31, Diksha (Antigravity): add quick "Let's talk" contact drawer and one-click Copy email button
+
+- **What:** Clicking "Contact" in the top bar from any page now opens a slide-over Living Poster contact drawer ("Let's talk") with a one-click Copy email button, direct "Write to me" mail link, phone, LinkedIn, Résumé PDF, and Instagram/Consumer Gossip links (without Medium), without leaving the page. Also added a one-click Copy email button on the `/contact` page. Works on both the Marketing and Founder's Office sites, closes with Escape or clicking outside, and falls back to `/contact` if JavaScript is off.
+- **Why:** Diksha wanted a low-friction way for recruiters to copy her email or reach her from any page without losing their place.
+- **Files:** `components/ContactDrawer.tsx` (new), `components/contact-drawer.module.css` (new), `components/CopyEmailButton.tsx` (new), `components/Header.tsx`, `components/pages/Contact.tsx`, `app/contact/contact.module.css`, `docs/PROJECT.md`, `CHANGES.md`.
+- **Checked:** types, lint, `npm run build`, `npm run build:founders`, and both sites in the browser at desktop and phone (390 px) widths.
+
 ### 2026-12-31, Diksha (Antigravity): separate Consumer Gossip Radar into its own project and tighten KRAVE wording
 
 - **What:** Split the AI marketing insights workflow ("Consumer Gossip Radar", built with Gemini AI and GitHub Actions) out of Consumer Gossip into its own fifth project at `/projects/consumer-gossip-radar` on both portfolios, with a new cut-paper radar illustration and its own flip card on Home. Updated the Home project cards grid so five cards align cleanly from the left (3 on top, 2 below). Removed mentions of "51 people" / "n=51" and "10-slide deck" from KRAVE copy across both sites while keeping all 10 slide images intact.

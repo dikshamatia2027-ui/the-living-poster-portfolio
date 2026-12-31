@@ -82,6 +82,7 @@ These depend on each other, so test scrolling after touching any of them.
 | `components/useBarTone.ts` | Turns each nav link dark or cream |
 | `components/useBarHide.ts` | Hides and shows the nav bar |
 | `components/CursorRing.tsx` | The hoop cursor |
+| `components/ContactDrawer.tsx`, `components/CopyEmailButton.tsx` | Slide-over "Let's talk" contact drawer opened from the Contact nav link on any page, plus one-click Copy email |
 
 Easy things to break:
 

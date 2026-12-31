@@ -1,0 +1,143 @@
+.drawer {
+  --focus: var(--cream);
+  width: min(480px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  border: 0;
+  border-left: 10px solid var(--cream);
+  padding: clamp(24px, 4vw, 44px);
+  background: var(--cherry);
+  color: var(--cream);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  isolation: isolate;
+}
+.drawer::backdrop {
+  background: rgb(25 19 15 / 0.62);
+}
+.ground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  gap: 24px;
+}
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.top h2 {
+  font-size: clamp(2.8rem, 2rem + 3vw, 4.4rem);
+  line-height: 0.86;
+}
+.close {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.seeking {
+  font-size: 1.08rem;
+  line-height: 1.45;
+  color: var(--cream);
+  max-width: 34ch;
+}
+.emailBox {
+  padding: 18px 0 22px;
+  border-top: 2px solid rgb(250 241 222 / 0.28);
+  border-bottom: 2px solid rgb(250 241 222 / 0.28);
+}
+.kicker {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--pink-pale);
+  margin-bottom: 4px;
+}
+.address {
+  display: block;
+  font: 900 clamp(1.3rem, 1.05rem + 0.7vw, 1.7rem) / 1.1 var(--font-display), Impact, sans-serif;
+  color: var(--cream);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.actions :global(.btn) {
+  min-height: 46px;
+  padding: 0.55rem 1.25rem;
+  font-size: 1.2rem;
+}
+.list {
+  display: grid;
+  gap: 14px;
+}
+.list a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 4px;
+  text-decoration: none;
+}
+.list strong {
+  font: 900 clamp(1.75rem, 1.35rem + 1.2vw, 2.3rem) / 0.98 var(--font-display), Impact, sans-serif;
+  color: var(--pink-pale);
+}
+.list span {
+  font-size: 0.98rem;
+  color: var(--cream);
+}
+.list a:hover strong,
+.list a:focus-visible strong {
+  color: var(--cream);
+}
+.foot {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 2px solid rgb(250 241 222 / 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+}
+.foot a {
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawer:popover-open {
+    animation: slideIn 0.3s var(--ease);
+  }
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+}
+@media (max-width: 560px) {
+  .drawer {
+    width: 100vw;
+    border-left: 0;
+    border-top: 8px solid var(--cream);
+  }
+}
