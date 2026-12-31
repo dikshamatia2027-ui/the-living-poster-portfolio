@@ -7,6 +7,7 @@ import { LiveEmbed } from "@/components/projects/LiveEmbed";
 import { PriceTags } from "@/components/projects/PriceTags";
 import { SlideBoard } from "@/components/projects/SlideBoard";
 import s from "@/components/projects/projects.module.css";
+import { practiceLabel } from "@/content/pages";
 import { practice, projects, type Project } from "@/content/projects";
 
 const isDark = (p: Project) => ["green", "cherry", "cobalt"].includes(p.ground);
@@ -42,7 +43,7 @@ export function ProjectPage({ project: p }: { project: Project }) {
       <Ending ground={s[p.ground]}>
         <h2>{line}</h2>
         {body && <p className="lede">{body}</p>}
-        <p className="lede"><strong>Marketing practice:</strong> {practice[p.slug]}.</p>
+        <p className="lede"><strong>{practiceLabel}</strong> {practice[p.slug]}.</p>
         {link && <Link href={link.href} className={btn}>{link.label}</Link>}
       </Ending>
       <nav className={`wrap ${s.more}`} aria-labelledby="more">

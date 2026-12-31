@@ -1,6 +1,6 @@
-import { practice } from "./projects";
-import { resumePdf } from "./site";
-import { grandSlam, tender } from "./work";
+import { practice } from "@/content/projects";
+import { resumePdf } from "@/content/site";
+import { grandSlam, tender } from "@/content/work";
 
 /** `lead` is set large. */
 export type Point = { lead: string; text?: string };

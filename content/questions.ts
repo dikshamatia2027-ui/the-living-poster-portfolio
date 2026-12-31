@@ -1,4 +1,4 @@
-import { tender } from "./work";
+import { tender } from "@/content/work";
 
 export type Question = { q: string; a: string; link?: { href: string; label: string } };
 

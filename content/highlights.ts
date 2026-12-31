@@ -1,5 +1,5 @@
-import type { Question } from "./questions";
-import { grandSlam, tender } from "./work";
+import type { Question } from "@/content/questions";
+import { grandSlam, tender } from "@/content/work";
 
 /**
  * "What I've done" on the home page: what the hoop opens on to, so a visitor sees the work first.

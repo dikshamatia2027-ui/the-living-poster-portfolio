@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { practiceLabel } from "@/content/pages";
 import type { ProjectCard } from "@/content/home-sections";
 import s from "./cards.module.css";
 
@@ -69,7 +70,7 @@ export function ProjectCards({ cards }: { cards: ProjectCard[] }) {
                 <h3>{title}</h3>
                 {more.map((t) => <p key={t}>{t}</p>)}
                 <p className={`display ${s.result}`}>{result}</p>
-                <p><strong>Marketing practice:</strong> {practice}.</p>
+                <p><strong>{practiceLabel}</strong> {practice}.</p>
                 <div className={s.actions}>
                   <Link href={href} className={s.read}>Read the story<span className="sr-only">: {title}</span></Link>
                   <button type="button" className={`hand ${s.again}`} onClick={() => turn(href, false)}>flip back</button>

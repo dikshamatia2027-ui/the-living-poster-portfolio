@@ -1,5 +1,5 @@
-import { projects } from "./projects";
-import { tender } from "./work";
+import { projects } from "@/content/projects";
+import { tender } from "@/content/work";
 
 /**
  * Every page has a hoop lying in its footer. Scroll past the end and it lifts up and opens on to another page.

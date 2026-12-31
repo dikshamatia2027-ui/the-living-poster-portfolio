@@ -12,6 +12,18 @@ These files are the only shared memory, so keep them true.
 | `docs/PROJECT.md` | How the site is built, and how to do common edits |
 | `README.md` | Running, deploying, and the list of content files and photo slots |
 
+## Two sites, one codebase
+
+This code makes two portfolios: **marketing** (brand and marketing roles) and **founders** (Founder's Office and Chief of Staff roles).
+The setting `PORTFOLIO` picks one. They share the design, animations, photos and facts. Only wording differs, and the founders wording is in
+`content/founders/`. Read `content/founders/README.md` before adding to it.
+
+- Design changes, fixes, photos and facts apply to **both**. Never copy a page or component to make a founders version.
+- Wording about her career goal applies **only to the site the person named**. If it is unclear which one, ask.
+- Changing a file in `content/` also changes the founders site wherever it has no wording of its own. Check both.
+- Neither site may link to or mention the other.
+- Both sites come from the same branch, `main`. Do not make a branch for each site.
+
 ## 1. Every time you start
 
 Do this before the first edit of a session, even for a small request.
@@ -37,15 +49,16 @@ Do this before the first edit of a session, even for a small request.
 
 ## 3. After every change
 
-1. Run the checks. All three must pass.
+1. Run the checks. All four must pass.
 
    ```bash
    npx tsc --noEmit
    npm run lint
    npm run build
+   npm run build:founders
    ```
 
-2. Look at the page in a browser at desktop width and at phone width (about 390 px). If you changed a page's first screen, its
+2. Look at the page on both sites, in a browser at desktop width and at phone width (about 390 px). If you changed a page's first screen, its
    footer or the hoops, also scroll through the end of the page before it.
 3. Add an entry at the top of `CHANGES.md`, using the format in that file. Do this even if the person did not ask for it.
 4. If the change makes `README.md`, `docs/PROJECT.md` or `docs/DECISIONS.md` untrue, correct them in the same change.
@@ -67,7 +80,7 @@ Do this before the first edit of a session, even for a small request.
 - **Diksha's email, phone number, LinkedIn and résumé link are published with her approval.** They live in `content/site.ts`.
   Do not remove or change them unless she asks. Do not add any other personal details, such as a home address or a
   personal email, without her approval.
-- Do not change the hero sentences or "me, a former lab coat". They are exact, including the lowercase.
+- Do not change the marketing site's hero sentences or "me, a former lab coat". They are exact, including the lowercase.
 - Do not mix up the three money figures. See `docs/DECISIONS.md`.
 - Do not show likes, views or comment counts.
 - Do not alter a real person's face, body or actions in a photo or video.

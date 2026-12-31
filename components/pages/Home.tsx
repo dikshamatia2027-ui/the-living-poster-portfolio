@@ -10,6 +10,7 @@ import { Sections } from "@/components/home/Sections";
 import { highlights } from "@/content/highlights";
 import s from "@/components/home/home.module.css";
 import { heroLoop, media, portraitHoop } from "@/content/media";
+import { hero } from "@/content/pages";
 import { resumePdf, site } from "@/content/site";
 import { tender } from "@/content/work";
 
@@ -28,15 +29,15 @@ export function HomePage({ opening }: { opening?: boolean }) {
             <Cut seed={3} loose={1.1}>{site.name}</Cut>
           </h1>
         }
-        sticker={<p className={s.sticker}><span>Open to</span> brand &amp; marketing <span>roles</span></p>}
+        sticker={<p className={s.sticker}><span>Open to</span> {hero.openTo} <span>roles</span></p>}
         copy={
           <>
             <p className={s.opening}>
-              <span>i went from studying toxins to studying audiences.</span>{" "}
-              <span>turns out both react to the right formula.</span>
+              <span>{hero.lines[0]}</span>{" "}
+              <span>{hero.lines[1]}</span>
             </p>
             <p className={`hand ${s.caption}`}>
-              me, a former lab coat
+              {hero.caption}
               <svg viewBox="0 0 80 30" aria-hidden="true">
                 <path d="M3 20C22 4 48 4 74 15M62 4l13 11-15 9" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -50,7 +51,7 @@ export function HomePage({ opening }: { opening?: boolean }) {
               )}
             </div>
             <p className={s.first}>
-              Now pivoting from sales to marketing. Start with the <Link href={tender.href} className="link">₹{tender.value} university tender</Link>
+              {hero.startWith} <Link href={tender.href} className="link">₹{tender.value} university tender</Link>
             </p>
           </>
         }

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/PageShell";
 import { ProjectsPage } from "@/components/pages/Projects";
+import { meta } from "@/content/pages";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description:
-    "How Diksha Matia practises marketing: Consumer Gossip, SpeakCoach.live, a dropshipping jewelry business and the KRAVE go-to-market strategy.",
+  description: meta.projects,
   alternates: { canonical: "/projects" },
 };
 

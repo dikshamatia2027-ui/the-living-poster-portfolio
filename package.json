@@ -6,6 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "dev:founders": "node scripts/founders.mjs dev -p 3001",
+    "build:founders": "node scripts/founders.mjs build",
+    "start:founders": "node scripts/founders.mjs start -p 3001",
     "lint": "eslint"
   },
   "dependencies": {

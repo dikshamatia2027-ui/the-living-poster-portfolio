@@ -1,6 +1,7 @@
 # Diksha Matia, portfolio
 
-Next.js App Router, React and TypeScript. Every page is prerendered, and there are no environment variables to set.
+Next.js App Router, React and TypeScript. Every page is prerendered. One codebase makes two
+sites, marketing and Founder's Office, and the environment variable `PORTFOLIO` picks which.
 
 ## Working on this together
 
@@ -30,16 +31,27 @@ npm run dev
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev              # marketing, http://localhost:3000
+npm run dev:founders     # Founder's Office, http://localhost:3001
 npm run lint
 npx tsc --noEmit
 npm run build
+npm run build:founders
 ```
 
 ## Deploy on Vercel
 
-Import the repository in Vercel and accept the Next.js defaults. Canonical and sharing URLs use the project's
-production domain. To override that, set `url` in `content/site.ts`.
+Import this repository **twice**, as two projects, both from `main`. Accept the Next.js defaults, and add one environment variable to each:
+
+| Vercel project | `PORTFOLIO` |
+| --- | --- |
+| Marketing site | `marketing` (also the default if it is not set) |
+| Founder's Office site | `founders` |
+
+Every push to `main` then updates both. After changing the variable, redeploy. Any other value stops the build.
+
+Canonical and sharing URLs use each project's own production domain. Leave `url` in `content/site.ts` as `null`: a value there
+would apply to both sites, unless `content/founders/site.ts` sets its own.
 
 ## Edit the content
 
@@ -50,7 +62,8 @@ production domain. To override that, set `url` in `content/site.ts`.
 | Project stories and reels | `content/projects.ts` |
 | About text and bookshelf stories | `content/about.ts` |
 | Photos | `content/media.ts` |
-| Home page text | `components/pages/Home.tsx` |
+| Home's first screen, page titles and descriptions, the lines about her goal | `content/pages.ts` |
+| Anything only the Founder's Office site should say | `content/founders/` |
 | "Before you ask" questions (on About, below "Off the clock") | `content/questions.ts` |
 | "What I've done" on Home | `content/highlights.ts` |
 | Timeline, flip cards and the other Home sections | `content/home-sections.ts` |
@@ -86,7 +99,7 @@ Visitors who prefer reduced motion get the still picture. Set `heroLoop` to `nul
 **Work stories.** `workStory` in `content/work.ts` is the Work page in the order it happened, and `tender` holds the tender
 story. They use the same `hook` and `beats` format. The rest of the file holds the plain facts.
 
-The sharing image is `app/opengraph-image.png`. Replace it if the hero changes.
+The sharing image is `public/share/poster.png`, set in `content/pages.ts`. It shows the hero sentences, so a site with a different hero needs its own.
 
 ## How it is built
 

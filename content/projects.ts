@@ -1,6 +1,6 @@
 import type { EmbedConfig } from "@/components/projects/LiveEmbed";
-import type { Beat } from "./story";
-import { social } from "./site";
+import type { Beat } from "@/content/story";
+import { social } from "@/content/site";
 
 export type ProjectSlug =
   | "consumer-gossip"

@@ -1,13 +1,13 @@
 # How the site is built
 
-Next.js 16 (App Router), React 19, TypeScript, CSS Modules and the `motion` library. No Tailwind, no database, no environment
-variables. Every page is built ahead of time. To run it, see `README.md`.
+Next.js 16 (App Router), React 19, TypeScript, CSS Modules and the `motion` library. No Tailwind, no database, and one environment
+variable, `PORTFOLIO`. Every page is built ahead of time. To run it, see `README.md`.
 
 ## Pages
 
 | Address | Page body | Words |
 | --- | --- | --- |
-| `/` | `components/pages/Home.tsx` | In that file, plus `content/highlights.ts` ("What I've done") |
+| `/` | `components/pages/Home.tsx` | `hero` in `content/pages.ts`, `content/highlights.ts` ("What I've done") and `content/home-sections.ts` |
 | `/work` | `components/pages/Work.tsx` | `workStory` in `content/work.ts` |
 | `/work/university-sports-science-centre` | `app/work/university-sports-science-centre/page.tsx` | `tender` in `content/work.ts` |
 | `/projects` | `components/pages/Projects.tsx` | `content/projects.ts` |
@@ -15,8 +15,15 @@ variables. Every page is built ahead of time. To run it, see `README.md`.
 | `/about` | `components/pages/About.tsx` | `content/about.ts`, plus `content/questions.ts` ("Before you ask") |
 | `/contact` | `components/pages/Contact.tsx` | `content/site.ts` |
 
-Files in `app/` hold the page titles and wrap the body in `PageShell`. The bodies live in `components/pages/`. Some take an
+Files in `app/` wrap the body in `PageShell`. Their descriptions are in `content/pages.ts`. The bodies live in `components/pages/`. Some take an
 `opening` option, meaning "only the first screen", left from when hoops at the end of pages showed the next one. Nothing uses it now.
+
+## The two sites
+
+`next.config.ts` reads `PORTFOLIO`. For `founders`, each file in `content/founders/` replaces the file of the same name in `content/`, by
+changing what `@/content/...` points to. So always import content as `@/content/...`, never `./...`, except when a founders file starts from its
+shared one. The unused wording never reaches the browser. `scripts/founders.mjs` sets `PORTFOLIO` for the `:founders` commands, and that site
+builds into `.next-founders`, so both can run at once.
 
 ## Common edits
 

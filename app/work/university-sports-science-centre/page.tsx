@@ -9,6 +9,7 @@ import { Equipment } from "@/components/art/Small";
 import { Tortoise } from "@/components/art/Tortoise";
 import { Picture } from "@/components/Picture";
 import { media } from "@/content/media";
+import { tenderLesson } from "@/content/pages";
 import { grandSlam, tender } from "@/content/work";
 import s from "../work.module.css";
 
@@ -51,10 +52,7 @@ export default function Tender() {
         <Ending ground={s.win}>
           <h2>We won it</h2>
           <p className={`display ${s.won}`}><Rupee amount={tender.value} /></p>
-          <p className="lede">
-            It was a sale. What won it was knowing the audience and giving them proof, and that’s what I’m taking into
-            marketing.
-          </p>
+          <p className="lede">{tenderLesson}</p>
           <p className="lede">
             ₹{tender.value} is the value of this one tender. Across multiple deals at {grandSlam.company}, I brought in ₹
             {grandSlam.revenue} in annual revenue.

@@ -1,4 +1,4 @@
-import type { Media } from "./media";
+import type { Media } from "@/content/media";
 
 /** `note` is the handwritten line under a picture. `wide` gives it most of the row. */
 export type Shot = Media & { note?: string; wide?: boolean };

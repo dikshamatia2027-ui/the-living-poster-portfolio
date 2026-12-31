@@ -1,6 +1,7 @@
 import { Cut } from "@/components/Cut";
 import { StripeField } from "@/components/art/ReelCovers";
 import { MiniHoop } from "@/components/art/Small";
+import { contactIntro } from "@/content/pages";
 import { contact, resumePdf, site, social } from "@/content/site";
 import s from "@/app/contact/contact.module.css";
 
@@ -23,7 +24,7 @@ export function ContactPage() {
         <StripeField className={s.ground} color="#bd1428" count={10} wave={12} waves={1.5} seed={14} />
         <div>
           <h1 className="title"><Cut seed={12}>Contact</Cut></h1>
-          <p className="lede">I’m moving from sales to marketing, and I’m bringing what customers taught me. I’m looking for {site.seeking.charAt(0).toLowerCase() + site.seeking.slice(1)} Tell me what you’re working on.</p>
+          <p className="lede">{contactIntro} I’m looking for {site.seeking.charAt(0).toLowerCase() + site.seeking.slice(1)} Tell me what you’re working on.</p>
           <ul className={s.list}>
             {links.map((l) => (
               <li key={l.href}>

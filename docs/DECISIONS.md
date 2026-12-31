@@ -7,6 +7,19 @@ What was decided for this site, and why. If a decision changes, edit it here and
 Diksha wants a **brand or marketing role**. A recruiter should understand that quickly, open a case study in one click, and find
 the résumé and contact pages from anywhere.
 
+**There are two sites from this code**, decided on 2026-12-31: marketing, and one for Founder's Office and Chief of Staff roles. They share
+everything but wording, and both are published from `main`. This file describes the marketing site. The design and the facts apply to both, but the
+sales to marketing story does not apply to the founders site.
+
+## The Founder's Office site
+
+- **The message:** "founders have the ideas. i get them done." It is for both Founder's Office and Chief of Staff roles.
+- **Clear before clever.** Saprabh asked for simple and impactful: anyone opening it must know at once who she is and what to hire her for. So the
+  hero names the roles, and the labels are plain words. Do not swap them for wordplay.
+- **The proof is Grand Slam Fitness**, told as five jobs in one: strategy, operations, marketing, partnerships and sales.
+- **It never says she is moving into marketing.** "Wears multiple hats" and "gets things done" are shown through real work, not claimed as slogans.
+- **Projects run in this order:** Dropshipping Challenge, SpeakCoach.live, KRAVE, Consumer Gossip.
+
 ## The idea: "The Living Poster"
 
 The site looks like a hand-printed poster that moves. A hula hoop is the thread through it, because Diksha hula hoops: she learned
@@ -91,6 +104,13 @@ ending. The structure was inspired by worksruthi.com. Only the way of telling wa
 Reduced motion, keyboard use, native scrolling, reading without JavaScript, and phones down to 320 px with no sideways scrolling.
 
 ## Waiting for Diksha
+
+**For the Founder's Office site:**
+- Approve the hero, "What I'm hoping for" on Home, and the closing lines on Work. Saprabh and Claude wrote them.
+- Is there a separate résumé for it? The site opens the marketing one for now.
+- What kind of company, and any story from outside Grand Slam Fitness that shows running something across teams?
+
+**For the marketing site:**
 
 1. **Email, phone and LinkedIn:** Done — Diksha's Masters' Union email, phone number and LinkedIn profile are all published in `content/site.ts`.
 2. **Public résumé PDF:** Published in `content/site.ts` using Diksha's Google Drive link (opens in a new tab).

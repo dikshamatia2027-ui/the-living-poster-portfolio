@@ -1,4 +1,4 @@
-import { grandSlam, tender } from "./work";
+import { grandSlam, tender } from "@/content/work";
 
 /** One printed line. A value that starts with ₹ gets the drawn rupee sign. */
 export type Line = { value: string; text: string; href?: string };

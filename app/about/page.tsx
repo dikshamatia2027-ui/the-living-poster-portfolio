@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/PageShell";
 import { AboutPage } from "@/components/pages/About";
+import { meta } from "@/content/pages";
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "From science to sales, and now to marketing. A bookshelf of Diksha Matia’s writing, choreography, hula hooping and foster animals.",
+  description: meta.about,
   alternates: { canonical: "/about" },
 };
 

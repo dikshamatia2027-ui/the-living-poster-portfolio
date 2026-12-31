@@ -1,4 +1,4 @@
-import type { Beat } from "./story";
+import type { Beat } from "@/content/story";
 
 export const tender = {
   href: "/work/university-sports-science-centre",

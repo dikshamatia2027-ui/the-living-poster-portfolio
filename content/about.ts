@@ -1,4 +1,4 @@
-import { social } from "./site";
+import { social } from "@/content/site";
 
 export const intro = [
   "I trained as a zoologist, with a minor in toxicology, and my first job was in a lab at Dabur Research Foundation. Then I went into sales at Grand Slam Fitness, where the thing under observation was people.",

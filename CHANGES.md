@@ -20,6 +20,29 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-31, Saprabh (Claude Code): the Founder's Office site is written (branch `two-portfolios`)
+
+- **What:** The founders site has its own hero, sticker, Home sections, timeline, Work story, receipt, "Before you ask", About intro, project order,
+  page descriptions and link preview picture. The marketing site is unchanged.
+- **Why:** Diksha wants both Founder's Office and Chief of Staff roles. Saprabh asked for it to be simple, and clear about what to hire her for.
+- **Files:** `content/founders/` (all new), `public/share/done.png` (new), the docs.
+- **Checked:** types, lint and both builds, every founders page at 1440, 820, 390 and 320 px wide, the flip cards and links. No line says she is
+  moving into marketing. The marketing pages' HTML is still the same. Not tried in Safari, on a real iPhone or on Vercel.
+- **For the other person:** Diksha, run `npm run dev:founders` and check the wording sounds like you. It still opens your marketing résumé. The
+  questions for you are in `docs/DECISIONS.md`.
+
+### 2026-12-31, Saprabh (Claude Code): one codebase, two sites (branch `two-portfolios`)
+
+- **What:** The setting `PORTFOLIO` now picks between the marketing site and a Founder's Office site. The design, photos and facts are shared.
+  Founders wording goes in `content/founders/`. Wording that sat inside
+  components, such as the hero, page descriptions and "Marketing practice", moved to `content/pages.ts`. New commands: `npm run dev:founders` and
+  `npm run build:founders`. `AGENTS.md` has new rules about which site a change applies to.
+- **Why:** Diksha is applying for Founder's Office and Chief of Staff roles too, and wants changes to reach both sites at once.
+- **Files:** `next.config.ts`, `scripts/founders.mjs`, `content/pages.ts` and `content/founders/` (new), `package.json`, imports in `content/`,
+  the pages that used the moved wording, `public/share/poster.png` (was `app/opengraph-image.png`), the docs.
+- **Checked:** types, lint and both builds. The marketing pages' HTML is the same as before, apart from the sharing image's address. Trial
+  founders wording showed only on the founders site. Not deployed to Vercel yet.
+
 ### 2026-12-31, Saprabh (Claude Code): jewelry and dropshipping are one project, with ₹1.5 lakh in two months
 
 - **What:** The Jewelry and Dropshipping pages are now one project, "Dropshipping Challenge", at `/projects/dropshipping-challenge`. New
