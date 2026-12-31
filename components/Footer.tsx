@@ -1,29 +1,13 @@
-import Link from "next/link";
-import { CurtainCall, LastLine } from "@/components/CurtainCall";
+import { CurtainCall } from "@/components/CurtainCall";
 import { contact, social } from "@/content/site";
 
 import type { ReactNode } from "react";
 
-/**
- * `children` is the hoop that leads to the next page, lying at the edge of the footer.
- * `brief` swaps the links for the curtain call, for Home, which ends with its own Résumé and Contact sections.
- */
-export function Footer({ children, brief }: { children?: ReactNode; brief?: boolean }) {
-  if (brief) {
-    return (
-      <footer className="footer wrap">
-        <LastLine />
-        {children && <div className="footer-door">{children}</div>}
-        <CurtainCall />
-      </footer>
-    );
-  }
+/** Quiet footer with direct contact and social links. On Home, `call` swaps them for the curtain call, as Contact comes just before it. */
+export function Footer({ children, call }: { children?: ReactNode; call?: boolean }) {
+  if (call) return <CurtainCall />;
   return (
     <footer className="footer wrap">
-      <p className="big">
-        <Link href="/contact">Contact</Link>
-        <Link href="/resume">Résumé</Link>
-      </p>
       <ul className="small">
         {contact.email && (
           <li>
@@ -32,12 +16,12 @@ export function Footer({ children, brief }: { children?: ReactNode; brief?: bool
         )}
         {contact.linkedin && (
           <li>
-            <a href={contact.linkedin}>LinkedIn</a>
+            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </li>
         )}
         {Object.values(social).map((s) => (
           <li key={s.href}>
-            <a href={s.href}>{s.label}</a>
+            <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
           </li>
         ))}
       </ul>

@@ -51,14 +51,16 @@ production domain. To override that, set `url` in `content/site.ts`.
 | About text and bookshelf stories | `content/about.ts` |
 | Photos | `content/media.ts` |
 | Home page text | `components/pages/Home.tsx` |
-| "Before you ask" questions on Home | `content/questions.ts` |
-| The hoop in each footer: which page it leads to, where it lies | `content/journey.ts` |
+| "Before you ask" questions (on About, below "Off the clock") | `content/questions.ts` |
+| "What I've done" on Home | `content/highlights.ts` |
+| Timeline, flip cards and the other Home sections | `content/home-sections.ts` |
+| The receipt on Work | `content/receipt.ts` |
 
 **Contact details.** `email`, `phone` and `linkedin` start as `null`, so they are not shown. Fill one in and it appears
-on Contact. Email and LinkedIn also appear in the footer and on the résumé page.
+on Contact. They also appear in Home's Contact section, and email and LinkedIn in the footer.
 
 **Résumé PDF.** Put the approved public PDF in `public/`, then set `resumePdf` in `content/site.ts`, for example
-`"/diksha-matia-resume.pdf"`. Download links appear on Résumé and Contact.
+`"/diksha-matia-resume.pdf"`. The Résumé links in the menu, on Home and on Contact then open it.
 
 **Photos.** Put files in `public/images/` and fill in the matching slot in `content/media.ts` with `src`, `width`,
 `height` and `alt`. An empty slot shows its illustration or nothing at all.
@@ -82,10 +84,7 @@ Visitors who prefer reduced motion get the still picture. Set `heroLoop` to `nul
 `intro`, a list of `beats` (a small label, a few sentences, and pictures with handwritten notes) and an `ending`.
 
 **Work stories.** `workStory` in `content/work.ts` is the Work page in the order it happened, and `tender` holds the tender
-story. They use the same `hook` and `beats` format. The Résumé page uses the plain facts in the same file.
-
-**Where the hoops lead.** On the six menu pages the hoop goes to the next page in the menu. On a story (a project or the tender)
-it goes back to Projects or Work. The name of the page is written under the hoop.
+story. They use the same `hook` and `beats` format. The rest of the file holds the plain facts.
 
 The sharing image is `app/opengraph-image.png`. Replace it if the hero changes.
 
@@ -97,8 +96,6 @@ The sharing image is `app/opengraph-image.png`. Replace it if the hero changes.
 - The nav bar is clear and floats over the page, so every page adds `--header` of space above its first line. The links are bare
   text. `components/useBarTone.ts` turns each one ink or cream to suit what is behind it, even through an opening hoop.
   `components/useBarHide.ts` slides the bar away on the way down a page and brings it back on the way up.
-- `components/HoopDoor.tsx` leaves a hoop lying in every footer. Scrolling past the end lifts it up and opens it on to the next
-  page, then swaps in the real page. Each page keeps its own address. With reduced motion, no JavaScript or a very short window, the hoop is a plain link.
-- `components/pages/` holds the page bodies, because the hoop on the page before needs to show their first screen too.
+- `components/pages/` holds the page bodies.
 - `components/Bookshelf.tsx` uses native popovers, so stories open without JavaScript.
 - Page changes use React's `ViewTransition`. The styles are in `app/globals.css` under `sheet-out`.

@@ -373,9 +373,9 @@ li > a.link:only-child {
   position: relative;
   background: var(--ink);
   color: var(--cream);
-  padding-block: clamp(48px, 7vw, 104px) 40px;
+  padding-block: 24px 28px;
   display: grid;
-  gap: 40px;
+  gap: 16px;
 }
 .footer .big {
   display: flex;

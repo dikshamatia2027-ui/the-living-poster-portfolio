@@ -7,9 +7,10 @@ import { HeroLoop } from "@/components/home/HeroLoop";
 import { PosterStage } from "@/components/home/PosterStage";
 import { Questions } from "@/components/home/Questions";
 import { Sections } from "@/components/home/Sections";
+import { highlights } from "@/content/highlights";
 import s from "@/components/home/home.module.css";
 import { heroLoop, media, portraitHoop } from "@/content/media";
-import { site } from "@/content/site";
+import { resumePdf, site } from "@/content/site";
 import { tender } from "@/content/work";
 
 const [x, y, rx, ry, rot] = heroLoop?.hoop[0] ?? [];
@@ -42,7 +43,11 @@ export function HomePage({ opening }: { opening?: boolean }) {
             </p>
             <div className={s.actions}>
               <Link href="/work" className="btn">Explore my work</Link>
-              <Link href="/resume" className="btn ink">View résumé</Link>
+              {resumePdf && (
+                <a href={resumePdf} target="_blank" rel="noopener noreferrer" className="btn ink">
+                  View résumé
+                </a>
+              )}
             </div>
             <p className={s.first}>
               Now pivoting from sales to marketing. Start with the <Link href={tender.href} className="link">₹{tender.value} university tender</Link>
@@ -57,7 +62,7 @@ export function HomePage({ opening }: { opening?: boolean }) {
             preload
           />
         }
-        scene={opening ? undefined : <Questions />}
+        scene={opening ? undefined : <Questions title="What I’ve done" items={highlights} />}
       />
       {!opening && <Sections />}
     </>

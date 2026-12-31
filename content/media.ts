@@ -74,6 +74,12 @@ export const media = {
     alt: "The team in matching black T-shirts behind a night-market stall with trays of jewelry",
   } as Slot,
   jewelry: null as Slot,
+  kraveCover: {
+    src: "/images/krave/slide-01.webp",
+    width: 2000,
+    height: 1125,
+    alt: "KRAVE GTM Strategy cover slide showing Protein Chips, Protein Brownie and Protein Bar packs",
+  } as Slot,
 
   terpsichoreanEvent: null as Slot,
   fosterCat: null as Slot,

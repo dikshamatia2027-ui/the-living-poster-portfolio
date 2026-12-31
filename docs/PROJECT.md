@@ -7,17 +7,16 @@ variables. Every page is built ahead of time. To run it, see `README.md`.
 
 | Address | Page body | Words |
 | --- | --- | --- |
-| `/` | `components/pages/Home.tsx` | In that file, plus `content/questions.ts` |
+| `/` | `components/pages/Home.tsx` | In that file, plus `content/highlights.ts` ("What I've done") |
 | `/work` | `components/pages/Work.tsx` | `workStory` in `content/work.ts` |
 | `/work/university-sports-science-centre` | `app/work/university-sports-science-centre/page.tsx` | `tender` in `content/work.ts` |
 | `/projects` | `components/pages/Projects.tsx` | `content/projects.ts` |
-| `/projects/...` (four) | `components/pages/Project.tsx` | `content/projects.ts` |
-| `/about` | `components/pages/About.tsx` | `content/about.ts` |
-| `/resume` | `components/pages/Resume.tsx` | `content/work.ts` |
+| `/projects/...` (five) | `components/pages/Project.tsx` | `content/projects.ts` |
+| `/about` | `components/pages/About.tsx` | `content/about.ts`, plus `content/questions.ts` ("Before you ask") |
 | `/contact` | `components/pages/Contact.tsx` | `content/site.ts` |
 
-Files in `app/` hold the page titles and wrap the body in `PageShell`. The bodies live in `components/pages/` because the hoop on
-one page has to show the first screen of another. Where a page takes an `opening` option, that means "only the first screen".
+Files in `app/` hold the page titles and wrap the body in `PageShell`. The bodies live in `components/pages/`. Some take an
+`opening` option, meaning "only the first screen", left from when hoops at the end of pages showed the next one. Nothing uses it now.
 
 ## Common edits
 
@@ -62,7 +61,7 @@ These depend on each other, so test scrolling after touching any of them.
 | File | What it does |
 | --- | --- |
 | `components/home/PosterStage.tsx` | The scene on Home, where the poster goes through the hoop |
-| `components/home/Sections.tsx` | The posters under "Before you ask", one for each page. Their words are in `content/home-sections.ts` |
+| `components/home/Sections.tsx` | The posters under "What I've done", one for each menu item. Their words are in `content/home-sections.ts` |
 | `components/home/ProjectCards.tsx` | The project cards on Home that flip over. Words, pictures and the timeline are in `content/home-sections.ts`. Keep the back of a card short |
 | `components/home/HoopTricks.tsx` | The hoop's trick in each poster: `SpinHoop`, `HopHoop`, `SeesawHoop` and `DikshaHoop`. With reduced motion or no JavaScript they are still pictures |
 | `components/home/posterLetters.ts` | The 3D name on Home (three.js). `PosterStage` loads it after the page, and the flat name stays if it cannot run. It measures the flat name, so change size and position in the CSS |
@@ -71,9 +70,8 @@ These depend on each other, so test scrolling after touching any of them.
 | `components/Receipt.tsx` | The receipt on Work. Its words are in `content/receipt.ts` |
 | `components/art/TripMap.tsx` | The six-city map in the tender story |
 | `components/CurtainCall.tsx` | The closing line and the animals with the social links, in Home's footer |
-| `components/HoopDoor.tsx` | The hoop in each footer, and the change to the next page |
-| `components/PageShell.tsx` | Wraps each page and draws the next page inside the hoop |
-| `content/journey.ts` | Where each hoop leads, what it says, and where it lies |
+| `components/HoopDoor.tsx`, `content/journey.ts` | Not used now. They were the hoops at the end of every page |
+| `components/PageShell.tsx` | Wraps each page and adds its footer |
 | `components/useBarTone.ts` | Turns each nav link dark or cream |
 | `components/useBarHide.ts` | Hides and shows the nav bar |
 | `components/CursorRing.tsx` | The hoop cursor |
@@ -81,11 +79,8 @@ These depend on each other, so test scrolling after touching any of them.
 Easy things to break:
 
 - The nav bar floats over the page. Every page needs `--header` of extra space above its first line.
-- `beyond` in `content/journey.ts` is the colour at the top of the page the hoop leads to. If that page's top colour changes, change
-  it there too.
 - `data-clip` marks the layers shown through a hoop. The nav bar code relies on it.
 - The cursor is a popover, so it can sit above the book stories. Code that looks for open popovers must leave out `.cursor`.
-- A hoop turns into a plain link when the visitor asks for reduced motion, has no JavaScript, or has a very short window. Keep that.
 
 ## Photos and video
 
@@ -98,7 +93,7 @@ Easy things to break:
 ## What to test after a bigger change
 
 1. `npx tsc --noEmit`, `npm run lint`, `npm run build`.
-2. Scroll from Home all the way round to Home again, using only the hoops.
-3. Open a project, scroll to the end, and check the hoop goes back to Projects. Do the same for the tender and Work.
+2. Scroll slowly down Home, through the hoop and every section, to the footer.
+3. Flip each project card on Home, and follow its link.
 4. The browser's Back button, the Tab key, and the End key (it should stop at the end of the page, not jump to the next one).
 5. Phone width, and reduced motion turned on.

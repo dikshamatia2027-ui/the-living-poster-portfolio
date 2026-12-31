@@ -1,4 +1,5 @@
 import { practice } from "./projects";
+import { resumePdf } from "./site";
 import { grandSlam, tender } from "./work";
 
 /** `lead` is set large. */
@@ -15,7 +16,7 @@ export type HomeSection = {
 };
 
 /**
- * The posters under "Before you ask" on Home, one for each page in the menu. Pictures are in components/home/Sections.tsx.
+ * The posters under "What I've done" on Home, one for each item in the menu. Pictures are in components/home/Sections.tsx.
  * They tell one story, her pivot from sales to marketing: how she got here, how she practises, the proof, who she is, and what she wants.
  */
 export const homeSections: HomeSection[] = [
@@ -28,7 +29,7 @@ export const homeSections: HomeSection[] = [
     line: "Outside a job, I practise marketing by making real things. Pick a card and flip it over.",
   },
   {
-    id: "resume", href: "/resume", title: "Résumé", action: "Read my résumé",
+    id: "resume", href: resumePdf ?? "/work", title: "Résumé", action: "Open my résumé",
     line: "Proof from both sides: the marketing and the selling.",
     points: [
       { lead: "15+ campaigns", text: "built on customer insights, to bring in more qualified leads" },
@@ -90,6 +91,14 @@ export type ProjectCard = {
 };
 
 export const projectCards: ProjectCard[] = [
+  {
+    href: "/projects/krave-gtm", title: "KRAVE GTM Strategy", ground: "cream",
+    line: "Protein that tastes like a real snack.",
+    image: { src: "/images/krave/slide-01.webp", width: 2000, height: 1125, focus: "86% 50%", alt: "Packs of KRAVE protein chips, brownie and bar from the strategy deck" },
+    more: ["A protein snack startup idea from Masters’ Union. We surveyed 51 people, found the gap, and planned the positioning, pricing and launch."],
+    result: "The full 10-slide deck is inside.",
+    practice: practice["krave-gtm"],
+  },
   {
     href: "/projects/speakcoach-live", title: "SpeakCoach.live", ground: "cherry",
     line: "Say it badly here first.",

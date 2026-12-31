@@ -43,15 +43,16 @@ parts of marketing. Do not claim she is new to marketing: her job was "Sales & M
 ## Page by page
 
 **Home.** The video of Diksha hula hooping has its background removed and loops in the hero. Scrolling sends the poster through the
-hoop and opens on to "Before you ask", six questions a recruiter would ask. An earlier scene about the ₹2.3 crore tender was
-replaced by these questions because it felt awkward. Pets stay out of the hero. Behind her, rings of cut paper spread out from
+hoop and opens on to "What I've done", six proof points that link to the work (the tender, Grand Slam Fitness, campaigns,
+SpeakCoach, Consumer Gossip, the dropshipping challenge). This used to open on to "Before you ask", but a reviewer said visitors
+want to see the work first, so the questions moved onto the About page below "Off the clock". Pets stay out of the hero. Behind her, rings of cut paper spread out from
 the hoop, centred on her waist and following the hoop to the middle when it opens (they replaced a pink striped panel, which looked too plain). The name has a second, cobalt ink
-printed slightly out of register, and the poster has printer's crop marks and a colour bar. A round sticker says she is open to
+printed slightly out of register, and the poster has printer's crop marks (the side colour bar was removed after mentor review). A round sticker says she is open to
 brand and marketing roles, so a recruiter knows within a second. The video and the hoop animation were liked and stay as they are.
-On the `threeJs` branch the name is in 3D, which Saprabh likes. **Do not add a tunnel, a hole or a fly-through:** one was tried in
+The name is in 3D, which Saprabh likes. **Do not add a tunnel, a hole or a fly-through:** one was tried in
 pink and rejected, because it looked sexual.
-On the same branch, one poster for each page follows "Before you ask", in this order: Journey (a timeline that links to Work),
-Projects (four cards that flip over when clicked), Résumé, About, Contact. Saprabh asked for the timeline, the cards and that order.
+One poster for each page follows "What I've done", in this order: Journey (a timeline that links to Work),
+Projects (five cards that flip over when clicked), Résumé, About, Contact. Saprabh asked for the timeline, the cards and that order.
 Saprabh does not want the wording of "Before you ask" changed. The posters share **one animated idea, Diksha's hoop doing a different
 trick in each**, ending with Diksha herself in About. Contact is plain on purpose. Add to that idea rather than adding unrelated effects. The hoop winds down when scrolling stops.
 
@@ -65,20 +66,19 @@ Masters' Union. The timeline at the top matches the order of the sections. The t
 **Projects.** Each one is a story: a hook, a short intro, steps with handwritten labels, evidence next to each step, and an honest
 ending. The structure was inspired by worksruthi.com. Only the way of telling was borrowed. Do not copy its words or artwork.
 
-**Consumer Gossip.** Uses the real covers of the two reels, not illustrations.
+**Consumer Gossip.** Embeds the two Instagram reels directly on the page so visitors can watch without clicking away (with a secondary Instagram link).
 
-**About.** A bookshelf. Each object opens a short story. This is where the pets live.
+**SpeakCoach.live.** Embeds a live interactive preview of SpeakCoach.live directly on the page.
+
+**Résumé.** The standalone `/resume` page was removed after mentor review because Work and the direct Google Drive résumé PDF link already cover it. The Résumé item in the top nav and on Home opens the Google Drive PDF directly in a new tab.
+
+**About.** A bookshelf. Each object opens a short story. This is where the pets live. Below "Off the clock", it includes the "Before you ask" section (six serious recruiter questions), so visitors do not have to scroll through an extra page to read them.
 
 ## How it moves
 
-- **Home's footer is a curtain call:** a closing line, three animals holding the social links, and the hoop. It has no Contact or
-  Résumé links, because its own Résumé and Contact sections come just before it. Other pages
-  also have Contact and Résumé links there.
-- **The hoop lies in the footer of every page.** Scroll past the end and it lifts up, opens and shows the next page. It should feel
-  casual, like something left on the floor. An earlier version had its own big striped section, and that was rejected.
-- **One rule for where hoops lead.** On the six menu pages the hoop goes to the next page in the menu, then back round to Home.
-  Inside a project or the tender story it goes **back** to Projects or Work. It used to go from one project to the next, and that
-  was confusing. The destination is written under the hoop.
+- **Home's footer is a curtain call:** a closing line and three animals holding the social links. It has no contact links, because
+  Home's own Contact section comes just before it. Other pages have a quiet footer.
+- **The hula hoop animation lives on the Home hero only.** Footer-to-next-page hoop transitions were removed after mentor review because scrolling from page to page felt like an endless scroll. Every page now ends cleanly at a quiet footer (without the large repeated Contact/Résumé footer block).
 - **"More projects"** at the end of each project lets people choose the next one.
 - **The nav bar is clear**, so animations run behind it to the top of the window. The links are bare text, with no paper or box
   behind them, and each turns dark or cream to suit what is behind it.

@@ -1,9 +1,13 @@
 .cards {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(16px, 1.9vw, 30px);
+  --n: 5;
+  --gap: clamp(16px, 1.6vw, 26px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
 }
 .card {
+  flex: 0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n) - 0.1px);
   position: relative;
   perspective: 1400px;
 }
@@ -139,18 +143,22 @@
   background: var(--pink);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1380px) {
   .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 24px;
+    --n: 3;
+    --gap: 26px;
+  }
+}
+@media (max-width: 1000px) {
+  .cards {
+    --n: 2;
   }
 }
 /* on a phone the cards sit in a row to swipe through, with the next one peeking in */
 @media (max-width: 800px) {
   .cards {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: min(78vw, 330px);
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     gap: 18px;
     margin-inline: calc(var(--gutter) * -1);
     padding: 16px var(--gutter) 24px;
@@ -159,6 +167,7 @@
     scroll-padding-inline: var(--gutter);
   }
   .card {
+    flex-basis: min(78vw, 330px);
     scroll-snap-align: start;
   }
 }

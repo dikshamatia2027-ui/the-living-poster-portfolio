@@ -2,12 +2,15 @@ import { Bookshelf } from "@/components/Bookshelf";
 import { Cut } from "@/components/Cut";
 import { Picture } from "@/components/Picture";
 import { Dog } from "@/components/art/Small";
+import { Questions } from "@/components/home/Questions";
+import homeStyles from "@/components/home/home.module.css";
 import { intro } from "@/content/about";
 import { media } from "@/content/media";
 import { social } from "@/content/site";
 import s from "@/app/about/about.module.css";
 
-export function AboutPage() {
+/** `opening` stops after the top screen. It is what the previous page's hoop opens on to. */
+export function AboutPage({ opening }: { opening?: boolean }) {
   return (
     <>
       <section className={`wrap ${s.wall}`}>
@@ -38,6 +41,12 @@ export function AboutPage() {
           <Picture media={media.fosterDog} art={<Dog title="Illustration of a tan and white dog in a red spotted bandana" />} sizes="480px" />
         </div>
       </section>
+
+      {!opening && (
+        <section className={homeStyles.scene} aria-label="Before you ask">
+          <Questions />
+        </section>
+      )}
     </>
   );
 }

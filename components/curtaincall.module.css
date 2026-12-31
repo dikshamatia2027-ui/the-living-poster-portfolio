@@ -5,13 +5,30 @@
   color: var(--pink);
 }
 
+.call.call {
+  padding-block: clamp(56px, 6vw, 96px) 40px;
+  gap: 40px;
+}
+
 /* sits on the bottom edge of the footer, which has 40px of padding */
 .cast {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(10px, 1.6vw, 26px);
-  max-width: 840px;
   margin-bottom: -40px;
+}
+@media (min-width: 801px) {
+  .call.call {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    gap: 40px clamp(28px, 5vw, 90px);
+  }
+  .call.call > .line {
+    align-self: center;
+  }
+  .call.call > .cast {
+    grid-column: 2;
+    align-self: end;
+  }
 }
 .cast a {
   --focus: var(--cream);

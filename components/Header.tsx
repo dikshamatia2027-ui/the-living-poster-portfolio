@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { nav, site } from "@/content/site";
+import { nav, resumePdf, site } from "@/content/site";
 import { useBarHide } from "./useBarHide";
 import { useBarTone } from "./useBarTone";
 
@@ -25,6 +25,13 @@ export function Header() {
               </Link>
             </li>
           ))}
+          {resumePdf && (
+            <li>
+              <a href={resumePdf} target="_blank" rel="noopener noreferrer">
+                Résumé
+              </a>
+            </li>
+          )}
         </ul>
       </nav>
     </header>

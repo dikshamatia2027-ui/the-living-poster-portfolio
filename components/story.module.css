@@ -43,8 +43,24 @@
   margin-top: 1.4em;
 }
 .beat[data-beside] {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 320px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 340px);
+  align-items: start;
+}
+.reelLink {
+  margin-top: 1.2em;
+}
+.reelEmbed {
+  width: 100%;
+  max-width: 340px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  overflow: hidden;
+}
+.reelFrame {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 0;
 }
 .cover {
   display: block;
@@ -138,8 +154,9 @@
   .cover {
     width: min(72%, 320px);
   }
-  .beat:nth-child(even) .cover {
-    justify-self: end;
+  .reelEmbed {
+    max-width: 340px;
+    margin-inline: auto;
   }
   .shots,
   .beat:nth-child(even) .shots {

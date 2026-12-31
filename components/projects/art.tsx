@@ -17,5 +17,7 @@ export function ProjectArt({ slug, decorative, preload }: { slug: ProjectSlug; d
       return <Picture preload={preload} media={media.dropshipping} art={<Parcels title={t("Illustration of parcels on parachutes, one of them holding a necklace")} />} />;
     case "anti-tarnish-jewelry":
       return <Picture preload={preload} media={media.jewelry} art={<Magpie title={t("Illustration of a magpie holding a gold necklace in its beak")} />} />;
+    case "krave-gtm":
+      return <Picture preload={preload} media={media.kraveCover} art={null} />;
   }
 }

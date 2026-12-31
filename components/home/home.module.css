@@ -39,18 +39,6 @@
     linear-gradient(var(--ink) 0 0) 100% 100% / var(--l) var(--m);
   background-repeat: no-repeat;
 }
-/* and the colour bar the printer checks the inks against */
-.poster::after {
-  content: "";
-  position: absolute;
-  right: 22px;
-  top: 50%;
-  width: 11px;
-  height: 92px;
-  margin-top: -46px;
-  pointer-events: none;
-  background: linear-gradient(var(--cherry) 0 20%, var(--pink) 0 40%, var(--cobalt) 0 60%, var(--green) 0 80%, var(--ink) 0);
-}
 
 /* poster layers, back to front */
 /* The rings are centred on Diksha's waist, worked out from where .zone puts the figure. */
@@ -310,11 +298,11 @@
 .track[data-live] {
   --screen: 100lvh;
 }
-/* how far the visitor scrolls while the scene plays */
+/* how far the visitor scrolls while the scene plays: longer is slower */
 .track[data-live]::after {
   content: "";
   display: block;
-  height: 150lvh;
+  height: 240lvh;
 }
 /* The stage is as tall as the questions. If they are taller than the screen, the rest scrolls up afterwards. */
 .track[data-live] .stage {
@@ -354,9 +342,6 @@
     --r: min(66vw, 40svh);
     left: calc(var(--wx, 65%) - var(--r));
     top: calc(var(--wy, 34svh) - var(--r));
-  }
-  .poster::after {
-    display: none;
   }
   .sticker {
     left: var(--gutter);

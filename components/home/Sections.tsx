@@ -77,7 +77,7 @@ export function Sections() {
             ))}
           </ul>
         )}
-        <Link href={href} className={s.open}><span className={`btn ${button[id]}`}>{action}</span></Link>
+        <Link href={href} className={s.open} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}><span className={`btn ${button[id]}`}>{action}</span></Link>
       </div>
       <div className={s.picture} aria-hidden={id === "projects" || id === "resume" ? true : undefined}>{pictures[id]}</div>
       {id === "work" && <div className={s.full}><Timeline /></div>}

@@ -20,6 +20,22 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2026-12-31, Saprabh (Claude Code): `main` and `threeJs` brought together
+
+- **What:** Diksha's four December updates and the `threeJs` work are now one site. Where they clashed:
+  - **From Diksha:** "What I've done" is what the hoop on Home opens on to, "Before you ask" is on About, the Résumé page is gone, hoops are gone
+    from the end of pages, and KRAVE, the playable reels and the SpeakCoach embed are in.
+  - **From Saprabh:** the 3D name, the Home sections after "What I've done", the curtain call footer on Home (now without the hoop), the pivot
+    wording, the receipt and the trip map.
+  - **New:** KRAVE has a flip card on Home and a "Marketing practice" line. Home's Résumé section opens the PDF.
+- **Why:** Saprabh asked for Diksha's changes to come into `threeJs`, and then for that to go into `main`.
+- **Files:** `components/Footer.tsx`, `components/CurtainCall.tsx`, `components/PageShell.tsx`, `components/pages/Home.tsx`,
+  `components/home/Sections.tsx`, `components/home/cards.module.css`, `content/home-sections.ts`, `content/projects.ts`, the docs.
+- **Checked:** types, lint and build, every page at 1440, 820, 390 and 320 px wide, the flip cards and the links. Not tried in Safari or on a
+  real iPhone.
+- **For the other person:** older entries below that say "`threeJs` only" are now on the whole site. `components/HoopDoor.tsx` and
+  `content/journey.ts` are no longer used by any page.
+
 ### 2026-12-31, Saprabh (Claude Code): a recruiter receipt and a trip map, from Diksha's ideas (branch `threeJs` only)
 
 - **What:** Two things built from Diksha's list of ideas.
@@ -139,6 +155,53 @@ entries. If something was undone, add a new entry that says so.
 - **Checked:** types, lint and build. Desktop and phone sizes, resizing, moving between pages, and the hoops into and out of Home.
   The flat name still shows with reduced motion, without WebGL and without JavaScript. Not tried on a real iPhone or in Safari.
 - **For the other person:** Run `npm install` on this branch. Please look before we decide whether to merge it into `main`.
+
+### 2026-12-28, Diksha (Antigravity): mentor review cleanup (Home-only hoop, cleaner footer, remove Résumé page, embed Reels & SpeakCoach)
+
+- **What:** Kept the hula hoop animation on the Home hero only and removed footer hoop transitions from every page to eliminate the endless-scroll feel. Removed the large repeated Contact/Résumé block from the footer and removed the 4-colour printer bar on the right edge of the Home landing page. Removed the standalone `/resume` page and wired the top-nav Résumé link and Home button directly to Diksha's Google Drive résumé PDF. Embedded Instagram Reels directly on Consumer Gossip and added a live interactive SpeakCoach.live embed on the SpeakCoach project page.
+- **Why:** Mentor review feedback: avoid endless scroll, remove distracting repeated footer links and unused Home colour bars, avoid duplicating Work with a separate Résumé page, and embed work on-page instead of sending visitors away to external links.
+- **Files:** `components/PageShell.tsx`, `components/Footer.tsx`, `app/globals.css`, `components/home/home.module.css`, `components/Header.tsx`, `components/pages/Home.tsx`, `content/site.ts`, `content/journey.ts`, removed `app/resume/` and `components/pages/Resume.tsx`, `components/Story.tsx`, `components/story.module.css`, `components/projects/LiveEmbed.tsx` (new), `components/projects/liveembed.module.css` (new), `content/projects.ts`, `components/pages/Project.tsx`, `docs/DECISIONS.md`, `docs/PROJECT.md`, `CHANGES.md`.
+- **Checked:** types, lint, build, and browser check at desktop and phone widths.
+- **For the other person:** Saprabh, several earlier decisions changed based on mentor feedback (Home-only hoop, no `/resume` page, no printer colour bar, embedded Reels and SpeakCoach). See `docs/DECISIONS.md`.
+
+### 2026-12-28, Diksha (Antigravity): add KRAVE GTM Strategy project with Option 3 pinboard slide gallery
+
+- **What:** Added a fifth project, KRAVE GTM Strategy (`/projects/krave-gtm`), exported slides 1 to 10 untouched from `Krave Protein - Google Slides.pdf` into `public/images/krave/slide-01.webp` through `slide-10.webp`, and built a Pinboard Contact Sheet gallery (`SlideBoard`) with click-to-zoom full-screen lightbox and keyboard navigation.
+- **Why:** Diksha wanted to showcase her Masters' Union marketing and GTM startup deck as-is (slides 1 to 10) using the Option 3 pinboard layout.
+- **Files:** `components/projects/SlideBoard.tsx` (new), `components/projects/slideboard.module.css` (new), `public/images/krave/slide-01.webp`..`slide-10.webp` (new), `content/projects.ts`, `content/media.ts`, `content/journey.ts`, `components/projects/art.tsx`, `components/projects/projects.module.css`, `components/pages/Projects.tsx`, `components/pages/Project.tsx`, `docs/PROJECT.md`, `CHANGES.md`.
+- **Checked:** types, lint, build, and browser check at desktop and phone widths.
+
+### 2026-12-26, Diksha (Antigravity): move "Before you ask" onto the About page
+
+- **What:** Placed the "Before you ask" section directly on the About page below "Off the clock" (above the footer), and removed the standalone `/before-you-ask` route so visitors do not have to scroll through an extra hoop. The hoop cycle is back to the six menu pages (Home, Work, Projects, About, Résumé, Contact).
+- **Why:** Diksha wanted "Before you ask" as a band on the About page below "Off the clock" rather than an extra page requiring more scrolling.
+- **Files:** `components/pages/About.tsx`, `content/journey.ts`, `components/PageShell.tsx`, `app/sitemap.ts`, removed `app/before-you-ask/page.tsx` and `components/pages/BeforeYouAsk.tsx`, `docs/DECISIONS.md`, `docs/PROJECT.md`, `README.md`, `CHANGES.md`.
+- **Checked:** types, lint, build, and browser check at desktop and phone widths.
+
+### 2026-12-26, Diksha (Antigravity): work first on Home, "Before you ask" moved, slower and reversible scrolling
+
+- **What:** The Home hoop now opens on to "What I've done", six proof points that link to the tender, Grand Slam Fitness,
+  campaigns, SpeakCoach, Consumer Gossip and the dropshipping challenge. "Before you ask" moved to its own page,
+  `/before-you-ask`, between Résumé and Contact (reached through the hoops, not the menu). The Home scene and every footer hoop
+  now take longer to scroll through. Scrolling up at the very top of any main page (except Home) goes back to the page before it
+  and smoothly animates the hoop closing back into that page's footer, even if the visitor came by the menu, and on touch screens too.
+- **Why:** A reviewer told Diksha that visitors want to see the work first, that "Before you ask" should be second to last, that
+  the scroll animations were too fast, and that there was no way to scroll back.
+- **Files:** `content/highlights.ts` (new), `components/pages/BeforeYouAsk.tsx` (new), `app/before-you-ask/page.tsx` (new),
+  `components/home/Questions.tsx`, `components/pages/Home.tsx`, `content/journey.ts`, `components/PageShell.tsx`,
+  `components/HoopDoor.tsx`, `components/hoopdoor.module.css`, `components/home/home.module.css`, `app/sitemap.ts`,
+  `docs/DECISIONS.md`, `docs/PROJECT.md`, `README.md`.
+- **Checked:** types, lint and build.
+- **For the other person:** Saprabh, this touches the hoop code (`HoopDoor.tsx`, `journey.ts`). If your `threeJs` branch changes
+  those, please check before merging. The hero sentence is unchanged; Diksha may rewrite it in her own words later.
+
+### 2026-12-25, Diksha (Antigravity): sync updated résumé details and deepen Tamil Nadu tender story
+
+- **What:** Rewrote the Tamil Nadu university tender case study in `content/work.ts` with Diksha's real B2G story (South India market mapping, 6-city trip, stakeholder meetings, research papers and OEM demos). Synced the site with Diksha's updated résumé PDF: new professional summary on Résumé, updated Terpsichorean role from General Secretary to Core Member, added Woovly internship and Leaders For Tomorrow volunteering, updated internship details and skills headings, and added The Consumer Gossip Radar (3x/week Gemini AI + GitHub Actions workflow) to the Consumer Gossip project page.
+- **Why:** Diksha shared the full Tamil Nadu tender story and uploaded her updated résumé PDF.
+- **Files:** `content/work.ts`, `content/about.ts`, `content/projects.ts`, `components/pages/Resume.tsx`, `CHANGES.md`.
+- **Checked:** types, lint and build.
+- **For the other person:** Saprabh, Diksha also got portfolio review feedback to rethink the hero line, move "Before you ask" later in the flow, slow down scroll animations, and make reverse scrolling smoother. Waiting for Diksha's go-ahead on those structural changes before touching layout or `AGENTS.md`.
 
 ### 2026-12-19, Diksha (Antigravity): rewrite "Before you ask" for a more serious brand & marketing tone
 

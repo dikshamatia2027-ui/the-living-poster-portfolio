@@ -15,16 +15,14 @@ const cast = [
   { ...social.instagram, note: "the rest of me", art: <Dog />, look: s.dog },
 ];
 
-export const LastLine = () => (
-  <p className={`display ${s.line}`}><Cut seed={31} loose={0.8}>Still here? That’s usually a yes.</Cut></p>
-);
-
-/** The animals pop up along the bottom of Home, each holding a social link. */
+/** The footer of Home: a closing line, and the animals popping up along the bottom, each holding a social link. */
 export function CurtainCall() {
   const ref = useRef<HTMLUListElement>(null);
   useAway(ref, 0.45);
 
   return (
+    <footer className={`footer wrap ${s.call}`}>
+    <p className={`display ${s.line}`}><Cut seed={31} loose={0.8}>Still here? That’s usually a yes.</Cut></p>
     <ul ref={ref} className={s.cast}>
       {cast.map(({ href, label, note, art, look }) => (
         <li key={href}>
@@ -38,5 +36,6 @@ export function CurtainCall() {
         </li>
       ))}
     </ul>
+    </footer>
   );
 }
