@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Cut } from "@/components/Cut";
-import { Flamingos } from "@/components/art/Flamingos";
 import { LabCoat } from "@/components/art/LabCoat";
+import { ProjectsArt } from "@/components/art/ProjectsArt";
 import { StripeField } from "@/components/art/ReelCovers";
-import { DikshaHoop, HopHoop, SeesawHoop, SpinHoop } from "@/components/home/HoopTricks";
+import { DikshaHoop, HopHoop, SeesawHoop } from "@/components/home/HoopTricks";
 import { ProjectCards } from "@/components/home/ProjectCards";
 import { homeSections, projectCards, timeline, type HomeSection } from "@/content/home-sections";
 import { heroLoop } from "@/content/media";
@@ -16,9 +16,7 @@ import s from "./sections.module.css";
 /** The picture for each section, most with a trick for Diksha's hoop. Contact has the ways to reach her instead. */
 const pictures: Record<HomeSection["id"], ReactNode> = {
   work: <Image src="/images/grand-slam/presenting.webp" width={2000} height={1333} alt="Diksha speaking into a microphone to a full room" sizes="(max-width: 800px) 100vw, 54vw" />,
-  projects: (
-    <SpinHoop box={[1200, 800]} pose={{ x: 338, y: 372, rx: 128, ry: 30, rot: 14 }} width={22}><Flamingos /></SpinHoop>
-  ),
+  projects: <ProjectsArt />,
   about: heroLoop ? <DikshaHoop loop={heroLoop} /> : <LabCoat />,
   resume: (
     <SeesawHoop className={s.board}><div className={s.sheet}>

@@ -1,173 +1,236 @@
-.cards {
-  --n: 3;
-  --gap: clamp(16px, 1.8vw, 28px);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: var(--gap);
-}
-.card {
-  flex: 0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n) - 0.1px);
+.studio {
   position: relative;
-  perspective: 1400px;
+  padding-top: 18px;
 }
-.card[data-over] {
+
+.spotlight {
+  position: absolute;
+  top: -36px;
+  width: 340px;
+  height: 540px;
+  background: radial-gradient(
+    ellipse at top,
+    rgb(250 241 222 / 0.34) 0%,
+    rgb(250 241 222 / 0.12) 45%,
+    transparent 74%
+  );
+  transform: translateX(-50%);
+  transition: left 0.55s var(--ease);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wall {
+  position: relative;
   z-index: 1;
-}
-.turner {
   display: grid;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform: rotate(var(--tilt));
-  transition: transform 0.75s cubic-bezier(0.3, 1.35, 0.5, 1);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.25vw, 18px);
+  align-items: stretch;
 }
-/* a peek at the other side, so it is clear the card turns */
-.card:not([data-over]):has(.front:hover, .front:focus-visible) .turner {
-  transform: rotate(var(--tilt)) rotateY(16deg) translateY(-8px);
+
+.panel {
+  position: relative;
+  display: flex;
 }
-.card[data-over] .turner {
-  transform: rotate(0deg) rotateY(180deg) scale(1.04);
-}
-.face {
-  grid-area: 1 / 1;
+
+.mirror {
+  --focus: var(--cream);
+  position: relative;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  padding: 16px 16px 18px;
-  text-align: left;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-.front {
-  --focus: var(--cream);
-  border: 0;
+  width: 100%;
   background: #fffaf0;
   color: var(--ink);
+  border: 3px solid var(--ink);
+  padding: 14px 14px 16px;
   text-decoration: none;
-  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.42s var(--ease), border-color 0.25s var(--ease), background-color 0.25s var(--ease);
 }
+
+/* subtle diagonal mirror glass sheen */
+.mirror::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    126deg,
+    rgb(255 255 255 / 0.55) 0%,
+    rgb(255 255 255 / 0) 28%,
+    rgb(36 66 181 / 0) 72%,
+    rgb(36 66 181 / 0.06) 100%
+  );
+  pointer-events: none;
+}
+
+.panel[data-active] .mirror,
+.mirror:hover,
+.mirror:focus-visible {
+  transform: translateY(-10px);
+  border-color: var(--cherry);
+  background: var(--cream);
+  z-index: 2;
+}
+
+.mirrorTop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.num {
+  display: inline-block;
+  font-size: 0.92rem;
+  color: var(--cobalt);
+  margin-bottom: 8px;
+}
+
 .photo {
   display: block;
-  aspect-ratio: 1 / 0.92;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--paper);
+  border: 2px solid var(--ink);
 }
+
 .photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.front strong {
-  margin-top: 16px;
-  font-size: clamp(1.7rem, 1.1rem + 1.1vw, 2.35rem);
-}
-.line {
-  margin-top: 6px;
-  font-size: 1.0625rem;
-  line-height: 1.35;
-}
-.hint {
-  margin-top: auto;
-  padding-top: 14px;
-  color: var(--cobalt);
-  font-size: 1.25rem;
+  transition: transform 0.45s var(--ease);
 }
 
-.back {
-  transform: rotateY(180deg);
-  padding: 22px 22px 14px;
-  cursor: pointer;
+.panel[data-active] .photo img,
+.mirror:hover .photo img {
+  transform: scale(1.03);
 }
-.back:focus {
-  outline: none;
+
+.photo[data-fit="contain"] {
+  background: #ffffff;
 }
-.back:focus-visible {
-  outline: 3px solid var(--focus);
+
+.photo[data-fit="contain"] img {
+  object-fit: contain;
+  padding: 4px;
 }
-.back h3 {
-  font-size: clamp(1.8rem, 1.2rem + 1.1vw, 2.4rem);
-}
-.back p {
-  margin-top: 0.75em;
-  font-size: 1.0625rem;
-  line-height: 1.4;
-}
-.back .result {
-  font-size: clamp(1.45rem, 1.1rem + 0.7vw, 1.85rem);
-  line-height: 1;
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  column-gap: 14px;
-  margin-top: auto;
-  padding-top: 12px;
-}
-.read,
-.again {
-  padding: 12px 0;
-}
-.read {
-  font-weight: 600;
-}
-.again {
-  border: 0;
-  background: none;
-  font-size: 1.2rem;
-  cursor: pointer;
-}
-.cherry {
-  --focus: var(--cream);
-  background: var(--cherry);
-  color: var(--cream);
-}
-.cobalt {
-  --focus: var(--cream);
-  background: var(--cobalt);
-  color: var(--cream);
-}
-.cream,
-.pink {
-  --focus: var(--cobalt);
+
+.mirrorTop strong {
+  margin-top: 14px;
+  font-size: clamp(1.45rem, 1.05rem + 0.8vw, 1.95rem);
+  line-height: 0.98;
   color: var(--ink);
 }
-.cream {
-  background: var(--cream);
-}
-.cream .result {
-  color: var(--cherry);
-}
-.pink {
-  background: var(--pink);
+
+.line {
+  margin-top: 7px;
+  font-size: 0.96rem;
+  line-height: 1.38;
+  color: #3a3029;
 }
 
-@media (max-width: 1100px) {
-  .cards {
-    --n: 2;
-    --gap: 26px;
-  }
+/* clear horizontal runway for the studio barre so it never touches text or photos */
+.barreGap {
+  display: block;
+  height: 34px;
+  flex: 0 0 34px;
 }
-/* on a phone the cards sit in a row to swipe through, with the next one peeking in */
-@media (max-width: 800px) {
-  .cards {
+
+.mirrorFoot {
+  position: relative;
+  z-index: 1;
+  height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 6px;
+}
+
+.result {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cherry);
+}
+
+.cta {
+  font-size: 0.96rem;
+  color: var(--cobalt);
+  transition: transform 0.25s var(--ease);
+}
+
+.panel[data-active] .cta,
+.mirror:hover .cta {
+  transform: translateX(4px);
+}
+
+/* warm wooden studio barre running horizontally across the clear gap */
+.barre {
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  bottom: 148px;
+  height: 12px;
+  background: linear-gradient(to bottom, #f0d39a 0%, #c8964e 55%, #9b6c2c 100%);
+  border-top: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  pointer-events: none;
+  z-index: 6;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.bracket {
+  width: 14px;
+  height: 20px;
+  background: var(--ink);
+  border-radius: 2px;
+  opacity: 0.85;
+}
+
+.floorSheen {
+  position: relative;
+  z-index: 1;
+  height: 18px;
+  margin-top: 10px;
+  background: linear-gradient(to bottom, rgb(250 241 222 / 0.24), transparent);
+  border-top: 2px solid rgb(250 241 222 / 0.26);
+  pointer-events: none;
+}
+
+@media (max-width: 1120px) {
+  .spotlight {
+    display: none;
+  }
+  .wall {
+    display: flex;
     flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 18px;
+    gap: 16px;
     margin-inline: calc(var(--gutter) * -1);
-    padding: 16px var(--gutter) 24px;
+    padding: 16px var(--gutter) 22px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
   }
-  .card {
-    flex-basis: min(78vw, 330px);
+  .panel {
+    flex: 0 0 min(78vw, 290px);
     scroll-snap-align: start;
   }
+  .barre {
+    left: calc(var(--gutter) * -1);
+    right: calc(var(--gutter) * -1);
+    bottom: 170px;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .turner {
+  .spotlight,
+  .mirror,
+  .photo img,
+  .cta {
     transition: none;
   }
 }

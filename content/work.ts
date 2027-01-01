@@ -17,29 +17,47 @@ export const tender = {
     {
       label: "map the market",
       body: [
-        "Right after finishing my training at Grand Slam Fitness, I took charge of the B2G segment and looked for markets where sports science equipment had strong demand but our presence was still low. South India stood out.",
-        "For 10 to 15 days, I mapped every booming southern city: the top 10 sports science centres, hospitals, universities, and upcoming government initiatives. Then I reached out to each one and asked to meet in person.",
+        "Right after finishing my training at Grand Slam Fitness, I took charge of the **B2G segment** and looked for markets where sports science equipment had strong demand but our presence was still low. **South India** stood out.",
+        "For **10 to 15 days**, I mapped every booming southern city: the **top 10 sports science centres, hospitals, universities, and upcoming government initiatives**. Then I reached out to each one and asked to meet in person.",
       ],
     },
     {
       label: "six cities, face to face",
       body: [
-        "I travelled across Chennai, Puducherry, Kovalam, Trivandrum, Bengaluru, and Hyderabad to meet decision-makers directly. One of those visits was Tamil Nadu Physical Education and Sports University.",
-        "I met the Head of the Sports Science Department, the Head of Exercise Physiology, and the Dean, learned about their planned centre upgrade, and shared our proposal.",
+        "I travelled across **Chennai, Puducherry, Kovalam, Trivandrum, Bengaluru, and Hyderabad** to meet decision-makers directly. One of those visits was **Tamil Nadu Physical Education and Sports University**.",
+        "I met the **Head of the Sports Science Department, the Head of Exercise Physiology, and the Dean**, learned about their planned centre upgrade, and shared our proposal.",
       ],
     },
     {
       label: "the real hurdle",
       body: [
-        "Back in Delhi, two challenges were clear. Government procurement moves slowly, and trusting a brand that was new to them with a budget this size was a big ask.",
-        "I stayed in touch every two weeks, not with generic follow-ups, but with real updates on our technology and product upgrades.",
+        "Back in Delhi, two challenges were clear. **Government procurement moves slowly**, and trusting a brand that was new to them with a budget this size was a big ask.",
+        "I stayed in touch **every two weeks**, not with generic follow-ups, but with real updates on our technology and product upgrades.",
       ],
     },
     {
       label: "show them",
       body: [
-        "To earn their confidence, I leaned on evidence. I shared published research papers and articles backing the equipment, invited their team to see the machines in person, and set up direct online meetings between the university stakeholders and our global OEM partners.",
-        "That sustained, proof-led effort paid off. The university released the ₹2.3 crore tender, and Grand Slam Fitness won the award.",
+        "To earn their confidence, I leaned on evidence. I shared **published research papers and articles** backing the equipment, invited their team to **see the machines in person**, and set up **direct online meetings with our global OEM partners**.",
+        "That sustained, proof-led effort paid off. The university released the **₹2.3 crore tender**, and **Grand Slam Fitness won the award**.",
+      ],
+      shots: [
+        {
+          src: "/images/grand-slam/tn-evolution-hpc.webp",
+          width: 2000,
+          height: 1413,
+          wide: true,
+          note: "Evolution of High Performance Centre",
+          alt: "Evolution of High Performance Centre at Tamil Nadu Physical Education and Sports University, showing the construction stages and completed strength, turf and cardio floor",
+        },
+        {
+          src: "/images/grand-slam/tn-evolution-ceb.webp",
+          width: 2000,
+          height: 1413,
+          wide: true,
+          note: "Evolution of Centre of Excellence in Biomechanics",
+          alt: "Evolution of Centre of Excellence in Biomechanics at Tamil Nadu Physical Education and Sports University, showing the site build, exterior view, indoor court and motion-capture lab",
+        },
       ],
     },
   ] as Beat[],
@@ -97,7 +115,7 @@ export const workStory = {
       {
         label: "the marketing side",
         body: [
-          "Working out why people choose one thing over another. I ran 15+ targeted marketing campaigns, using what we knew about customers to bring in more qualified leads. I also shared market insights and quarterly business reviews with our global equipment partners.",
+          "Working out why people choose one thing over another. I ran targeted marketing campaigns, using what we knew about customers to bring in more qualified leads. I also shared market insights and quarterly business reviews with our global equipment partners.",
           "Product adoption went up 25%. Targeted prospecting and stronger relationships improved sales conversions by 18%.",
         ],
         shots: [
@@ -142,7 +160,7 @@ export const grandSlam = {
     {
       title: "Reading the audience",
       points: [
-        "Ran 15+ targeted marketing campaigns, using customer insights to bring in more qualified leads.",
+        "Ran targeted marketing campaigns, using customer insights to bring in more qualified leads.",
         "Increased product adoption by 25% through quarterly reviews and market insight shared with global OEM partners.",
         "Expanded market presence across 11+ cities by identifying key customer segments and regional opportunities.",
       ],

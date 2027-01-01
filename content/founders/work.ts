@@ -34,7 +34,7 @@ export const workStory: typeof base.workStory = {
       },
       {
         ...telling, label: "marketing",
-        body: ["I ran 15+ targeted campaigns, and wrote the brochures and sales presentations. Then I presented them myself."],
+        body: ["I ran targeted campaigns, and wrote the brochures and sales presentations. Then I presented them myself."],
       },
       {
         ...campaigns, label: "partnerships",
