@@ -20,6 +20,15 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2027-01-01, Saprabh (Claude Code): an accurate India map, and a new founders link preview
+
+- **What:** India on the tender map is redrawn from real longitudes and latitudes, following the boundary India officially uses, with the islands. The
+  cities sit at their true positions. Hyderabad and Bengaluru were cut off where their pale names ran off the land, so they now sit outside the coast in
+  ink, with a line to each dot. The founders link preview picture shows Diksha's new hero instead of the old one.
+- **Why:** Found while checking Diksha's update. Saprabh asked for both fixes, and said the old outline was not properly shaped.
+- **Files:** `components/art/TripMap.tsx`, `content/founders/pages.ts`, `public/share/proof.png` (replaces `done.png`).
+- **Checked:** types, lint and both builds, and the map on both sites at 1440, 820, 390 and 320 px wide. Not tried in Safari or on a real iPhone.
+
 ### 2026-12-31, Diksha (Antigravity): add quick "Let's talk" contact drawer and one-click Copy email button
 
 - **What:** Clicking "Contact" in the top bar from any page now opens a slide-over Living Poster contact drawer ("Let's talk") with a one-click Copy email button, direct "Write to me" mail link, phone, LinkedIn, Résumé PDF, and Instagram/Consumer Gossip links (without Medium), without leaving the page. Also added a one-click Copy email button on the `/contact` page. Works on both the Marketing and Founder's Office sites, closes with Escape or clicking outside, and falls back to `/contact` if JavaScript is off.

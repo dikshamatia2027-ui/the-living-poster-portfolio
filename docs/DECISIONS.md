@@ -114,7 +114,7 @@ Reduced motion, keyboard use, native scrolling, reading without JavaScript, and 
 
 1. **Email, phone and LinkedIn:** Done — Diksha's Masters' Union email, phone number and LinkedIn profile are all published in `content/site.ts`.
 2. **Public résumé PDF:** Published in `content/site.ts` using Diksha's Google Drive link (opens in a new tab).
-3. **Tamil Nadu university photos & India map:** Facility photo is live (`tender-site.webp`). On 2026-12-31, Diksha asked for the TripMap to show the **entire map of India** (updated in `components/art/TripMap.tsx`).
+3. **Tamil Nadu university photos & India map:** Facility photo is live (`tender-site.webp`). On 2026-12-31, Diksha asked for the TripMap to show the **entire map of India** (updated in `components/art/TripMap.tsx`). On 2027-01-01 it was redrawn from real coordinates with India's official boundary. Keep that outline.
 4. **Copy & Dropshipping checks:**
    - **Dropshipping:** Confirmed **₹1.5 lakh in 2 months**. Removed the line saying the team made more than she had alone. Added `@project_heist_` Instagram link.
    - **Marketing tone:** Replaced the four lines Diksha flagged as "too much AI" on About, Work, and the Home Curtain Call footer.

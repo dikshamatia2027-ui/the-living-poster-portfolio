@@ -2,8 +2,8 @@ import * as base from "../pages";
 
 export const meta: typeof base.meta = {
   title: "Founder’s Office and Chief of Staff",
-  shareImage: "/share/done.png",
-  shareImageAlt: "Diksha Matia hula hooping, beside the words: founders have the ideas. i get them done.",
+  shareImage: "/share/proof.png",
+  shareImageAlt: "Diksha Matia hula hooping, beside the words: i’ve run a lab team, closed ₹4.5 crore+ in sales, and won a ₹2.3 crore tender.",
   work: "What Diksha Matia has done across strategy, operations, marketing, partnerships and sales, including a ₹2.3 crore tender she led from outreach to win.",
   projects: "Things Diksha Matia has started and launched: a jewelry business, an AI speaking app, a go-to-market plan and an automated research workflow.",
   about: "Diksha Matia went from a research lab to sales to business school. Her writing, choreography, hula hooping and foster animals.",
