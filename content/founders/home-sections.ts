@@ -14,8 +14,8 @@ export const homeSections: HomeSection[] = [
     line: "Things I started myself, or built with a team. Pick a card and flip it over.",
   },
   {
-    id: "resume", href: resumePdf ?? "/work", title: "Résumé", action: "Open my résumé",
-    line: "What changed because I was there.",
+    id: "resume", href: resumePdf ?? "/work", title: "Track Record", action: "Open my résumé",
+    line: "What moved because I was in the room.",
     points: [
       { lead: `₹${grandSlam.revenue}`, text: "in annual revenue, across multiple deals" },
       { lead: "67% less waiting", text: "for lab equipment, after I fixed the workflow" },

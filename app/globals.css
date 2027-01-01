@@ -108,7 +108,10 @@ main:focus {
   line-height: 0.9;
 }
 .hand {
-  font-family: var(--font-hand), cursive;
+  font-family: var(--font-hand), system-ui, sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: -0.02em;
 }
 .lede {
   font-size: clamp(1.2rem, 0.95rem + 1vw, 1.65rem);

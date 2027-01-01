@@ -15,7 +15,7 @@ export const lenses: Lens[] = [
     name: "Brand",
     line: "Finding the story, and telling it clearly.",
     items: [
-      { value: "15+", text: "campaigns built on customer insight" },
+      { value: "B2B", text: "insight-led campaigns, brochures and sales decks at Grand Slam" },
       { value: "60+", text: "social posts for an apparel label. Engagement rose 18%" },
       { value: "40+", text: "articles that made hard science easy to read" },
       { value: "1", text: "Instagram project on why people buy: Consumer Gossip", href: "/projects/consumer-gossip" },

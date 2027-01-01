@@ -48,10 +48,10 @@ export const media = {
   } as Slot,
 
   tenderSite: {
-    src: "/images/tender-site.webp",
-    width: 1152,
-    height: 864,
-    alt: "The High Performance Sports Science Center floor at Tamil Nadu Physical Education and Sports University, with a lifting platform and strength equipment installed",
+    src: "/images/grand-slam/tn-transformation.webp",
+    width: 2000,
+    height: 999,
+    alt: "Centre of Excellence in Biomechanics cum High Performance Centre for Sports (CEB-HPC, TNPESU): From Vision to Velocity transformation timeline showing the empty land, lab structure, force plate mounting, indoor analysis area, aerial view and upgraded functional and rehab zone",
   } as Slot,
 
   fredAgainReel: {

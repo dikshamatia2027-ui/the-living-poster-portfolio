@@ -97,20 +97,31 @@ export const projects: Project[] = [
     hook: "Three emails a week, *zero blank pages*",
     intro: [
       "Running a weekly brand content channel means constantly tracking campaigns, trends and consumer stories before they go stale.",
-      "I built The Consumer Gossip Radar to automate that research pipeline so ideas land in my inbox ready to script.",
+      "I built The Consumer Gossip Radar to automate that research pipeline so verified insights and ready-to-record Reel scripts land in my inbox every Monday, Wednesday and Friday at 8 AM IST (or on demand for any custom topic).",
     ],
+    link: { href: "https://github.com/dikshamatia2027-ui/theconsumergossip-radar", label: "View on GitHub" },
     beats: [
       {
         label: "the workflow",
         body: [
-          "The workflow runs automatically three times a week using Gemini AI and GitHub Actions.",
-          "It scans current marketing and consumer stories, pulls out the sharpest angles, and drafts structured Reel scripts.",
+          "The pipeline runs on GitHub Actions and scans global and Indian marketing publications alongside Google News RSS feeds and live Gemini Search grounding, automatically filtering out paywalls and extracting full article text.",
+          "It then runs a 3-stage fact-checked Gemini pipeline: Source Audit (separating full-text evidence from leads), Editorial & Hook Strategy (surfacing 4 to 5 high-signal insights and brand contrast angles), and Script Generation (0 to 3 second hooks, 45 to 70 second spoken scripts, B-roll cues and captions).",
+        ],
+        shots: [
+          {
+            src: "/images/radar-card.webp",
+            width: 1600,
+            height: 1000,
+            wide: true,
+            note: "the automated 3-stage pipeline",
+            alt: "Living Poster architecture diagram of The Consumer Gossip Radar showing the 3x/week GitHub Actions trigger, Global and India RSS feeds, 3-stage fact-checked Gemini LLM pipeline, citation gate and Gmail briefing delivery",
+          },
         ],
       },
       {
         label: "source-cited output",
         body: [
-          "Every email arrives with the original sources cited, so I can verify every claim quickly and spend my time on the storytelling rather than starting from a blank page.",
+          "Before anything hits my inbox, a citation and formatting gate strips unverified source IDs, attaches an open-license Wikimedia Commons visual, and delivers a clean HTML briefing to Gmail.",
         ],
       },
     ],

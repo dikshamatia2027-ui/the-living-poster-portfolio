@@ -54,7 +54,7 @@
 }
 .flamingo {
   --panel: var(--cobalt);
-  --w: 82%;
+  --w: 96%;
 }
 .cat {
   --panel: var(--pink);

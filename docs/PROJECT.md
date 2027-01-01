@@ -56,7 +56,7 @@ Colours and sizes are at the top of `app/globals.css`: `--cream`, `--paper`, `--
 | --- | --- |
 | Londrina Solid | Headlines (`display`). It has no rupee sign, so use the `Rupee` component for large amounts |
 | Anek Latin | Reading text |
-| Mansalva | Handwriting (`hand`) |
+| Space Grotesk (bold) | Accent labels and photo captions (`hand`) |
 
 Shared pieces: `Cut` (hand-cut lettering), `Hook`, `StoryBeat` and `Ending` (in `components/Story.tsx`), `Picture` (photo, or
 illustration if there is none), `StripeField` and `CheckField` (backgrounds), `Ripples` (the rings behind Diksha on Home), and the `btn`, `btn paper` and `btn ink` buttons.
@@ -69,7 +69,7 @@ These depend on each other, so test scrolling after touching any of them.
 | --- | --- |
 | `components/home/PosterStage.tsx` | The scene on Home, where the poster goes through the hoop |
 | `components/home/Sections.tsx` | The posters under "What I've done", one for each menu item. Their words are in `content/home-sections.ts` |
-| `components/home/ProjectCards.tsx` | The project cards on Home that flip over. Words, pictures and the timeline are in `content/home-sections.ts`. Keep the back of a card short |
+| `components/home/ProjectCards.tsx` | The Rehearsal Mirror & Barre on Home: five tall studio mirror panels behind a wooden barre rail. Words, pictures and the timeline are in `content/home-sections.ts` |
 | `components/home/HoopTricks.tsx` | The hoop's trick in each poster: `SpinHoop`, `HopHoop`, `SeesawHoop` and `DikshaHoop`. With reduced motion or no JavaScript they are still pictures |
 | `components/home/posterLetters.ts` | The 3D name on Home (three.js). `PosterStage` loads it after the page, and the flat name stays if it cannot run. It measures the flat name, so change size and position in the CSS |
 | `content/poster-letters.json` | Outlines of the letters in "DIKSHA MATIA", taken from Londrina Solid Black. A letter that is not in this file will not show in 3D |

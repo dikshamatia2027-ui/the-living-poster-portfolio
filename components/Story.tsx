@@ -12,6 +12,11 @@ export const Intro = ({ lines }: { lines: string[] }) => (
   <div className={`wrap ${s.intro}`}>{lines.map((t) => <p key={t}>{t}</p>)}</div>
 );
 
+/** Renders **bold** spans inside story paragraphs. */
+function RichText({ text }: { text: string }) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+}
+
 /** `level` is the heading level of the label, so stories can sit inside a longer page. `art` is drawn evidence. */
 export function StoryBeat({ beat, level: Label = "h2", art }: { beat: Beat; level?: "h2" | "h3"; art?: ReactNode }) {
   const { reel, shots } = beat;
@@ -22,7 +27,7 @@ export function StoryBeat({ beat, level: Label = "h2", art }: { beat: Beat; leve
     <section className={`wrap ${s.beat}`} data-beside={beside ? "" : undefined}>
       <Label className={`hand ${s.label}`}>{beat.label}</Label>
       <div className={s.telling}>
-        {beat.body.map((t) => <p key={t}>{t}</p>)}
+        {beat.body.map((t) => <p key={t}><RichText text={t} /></p>)}
         {reel && (
           <p className={s.reelLink}>
             <a href={reel.href} target="_blank" rel="noopener noreferrer" className="link">

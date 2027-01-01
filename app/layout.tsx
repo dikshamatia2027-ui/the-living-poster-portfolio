@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin, Londrina_Solid, Mansalva } from "next/font/google";
+import { Anek_Latin, Londrina_Solid, Space_Grotesk } from "next/font/google";
 import { CursorRing } from "@/components/CursorRing";
 import { Header } from "@/components/Header";
 import { meta } from "@/content/pages";
@@ -9,7 +9,7 @@ import "./globals.css";
 
 const display = Londrina_Solid({ weight: "900", subsets: ["latin"], variable: "--font-display" });
 const body = Anek_Latin({ subsets: ["latin", "latin-ext"], variable: "--font-body" });
-const hand = Mansalva({ weight: "400", subsets: ["latin"], variable: "--font-hand" });
+const hand = Space_Grotesk({ weight: "700", subsets: ["latin"], variable: "--font-hand" });
 
 const shareImage = { url: meta.shareImage, width: 1200, height: 630, alt: meta.shareImageAlt };
 

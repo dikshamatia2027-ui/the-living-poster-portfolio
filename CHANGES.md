@@ -20,14 +20,20 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
-### 2027-01-01, Saprabh (Claude Code): an accurate India map, and a new founders link preview
+### 2027-01-01, Saprabh (Claude Code): new founders link preview, and merged with Diksha's map
 
-- **What:** India on the tender map is redrawn from real longitudes and latitudes, following the boundary India officially uses, with the islands. The
-  cities sit at their true positions. Hyderabad and Bengaluru were cut off where their pale names ran off the land, so they now sit outside the coast in
-  ink, with a line to each dot. The founders link preview picture shows Diksha's new hero instead of the old one.
-- **Why:** Found while checking Diksha's update. Saprabh asked for both fixes, and said the old outline was not properly shaped.
-- **Files:** `components/art/TripMap.tsx`, `content/founders/pages.ts`, `public/share/proof.png` (replaces `done.png`).
-- **Checked:** types, lint and both builds, and the map on both sites at 1440, 820, 390 and 320 px wide. Not tried in Safari or on a real iPhone.
+- **What:** The founders link preview picture shows Diksha's new hero instead of the old one. Saprabh had also redrawn the India map, but Diksha had pushed
+  her own accurate one first, so hers is the one in use.
+- **Why:** The old preview did not match the site. Both people wanted a properly shaped map with readable city names.
+- **Files:** `content/founders/pages.ts`, `public/share/proof.png` (replaces `done.png`), `docs/DECISIONS.md`.
+- **Checked:** types, lint and both builds, and the map and Home project cards on both sites at 1440 and 390 px wide. Not tried in Safari or on a real iPhone.
+
+### 2027-01-01, Diksha (Antigravity): fix Radar thumbnail, upgrade Home Projects 2+3 card layout & image fit, replace Projects birds, fix India map & font
+
+- **What:** Replaced the Home Projects 5-card grid with **The Rehearsal Mirror & Barre** (`ProjectCards.tsx`, `cards.module.css`): five tall, equal-height dance-studio mirror panels behind a warm wooden barre rail, with gentle auto-choreography (steps through the 5 mirrors every 2.5s and pauses on hover/focus), a gliding overhead studio spotlight, and a subtle polished studio floor sheen underneath. Swapped the Dropshipping Challenge Home card image to the "open for business" team photo (`team.webp`). Designed a custom Living Poster architecture diagram (`radar-card.webp`) directly from Diksha's `theconsumergossip-radar` GitHub README and linked the repo on `/projects/consumer-gossip-radar`. Replaced the two flamingos in the Home Projects header with a new cut-paper launch blueprint & megaphone illustration (`ProjectsArt.tsx`), and showed both flamingos cleanly in the Consumer Gossip footer card. Also fixed the India map (accurate static official outline in warm paper & cobalt), switched the accent/caption font to `Space Grotesk` bold (`700`), added all three exact unedited Tamil Nadu centre visuals with bolded key points, removed "15+ campaigns", renamed the Home "Résumé" section to "Track Record", and replaced "Writer" with "Consumer Gossip" in About.
+- **Why:** Diksha flagged the wrong Radar thumbnail, cropped card images, uneven 5-card grid, irrelevant birds in the Projects header, cut-off bird in the footer, rough green animated map, light font, campaign count, and "Writer" in About.
+- **Files:** `components/art/ProjectsArt.tsx` (new), `public/images/radar-card.webp` (new), `public/images/radar-readme.webp` (new), `components/home/Sections.tsx`, `components/home/ProjectCards.tsx`, `components/home/cards.module.css`, `app/layout.tsx`, `app/globals.css`, `content/india-map.ts` (new), `components/art/TripMap.tsx`, `components/art/tripmap.module.css`, `components/Story.tsx`, `components/CurtainCall.tsx`, `components/curtaincall.module.css`, `public/images/grand-slam/tn-transformation.webp` (new), `public/images/grand-slam/tn-evolution-hpc.webp` (new), `public/images/grand-slam/tn-evolution-ceb.webp` (new), `content/media.ts`, `content/projects.ts`, `content/work.ts`, `content/founders/work.ts`, `content/home-sections.ts`, `content/founders/home-sections.ts`, `content/receipt.ts`, `content/highlights.ts`, `docs/PROJECT.md`, `CHANGES.md`.
+- **Checked:** types, lint, `npm run build`, `npm run build:founders`, and both sites in the browser at desktop and phone (390 px) widths.
 
 ### 2026-12-31, Diksha (Antigravity): add quick "Let's talk" contact drawer and one-click Copy email button
 

@@ -17,7 +17,7 @@ export const highlights: Question[] = [
     link: { href: "/work#grand-slam", label: "See the role" },
   },
   {
-    q: "Ran 15+ insight-led campaigns",
+    q: "Built insight-led B2B campaigns",
     a: "Plus the brochures, sales decks, content themes and social calendars behind them. Product adoption rose 25% and conversions 18%.",
     link: { href: "/work", label: "See my work" },
   },
