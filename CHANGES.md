@@ -27,6 +27,14 @@ entries. If something was undone, add a new entry that says so.
 - **Files:** `public/diksha-matia-resume.pdf` (new), `public/diksha-matia-founders-resume.pdf` (new), `content/site.ts`, `content/founders/site.ts`, `content/skills.ts` (new), `content/founders/skills.ts` (new), `components/SkillsBand.tsx` (new), `components/skillsband.module.css` (new), `components/pages/Work.tsx`, `docs/DECISIONS.md`, `CHANGES.md`.
 - **Checked:** types, lint, `npm run build`, `npm run build:founders`, and both sites in the browser at desktop and phone (390 px) widths.
 
+### 2027-01-01, Saprabh (Claude Code): new founders link preview, and merged with Diksha's map
+
+- **What:** The founders link preview picture shows Diksha's new hero instead of the old one. Saprabh had also redrawn the India map, but Diksha had pushed
+  her own accurate one first, so hers is the one in use.
+- **Why:** The old preview did not match the site. Both people wanted a properly shaped map with readable city names.
+- **Files:** `content/founders/pages.ts`, `public/share/proof.png` (replaces `done.png`), `docs/DECISIONS.md`.
+- **Checked:** types, lint and both builds, and the map and Home project cards on both sites at 1440 and 390 px wide. Not tried in Safari or on a real iPhone.
+
 ### 2027-01-01, Diksha (Antigravity): fix Radar thumbnail, upgrade Home Projects 2+3 card layout & image fit, replace Projects birds, fix India map & font
 
 - **What:** Replaced the Home Projects 5-card grid with **The Rehearsal Mirror & Barre** (`ProjectCards.tsx`, `cards.module.css`): five tall, equal-height dance-studio mirror panels behind a warm wooden barre rail, with gentle auto-choreography (steps through the 5 mirrors every 2.5s and pauses on hover/focus), a gliding overhead studio spotlight, and a subtle polished studio floor sheen underneath. Swapped the Dropshipping Challenge Home card image to the "open for business" team photo (`team.webp`). Designed a custom Living Poster architecture diagram (`radar-card.webp`) directly from Diksha's `theconsumergossip-radar` GitHub README and linked the repo on `/projects/consumer-gossip-radar`. Replaced the two flamingos in the Home Projects header with a new cut-paper launch blueprint & megaphone illustration (`ProjectsArt.tsx`), and showed both flamingos cleanly in the Consumer Gossip footer card. Also fixed the India map (accurate static official outline in warm paper & cobalt), switched the accent/caption font to `Space Grotesk` bold (`700`), added all three exact unedited Tamil Nadu centre visuals with bolded key points, removed "15+ campaigns", renamed the Home "Résumé" section to "Track Record", and replaced "Writer" with "Consumer Gossip" in About.
