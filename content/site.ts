@@ -40,8 +40,7 @@ export const social = {
  * Put the approved public PDF in /public and set the path here,
  * e.g. "/diksha-matia-resume.pdf". The download links appear on their own.
  */
-export const resumePdf: string | null =
-  "https://drive.google.com/file/d/1hYUp7DmuuZ3tWcwTqwEURYBChFsgACru/view?usp=drive_link";
+export const resumePdf: string | null = "/diksha-matia-resume.pdf";
 
 export const nav = [
   { href: "/work", label: "Work" },

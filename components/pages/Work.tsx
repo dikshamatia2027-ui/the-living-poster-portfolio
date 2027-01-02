@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Cut } from "@/components/Cut";
 import { Receipt } from "@/components/Receipt";
 import { Rupee } from "@/components/Rupee";
+import { SkillsBand } from "@/components/SkillsBand";
 import { Hook, StoryBeat } from "@/components/Story";
 import { StripeField } from "@/components/art/ReelCovers";
 import { Tubes } from "@/components/art/Small";
@@ -52,6 +53,7 @@ export function WorkPage({ opening }: { opening?: boolean }) {
       </div>
 
       <Receipt />
+      <SkillsBand />
 
       <section id="start" className={`wrap ${s.start}`}>
         <div>

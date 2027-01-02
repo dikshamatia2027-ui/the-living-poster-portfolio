@@ -7,3 +7,5 @@ export const site: typeof base.site = {
     "Diksha Matia is looking for a Founder’s Office or Chief of Staff role. She led a ₹2.3 crore tender from first outreach to win, and launched an AI app.",
   seeking: "Founder’s Office and Chief of Staff roles.",
 };
+
+export const resumePdf: string | null = "/diksha-matia-founders-resume.pdf";

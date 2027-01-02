@@ -107,8 +107,7 @@ Reduced motion, keyboard use, native scrolling, reading without JavaScript, and 
 ## Waiting for Diksha
 
 **For the Founder's Office site:**
-- **Done:** Diksha approved the updated hero, "me, in the messy middle", "What I'm hoping for" (open to any fast-moving founder), Work closing line, and added her Dabur team (4 to 5 people) and Terpsichorean (25+ teams) cross-team stories.
-- **Pending:** Separate Founder's Office résumé PDF link (Diksha will share it once her cloud doc limit resets).
+- **Done:** Diksha approved the updated hero, "me, in the messy middle", "What I'm hoping for" (open to any fast-moving founder), Work closing line, added her Dabur team (4 to 5 people) and Terpsichorean (25+ teams) cross-team stories, and uploaded her separate Founder's Office résumé PDF (`public/diksha-matia-founders-resume.pdf`).
 
 **For the marketing site:**
 
