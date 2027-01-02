@@ -20,6 +20,7 @@ export type Slide = {
 
 /** A key number. A value that starts with ₹ gets the drawn rupee sign. */
 export type Fact = { value: string; text: string };
+export type GlanceItem = { label: string; value: string };
 
 export type Project = {
   slug: ProjectSlug;
@@ -29,6 +30,8 @@ export type Project = {
   ground: "green" | "cherry" | "cobalt" | "cream" | "pink";
   /** The opening line. The part between asterisks is set in handwriting. */
   hook: string;
+  /** 3-second poster stamp shown right below the hero. */
+  glance?: GlanceItem[];
   intro: string[];
   /** Three key numbers, shown as price tags under the intro. */
   facts?: Fact[];
@@ -61,6 +64,12 @@ export const projects: Project[] = [
     summary: "My Instagram project about brands, marketing and why people buy what they buy.",
     ground: "green",
     hook: "It’s gossip, but about *brands*",
+    glance: [
+      { label: "My role", value: "Creator & Host" },
+      { label: "Focus", value: "Brand Teardowns & Consumer Psychology" },
+      { label: "Outcome", value: "Short-form Instagram Reels on why people buy" },
+      { label: "Tools", value: "Instagram, Consumer Gossip Radar" },
+    ],
     intro: [
       "Consumer Gossip is my Instagram project about brands, marketing and why people buy what they buy.",
       "I make the reels. Each one takes a brand or a campaign everyone is talking about and gets into the marketing behind it. Here are two.",
@@ -95,6 +104,12 @@ export const projects: Project[] = [
     summary: "An AI marketing insights automation built with Gemini AI and GitHub Actions that sends source-cited insights and Reel scripts three times a week.",
     ground: "pink",
     hook: "Three emails a week, *zero blank pages*",
+    glance: [
+      { label: "My role", value: "Builder & Designer" },
+      { label: "Focus", value: "Automated Market Intelligence Pipeline" },
+      { label: "Outcome", value: "3x/week source-cited insights & Reel scripts to Gmail" },
+      { label: "Tools", value: "Gemini AI, GitHub Actions, RSS + Search Grounding" },
+    ],
     intro: [
       "Running a weekly brand content channel means constantly tracking campaigns, trends and consumer stories before they go stale.",
       "I built The Consumer Gossip Radar to automate that research pipeline so verified insights and ready-to-record Reel scripts land in my inbox every Monday, Wednesday and Friday at 8 AM IST (or on demand for any custom topic).",
@@ -136,6 +151,12 @@ export const projects: Project[] = [
     summary: "An AI public speaking platform I launched, for practising out loud before it counts.",
     ground: "cherry",
     hook: "Say it badly *here* first",
+    glance: [
+      { label: "My role", value: "Conceptualised & Launched" },
+      { label: "Focus", value: "AI Public Speaking Practice Platform" },
+      { label: "Outcome", value: "Live web app with scenario practice & real-time feedback" },
+      { label: "Tools", value: "Lovable, AI Speech Analysis" },
+    ],
     intro: [
       "You can rehearse a speech in your head all week. At some point you have to open your mouth.",
       "SpeakCoach.live is for practising that part. It’s an AI-powered public speaking app, and I conceptualised and launched it.",
@@ -188,6 +209,12 @@ export const projects: Project[] = [
     summary: "One team, two months and a product that flopped. Then we got behind the jewelry business I already had, and made ₹1.5 lakh.",
     ground: "cobalt",
     hook: "Toys lost their shine. My jewelry *didn’t*",
+    glance: [
+      { label: "My role", value: "Business Owner & Team Lead (Sourcing, Pricing & Sales)" },
+      { label: "Focus", value: "Product Pivot & Offline Pop-Up Sales" },
+      { label: "Outcome", value: "₹1.5 lakh team revenue in 2 months across 6 stalls" },
+      { label: "Tools", value: "Instagram, Pop-Up Merchandising, Pricing & Sourcing" },
+    ],
     intro: [
       "The challenge at Masters’ Union: build a dropshipping business as a team, and make it grow.",
       "We bet on the wrong product. Then we found the right one, and it had been mine all along.",
@@ -279,6 +306,12 @@ export const projects: Project[] = [
     summary: "A go-to-market strategy for our protein snacking startup idea at Masters’ Union, covering need gap, STP, positioning, 4Ps and launch roadmap.",
     ground: "green",
     hook: "Protein that tastes like a *real snack*",
+    glance: [
+      { label: "My role", value: "Co-Strategist (Positioning, Pricing & Launch)" },
+      { label: "Focus", value: "Go-To-Market & Category Positioning" },
+      { label: "Outcome", value: "Complete GTM strategy & 5-phase launch roadmap" },
+      { label: "Tools", value: "Market Research, STP, Pricing & Channel Strategy" },
+    ],
     intro: [
       "KRAVE is a protein snacking startup idea we built at Masters’ Union, focused on marketing and go-to-market strategy.",
       "The strategy deck below walks through our need gap analysis, consumer research, market scanning, STP, positioning map, 4Ps, and launch roadmap.",

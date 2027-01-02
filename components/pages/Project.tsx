@@ -35,6 +35,16 @@ export function ProjectPage({ project: p }: { project: Project }) {
         </div>
         <div className={s.art}><ProjectArt slug={p.slug} preload /></div>
       </header>
+      {p.glance && p.glance.length > 0 && (
+        <dl className={`wrap ${s.glance}`} aria-label="Project at a glance">
+          {p.glance.map((item) => (
+            <div key={item.label}>
+              <dt className="hand">{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <Intro lines={p.intro} />
       {p.facts && <PriceTags facts={p.facts} />}
       {p.embed && <LiveEmbed embed={p.embed} />}

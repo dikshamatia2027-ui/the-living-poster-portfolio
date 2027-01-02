@@ -25,8 +25,8 @@ export function ContactDrawer() {
   ].filter((x) => !!x);
 
   const socials = [
-    { href: social.instagram.href, label: social.instagram.label },
     { href: social.consumerGossip.href, label: social.consumerGossip.label },
+    { href: "https://github.com/dikshamatia2027-ui", label: "GitHub" },
   ];
 
   return (

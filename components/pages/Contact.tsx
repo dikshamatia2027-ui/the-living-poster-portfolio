@@ -15,8 +15,8 @@ export function ContactPage() {
   ].filter((x) => !!x);
   const links = [
     ...direct,
-    { href: social.instagram.href, label: social.instagram.label, note: `Message me at ${social.instagram.handle}` },
     { href: social.consumerGossip.href, label: social.consumerGossip.label, note: "Reels about brands and marketing" },
+    { href: "https://github.com/dikshamatia2027-ui", label: "GitHub", note: "AI builds and automations" },
     { href: social.medium.href, label: social.medium.label, note: "Longer writing" },
   ];
   return (

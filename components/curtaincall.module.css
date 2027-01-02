@@ -1,8 +1,31 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 24px;
+}
 .line {
   max-width: 9em;
   text-wrap: balance;
-  font-size: clamp(2.9rem, 1.4rem + 5vw, 6.6rem);
+  font-size: clamp(2.9rem, 1.4rem + 4.8vw, 5.8rem);
   color: var(--pink);
+  line-height: 0.9;
+}
+.kicker {
+  display: block;
+  font-size: 0.48em;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+.badge {
+  width: clamp(92px, 8.5vw, 132px);
+  height: auto;
+  flex: none;
+  transform: rotate(-6deg);
+  transition: transform 0.35s var(--ease);
+}
+.heading:hover .badge {
+  transform: rotate(4deg) scale(1.06);
 }
 
 .call.call {
@@ -22,7 +45,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
     gap: 40px clamp(28px, 5vw, 90px);
   }
-  .call.call > .line {
+  .call.call > .heading {
     align-self: center;
   }
   .call.call > .cast {

@@ -20,6 +20,13 @@ entries. If something was undone, add a new entry that says so.
 
 ## Entries start here
 
+### 2027-01-02, Diksha (Antigravity): add "At a glance" project strips and update Home footer to "Still here? Gimme work." with pleading sticker
+
+- **What:** Added a 4-column Living Poster "At a glance" spec strip (`My role`, `Focus`, `Outcome`, `Tools`) right below the hero on all 5 project pages across both portfolios. Updated the Home Curtain Call footer headline to "Still here? Gimme work." paired with a custom Living Poster cut-paper pleading face badge inside a hula-hoop ring, replaced the personal Instagram and Medium footer cards with LinkedIn ("the resume side") and GitHub ("the AI builds") alongside Consumer Gossip ("the gossip"), and removed Diksha's personal Instagram handle from the Contact drawer and `/contact` page (keeping Consumer Gossip).
+- **Why:** Diksha wanted busy recruiters to get every project's role, outcome, and tools in 3 seconds, asked for "Still here? Gimme work." with a cute pleading emoticon in our Living Poster theme, and wanted her personal Instagram removed everywhere in favour of Consumer Gossip, LinkedIn, and GitHub.
+- **Files:** `content/projects.ts`, `components/pages/Project.tsx`, `components/projects/projects.module.css`, `components/CurtainCall.tsx`, `components/ContactDrawer.tsx`, `components/pages/Contact.tsx`, `CHANGES.md`.
+- **Checked:** types, lint, `npm run build`, `npm run build:founders`, and both sites in the browser at desktop and phone (390 px) widths.
+
 ### 2027-01-02, Diksha (Antigravity): wire both updated résumé PDFs and add "What I bring" skills & tools band on Work
 
 - **What:** Added Diksha's updated Marketing résumé (`public/diksha-matia-resume.pdf`) to the Marketing site and her separate Founder's Office résumé (`public/diksha-matia-founders-resume.pdf`) to the Founder's Office site, so every Résumé link opens the matching PDF directly from the site. Added a Living Poster "What I bring" skills & tools section (`SkillsBand.tsx`) below the 30-second receipt on `/work`, using the exact skills and tools from each résumé (Marketing & Insights + Sales & Accounts on Marketing; Strategy & Operations + Growth & Sales on Founder's Office; plus Excel, PowerPoint, Canva, Claude, ChatGPT, Lovable, Gemini AI, and GitHub Actions).
